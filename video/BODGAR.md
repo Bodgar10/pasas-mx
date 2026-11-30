@@ -1,10 +1,10 @@
 # Videos de bodgar.dev
 
-Un video al día, de lunes a viernes, para las redes de bodgar.dev. Plataformas a la medida en español (clínicas de fisioterapia y bodegas) y, en su propia cuenta, mantenimiento de apps en inglés. Viven en este repo porque reutilizan la maquinaria de Pasas: Playwright, ffmpeg, Resend y GitHub Actions.
+Un video al día, los 7 días de la semana, para las redes de bodgar.dev. Plataformas a la medida en español (clínicas de fisioterapia y bodegas) y, en su propia cuenta, mantenimiento de apps en inglés. Viven en este repo porque reutilizan la maquinaria de Pasas: Playwright, ffmpeg, Resend y GitHub Actions.
 
 ## Cómo llega cada mañana
 
-1. Una tarea programada de Claude dispara el workflow **"Videos de bodgar.dev"** (`.github/workflows/bodgar-videos.yml`) de lunes a viernes a las 06:40, hora de México, y confirma que terminó bien. Los horarios propios de GitHub (06:47, 07:23, 07:53) quedan solo de respaldo: en este repo GitHub los retrasa horas o se los salta. Si el correo del día ya salió, los respaldos no hacen nada.
+1. Una tarea programada de Claude dispara el workflow **"Videos de bodgar.dev"** (`.github/workflows/bodgar-videos.yml`) todos los días a las 06:40, hora de México, y confirma que terminó bien. Los horarios propios de GitHub (06:47, 07:23, 07:53) quedan solo de respaldo: en este repo GitHub los retrasa horas o se los salta. Si el correo del día ya salió, los respaldos no hacen nada.
 2. Lee `data/bodgar/AAAA-MM-DD.json` (fecha de hoy) y su plantilla en `templates/bodgar/`.
 3. Genera el reel **sin voz** (con pista de audio en silencio), su **portada** y la **story** del día, y los manda por correo a `BODGAR_EMAIL_TO` (si no existe, a `ARCADE_EMAIL_TO`). El correo trae la descripción para copiar, los comandos de la Terminal para la voz, la dirección del sticker de enlace de la story y el guion de voz.
 4. Bodgar le pone la voz en su Mac con `tools/ponvoz.py` y publica a las **12:30 PM**.
@@ -26,10 +26,14 @@ Desde el 23 de noviembre de 2026 (decisión de Bodgar del 18 nov): **bodegas sal
 | Miércoles | Psicología | `bodgar.dev/plataformas/psicologia` |
 | Jueves | Educación (academias de idiomas) | `bodgar.dev/plataformas/idiomas` |
 | Viernes | Fisioterapia: caso práctico (la cuenta, lo primero que construiría, qué mediría) | `bodgar.dev/plataformas/fisioterapia` |
+| Sábado | Dentistas (otra copia adaptada de fisio) | `bodgar.dev/plataformas/dentistas` |
+| Domingo | Psicología (otra copia adaptada de fisio) | `bodgar.dev/plataformas/psicologia` |
+
+Desde el 30 de noviembre de 2026 (decisión de Bodgar): **video todos los días, sábado y domingo incluidos.**
 
 - **Las direcciones de cada sector las fijó Bodgar el 18 nov** (`/plataformas/<sector>`, sin acentos): fisioterapia, dentistas, psicologia, idiomas. Los videos usan siempre la del sector aunque la landing todavía no esté publicada; Bodgar la construye con esa dirección.
 - **Dentistas y psicología copian todo fisio.** Cada video de fisio (incluidos los casos prácticos de fisio) se pasa, uno por uno y en el orden en que se publicaron, a dentistas y a psicología: misma estructura, misma cuenta y mismo problema, pero con la historia, las palabras y las escenas de ese consultorio (sillón, limpieza cada 6 meses, presupuesto de tratamiento; sesión semanal, inasistencia, recibo). El JSON lleva `"origen": "<nombre del video de fisio>"`; el siguiente a adaptar es el video de fisio más antiguo que todavía no tenga versión de ese sector. Si un problema de fisio no tiene sentido en ese sector, se salta y se anota por qué en el resumen.
-- **No forzar.** Cuando de un sector ya no salga un problema real y nuevo, no se inventa: ese día no se escribe video nuevo y en el resumen se dice cuál video viejo conviene volver a publicar (no tienen fecha de caducidad).
+- **Nunca un día vacío** (decisión de Bodgar del 30 nov; reemplaza la regla de «no forzar»). Si un sector ya no tiene problema nuevo en las tarjetas de su landing, en este orden: (1) escribe otro problema real del sector que no esté en las tarjetas, sin repetir uno ya publicado; (2) si no hay, toma un JSON de `data/bodgar/extra/` de ese sector que nunca se haya mandado y pásalo a la fecha; (3) si tampoco, adapta a ese sector un video de otro sector que no tenga versión ahí. Nunca se deja una fecha sin JSON y nunca se reprograma un video que ya se publicó. Sigue sin inventarse nada: las reglas de abajo aplican igual.
 - **Psicología, más estricto**: la decisión clínica es del psicólogo; nunca notas, diagnósticos ni datos de un paciente en pantalla; nada de "retener" pacientes (se dice seguimiento, si el paciente quiere); nada sobre crisis o riesgo; nada que prometa resultados terapéuticos.
 - **Dentistas**: la decisión del tratamiento es del dentista; nada de precios de tratamientos como promesa (las cifras son ejemplo).
 - Una sola hora: **12:30 PM**.
@@ -107,7 +111,7 @@ El lote de cada semana (los JSON de `data/bodgar/` y las plantillas **nuevas** d
 
 ## El lote semanal (automático)
 
-Una tarea programada de Claude corre cada **viernes ~4:56 PM** (hora de México): escribe los 5 videos de lunes a viernes de la semana siguiente con este calendario y estas reglas, revisa sus cuadros, genera cada uno para confirmar que no falla, los sube a `main` y deja un resumen. Si ya existe el JSON de un día, ese día no se toca.
+Una tarea programada de Claude corre cada **viernes ~4:56 PM** (hora de México): escribe los 7 videos del sábado siguiente al viernes de la otra semana con este calendario y estas reglas, revisa sus cuadros, genera cada uno para confirmar que no falla, los sube a `main` y deja un resumen. Si ya existe el JSON de un día, ese día no se toca.
 
 ## La voz, en la Mac
 
