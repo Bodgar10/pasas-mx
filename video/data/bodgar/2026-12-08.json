@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-08",
+  "dia": "martes",
+  "linea": "Dentistas · pérdida · ajustes pagados contados a mano",
+  "plantilla": "dental-ajustes-pagados.html",
+  "nombre": "dental-ajustes-pagados",
+  "url": "bodgar.dev/plataformas/dentistas",
+  "idioma": "es-MX",
+  "origen": "fisio-paquete-sesiones",
+  "portada": {
+    "etiqueta": "Dentistas",
+    "titulo": "Pagó 10 ajustes. *¿Cuántos lleva?*",
+    "dato": { "num": "≈ $2,800", "texto": "al mes en ajustes sin cobrar", "tipo": "perd" }
+  },
+  "story": {
+    "chip": "Nuevo reel",
+    "titulo": "La libreta dice 8. *La agenda, 11.*",
+    "texto": "Lo que cuesta llevar a mano los ajustes de ortodoncia pagados."
+  },
+  "post": "Rodrigo pagó 10 ajustes de ortodoncia por adelantado. ¿Cuántos lleva? La cuenta está en una libreta de recepción, con tachones.\n\nLa libreta dice 8, pero en la agenda ya van 11. El ajuste 11 se hizo y nadie lo cobró. Si pasa 4 veces al mes, a $700 el ajuste, son $2,800.\n\nSi recepción registra la llegada de cada paciente, el ajuste se descuenta solo. Cuando quedan 2, avisa a recepción y al paciente. Cuántos ajustes más necesita lo decides tú; pero cada ajuste que haces queda cobrado.\n\nLas cifras del video son un ejemplo, no un resultado. Si te pasa, te cuento cómo lo haría para tu consultorio: bodgar.dev/plataformas/dentistas (link en la bio). Diagnóstico sin costo.\n\n#dentistas #ortodoncia #consultoriodental #dentistasmexico #recepcion",
+  "escenas": [
+    { "id": "paquete", "titulo": "Rodrigo pagó 10 ajustes", "voz": "Rodrigo pagó diez ajustes de ortodoncia por adelantado. Hoy llega a su cita." },
+    { "id": "libreta", "titulo": "La cuenta, en una libreta", "voz": "¿Cuántos lleva? La cuenta está en una libreta de recepción, con tachones." },
+    { "id": "agenda", "titulo": "El 11 salió gratis", "voz": "La libreta dice ocho. Pero en la agenda ya van once. El ajuste once se hizo, y nadie lo cobró." },
+    { "id": "mes", "titulo": "≈ $2,800 al mes", "voz": "Si eso pasa cuatro veces al mes, a setecientos pesos el ajuste, son dos mil ochocientos pesos." },
+    { "id": "giro", "titulo": "¿Y si se contaran solos?", "voz": "¿Y si la cuenta se llevara sola?" },
+    { "id": "registro", "titulo": "Llega y se descuenta", "voz": "Cuando Rodrigo llega, recepción registra su llegada. Y el ajuste se descuenta solo." },
+    { "id": "aviso", "titulo": "Quedan 2: aviso", "voz": "Cuando le quedan dos, recepción recibe un aviso. Y Rodrigo también." },
+    { "id": "cobrada", "titulo": "Cada ajuste, cobrado", "voz": "Cuántos ajustes más necesita lo decides tú. Pero cada ajuste que haces queda cobrado." },
+    { "id": "cierre", "titulo": "¿Cuentas ajustes a mano?", "voz": "Si en tu consultorio los pagos se cuentan a mano, te cuento cómo lo haría. Entra a bodgar punto dev." }
+  ]
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Idiomas · pérdida: el alumno dio señales antes de irse (no practicó, bajó en exámenes, faltó) y nadie las vio juntas.
+   Cifras de ejemplo, de la tarjeta «Alerta dropout» de la landing. Si se queda o no, lo decide el alumno. */
+.pac{display:flex;align-items:center;gap:22px;padding:30px 36px;border-bottom:1px solid var(--linea)}
+.pac .av{width:96px;height:96px;font-size:40px;background:#C99A3A}
+.pac b{display:block;font-size:38px}.pac span{font-size:27px;color:var(--gris)}
+.estado{margin-left:auto;font-family:M;font-weight:600;font-size:24px;padding:10px 16px;border-radius:14px;background:var(--verde2);color:var(--verde);white-space:nowrap}
+.estado.mal{background:#FBEADF;color:var(--terra2)}
+.sem{display:flex;align-items:flex-end;gap:22px;height:250px;padding:30px 46px 0}
+.sem div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.sem i{display:block;width:100%;border-radius:14px 14px 6px 6px;background:var(--verde);height:0}
+.sem i.baja{background:var(--terra)}
+.sem span{margin-top:10px;font-family:M;font-size:22px;color:var(--gris)}
+.ult{padding:22px 36px 30px;font-family:M;font-weight:600;font-size:26px;color:var(--terra2);opacity:0}
+/* Señales */
+.sen{display:flex;align-items:center;gap:22px;padding:28px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.sen:last-child{border-bottom:0}
+.sen .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-family:B;font-weight:800;font-size:30px;color:#fff;background:var(--terra);flex:none}
+.sen b{display:block;font-size:33px}.sen small{font-size:25px;color:var(--gris);font-weight:600}
+.sen .der{margin-left:auto;font-family:M;font-weight:600;font-size:28px;color:var(--terra2);white-space:nowrap}
+.suelto{margin:0 36px 30px;padding:20px 24px;border-radius:18px;background:var(--arena);font-size:28px;font-weight:700;color:#6d6253;text-align:center;opacity:0}
+/* Pagos */
+.mesp{display:flex;align-items:center;gap:20px;padding:26px 36px;border-bottom:1px solid var(--linea);font-size:32px;font-weight:600;opacity:0}
+.mesp .der{margin-left:auto;font-family:M;font-weight:600;font-size:28px}
+.mesp.nop{background:#FBEADF}
+.mesp.nop .der{color:var(--terra2)}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:26px 36px 30px;border-top:1px solid var(--linea)}
+.anio{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:30px 36px 10px}
+.anio div{border-radius:14px;padding:14px 0;text-align:center;font-family:M;font-weight:600;font-size:22px;background:var(--arena);color:#8d8272;transform:scale(0)}
+.anio div.x{background:#FBEADF;color:var(--terra2)}
+/* Teléfono */
+.otop{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px}
+.otop b{font-size:30px}.otop span{font-family:M;font-size:22px;color:rgba(244,241,234,.7)}
+.al{display:flex;align-items:center;gap:16px;margin:18px 26px 0;padding:20px;border-radius:18px;border:3px solid var(--linea);background:#fff;opacity:0}
+.al .av{width:56px;height:56px;font-size:24px}
+.al b{display:block;font-size:27px}.al small{font-family:M;font-size:20px;color:var(--terra2);font-weight:600}
+.al.sel{border-color:var(--terra);background:#FFF7F1}
+.esc{position:absolute;left:26px;right:26px;bottom:44px;background:var(--terra);color:#fff;border-radius:20px;padding:24px;text-align:center;font-size:28px;font-weight:700;opacity:0}
+.mcab{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;gap:16px;padding:0 26px 22px}
+.mcab b{display:block;font-size:28px}.mcab span{font-family:M;font-size:20px;color:rgba(244,241,234,.7)}
+.mcab .av{width:58px;height:58px;font-size:26px}
+.bur{margin:26px 26px 0;padding:22px 24px;border-radius:24px 24px 8px 24px;background:var(--verde2);color:var(--tinta);font-size:27px;font-weight:600;line-height:1.35;margin-left:70px;opacity:0}
+.bur.el{margin-left:26px;margin-right:90px;border-radius:24px 24px 24px 8px;background:var(--suave)}
+.bur small{display:block;margin-top:8px;font-family:M;font-size:18px;color:var(--gris)}
+.decide{position:absolute;left:26px;right:26px;bottom:44px;padding:20px;border-radius:18px;background:var(--arena);font-size:24px;font-weight:700;color:#6d6253;text-align:center;opacity:0}
+</style></head>
+<body><div class="frame" id="frame">
+  <div class="marca">bodgar<b>.</b>dev · academias de idiomas</div>
+
+  <div class="tit" id="t-pau"><h1>Pau dejó de <em>practicar</em></h1></div>
+  <div class="tit" id="t-senales"><h1>Dio <em>señales</em></h1></div>
+  <div class="tit" id="t-nollego"><h1>Y un día <em>ya no llegó</em></h1></div>
+  <div class="tit" id="t-cuesta"><h1>−$1,600 <em>al mes</em></h1><p>Ejemplo: colegiatura de $1,600</p></div>
+  <div class="tit" id="t-anio"><h1>≈ $19,200 <em>al año</em></h1><p>Ejemplo: 12 × $1,600, por un alumno</p></div>
+  <div class="tit" id="t-giro"><h1>¿Y si lo vieras <em>antes?</em></h1></div>
+  <div class="tit" id="t-lista"><h1>Cada semana, <em>quién va bajando</em></h1></div>
+  <div class="tit" id="t-mensaje"><h1>Un mensaje tuyo, <em>a tiempo</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>¿Sabes quién se va <em>a ir?</em></h1></div>
+
+  <!-- 1 · Pau deja de practicar -->
+  <div class="card" id="alumno">
+    <div class="ccab"><span>Alumno · inglés B1</span><span class="ej">Ejemplo</span></div>
+    <div class="pac"><div class="av">P</div><div><b>Pau L.</b><span>3 meses en tu academia</span></div><span class="estado" id="est">Activo</span></div>
+    <div class="sem" id="sem">
+      <div><i data-h="88"></i><span>Sem 1</span></div><div><i data-h="80"></i><span>Sem 2</span></div><div><i data-h="72"></i><span>Sem 3</span></div>
+      <div><i data-h="34" class="baja"></i><span>Sem 4</span></div><div><i data-h="6" class="baja"></i><span>Sem 5</span></div>
+    </div>
+    <div class="ult" id="ult">Último ejercicio: hace 12 días</div>
+  </div>
+
+  <!-- 2 · Las señales -->
+  <div class="card" id="senal">
+    <div class="ccab"><span>Señales de Pau</span><span class="ej">Ejemplo</span></div>
+    <div class="sen" id="e1"><span class="ic">12</span><div><b>Sin practicar</b><small>ejercicios en casa</small></div><span class="der">12 días</span></div>
+    <div class="sen" id="e2"><span class="ic">↓</span><div><b>Bajó en su examen</b><small>examen de la unidad</small></div><span class="der">9 → 6</span></div>
+    <div class="sen" id="e3"><span class="ic">2</span><div><b>Faltó</b><small>clases seguidas</small></div><span class="der">2 clases</span></div>
+    <div class="suelto" id="suelto">Cada una en un lugar distinto. Nadie las vio juntas.</div>
+  </div>
+
+  <!-- 3 y 4 · Ya no pagó -->
+  <div class="card" id="pagos">
+    <div class="ccab"><span>Colegiatura · Pau L.</span><span class="ej">Ejemplo</span></div>
+    <div class="mesp" id="m1"><span class="ok">✓</span>Octubre<span class="der">$1,600</span></div>
+    <div class="mesp" id="m2"><span class="ok">✓</span>Noviembre<span class="der">$1,600</span></div>
+    <div class="mesp nop" id="m3"><span class="no">✗</span>Diciembre<span class="der">No pagó</span></div>
+    <div class="total"><span id="plab">Dejan de entrar</span><b id="pnum" style="color:var(--terra2)">$0</b></div>
+  </div>
+
+  <!-- 5 · Un año -->
+  <div class="card" id="anioc">
+    <div class="ccab"><span>Un año sin Pau</span><span class="ej">Ejemplo</span></div>
+    <div class="anio" id="meses"></div>
+    <div class="total"><span>12 × $1,600</span><b id="anum" style="color:var(--terra2)">$0</b></div>
+  </div>
+
+  <div class="giro" id="giro"></div>
+
+  <!-- 7 · La lista de la semana -->
+  <div class="phone" id="phone1"><div class="scr">
+    <div class="otop"><b>Quién no ha practicado</b><span>Esta semana</span></div>
+    <div class="al" id="a1"><div class="av" style="background:#5B8DB8">D</div><div><b>Diego R.</b><small>12 días sin practicar</small></div></div>
+    <div class="al" id="a2"><div class="av" style="background:#9C7BB5">F</div><div><b>Fer M.</b><small>bajó de 9 a 6 en su examen</small></div></div>
+    <div class="al" id="a3"><div class="av" style="background:#C99A3A">P</div><div><b>Pau L.</b><small>faltó 2 clases seguidas</small></div></div>
+    <div class="esc" id="esc">Escribirle a Pau</div>
+  </div></div>
+
+  <!-- 8 · El mensaje -->
+  <div class="phone" id="phone2"><div class="scr">
+    <div class="mcab"><div class="av" style="background:#C99A3A">P</div><div><b>Pau L.</b><span>Mensaje de tu academia</span></div></div>
+    <div class="bur" id="b1">Hola, Pau. Te extrañamos el martes y el jueves. ¿Te ayudo a ponerte al día antes de la siguiente clase?<small>Tú · 6:10 PM</small></div>
+    <div class="bur el" id="b2">¡Gracias! Me atrasé con el trabajo. El martes voy.<small>Pau · 6:24 PM</small></div>
+    <div class="decide" id="dec">Si se queda o no, lo decide Pau.</div>
+  </div></div>
+
+  <div id="fin">
+    <div class="pasos"><span>Señales</span><i>→</i><span>Las ves juntas</span><i>→</i><span class="v">Le escribes</span></div>
+    <p>Te cuento cómo lo haría para tu academia.</p>
+    <div class="url" id="url">bodgar.dev/plataformas/idiomas</div>
+    <div class="diag"><i>✓</i>Diagnóstico sin costo</div>
+    <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
+  </div>
+  <div id="tap"></div><div id="ripple"></div>
+</div>
+<script src="base.js"></script>
+<script>
+window.prepara = function () {
+  var n = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'], h = '';
+  n.forEach(function (m) { h += '<div class="x">' + m + '</div>'; });
+  $('meses').innerHTML = h;
+};
+function telefono(el, a, b, t) {
+  var pin = easeOut(clamp((t - S[a]) / 0.6)), pout = easeOut(clamp((t - (E[b] - 0.35)) / 0.45));
+  el.style.opacity = t >= S[a] && t < E[b] + 0.1 ? 1 : 0;
+  el.style.transform = 'translateY(' + ((1 - pin) * 900 + pout * 1200) + 'px)';
+}
+window.escena = function (t) {
+  var tapped = false;
+  // 1 · Práctica que baja
+  bloque($('alumno'), 'pau', 'pau', t);
+  document.querySelectorAll('#sem i').forEach(function (el, i) {
+    el.style.height = (+el.dataset.h * easeOut(clamp((t - S.pau - 0.5 - i * 0.3) / 0.5))) + '%';
+  });
+  aparece('ult', t, S.pau + 2.4);
+  $('est').textContent = t >= S.pau + 2.4 ? 'Bajando' : 'Activo';
+  $('est').classList.toggle('mal', t >= S.pau + 2.4);
+
+  // 2 · Señales
+  bloque($('senal'), 'senales', 'senales', t);
+  ['e1', 'e2', 'e3'].forEach(function (id, i) { aparece(id, t, S.senales + 0.4 + i * 0.6, 50); });
+  aparece('suelto', t, S.senales + 2.6);
+
+  // 3 y 4 · Ya no pagó
+  bloque($('pagos'), 'nollego', 'cuesta', t);
+  ['m1', 'm2', 'm3'].forEach(function (id, i) { aparece(id, t, S.nollego + 0.4 + i * 0.6, 50); });
+  $('pnum').textContent = t >= S.cuesta ? '−' + pesos(Math.round(cuenta(t, S.cuesta + 0.3, 1.6, 1600) / 10) * 10)  : '—';
+
+  // 5 · Un año
+  bloque($('anioc'), 'anio', 'anio', t);
+  document.querySelectorAll('#meses div').forEach(function (el, i) {
+    el.style.transform = 'scale(' + back(clamp((t - S.anio - 0.4 - i * 0.12) / 0.3)) + ')';
+  });
+  $('anum').textContent = '−' + pesos(Math.round(cuenta(t, S.anio + 0.4, 1.9, 19200) / 100) * 100);
+
+  // 6 · Giro
+  giro($('giro'), t, 'giro');
+
+  // 7 · Lista
+  telefono($('phone1'), 'lista', 'lista', t);
+  ['a1', 'a2', 'a3'].forEach(function (id, i) { aparece(id, t, S.lista + 0.8 + i * 0.6, 40); });
+  aparece('esc', t, S.lista + 3.0);
+  var tapT = S.lista + 4.2;
+  if (t > tapT - 0.5 && t < tapT + 0.4 && t < E.lista) tapped = toque(t, tapT, $('esc'));
+  $('a3').classList.toggle('sel', t >= S.lista + 3.0);
+
+  // 8 · Mensaje
+  telefono($('phone2'), 'mensaje', 'mensaje', t);
+  pop($('b1'), t, S.mensaje + 0.7); pop($('b2'), t, S.mensaje + 2.2); aparece('dec', t, S.mensaje + 3.0);
+  return tapped;
+};
+</script>
+</body></html>

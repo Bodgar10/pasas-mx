@@ -1,0 +1,31 @@
+{
+  "fecha": "2026-12-11",
+  "dia": "viernes",
+  "linea": "Caso práctico · el corte de quincena de los fisios",
+  "plantilla": "caso-corte-quincena.html",
+  "nombre": "caso-corte-quincena",
+  "url": "bodgar.dev/plataformas/fisioterapia",
+  "idioma": "es-MX",
+  "portada": {
+    "etiqueta": "Caso práctico",
+    "titulo": "Caso práctico: *el corte de quincena*",
+    "dato": { "num": "≈ 8 horas", "texto": "al mes armando el pago de los fisios", "tipo": "perd" }
+  },
+  "story": {
+    "chip": "Caso práctico",
+    "titulo": "Agenda, libreta y recibos: *4 horas cada quincena.*",
+    "texto": "La cuenta, lo primero que construiría y lo que mediría."
+  },
+  "post": "Caso práctico: una clínica de fisioterapia con 4 fisios, a los que les paga por sesión.\n\nCada quincena juntas la agenda, la libreta y los recibos, y cuentas fisio por fisio. Con cifras de ejemplo: 4 horas por corte, 2 cortes al mes, son 8 horas al mes; casi 100 horas al año. Y cada diferencia («di 38 sesiones y me pagaste 36») es una discusión con tu equipo.\n\nLo primero que construiría: cada sesión que se cierra en la agenda queda ligada al fisio que la dio, sin libreta aparte. El día 15, el corte sale solo, con el detalle sesión por sesión, y cada fisio ve el suyo. Cuánto se paga por sesión lo defines tú.\n\nY mediría dos cosas: cuántas horas toma el corte y cuántas diferencias te reclaman por quincena.\n\nLas cifras son un ejemplo, no un resultado. Si quieres que revise el proceso de tu clínica, entra a bodgar.dev/plataformas/fisioterapia (link en la bio). Diagnóstico sin costo.\n\n#fisioterapia #clinica #rehabilitacion #administracion #pymesmexico",
+  "escenas": [
+    { "id": "caso", "titulo": "Caso práctico", "voz": "Caso práctico. Una clínica con cuatro fisios, a los que les paga por sesión." },
+    { "id": "corte", "titulo": "El corte, a mano", "voz": "Cada quincena juntas la agenda, la libreta y los recibos. Y cuentas, fisio por fisio. Y alguien reclama." },
+    { "id": "cuenta", "titulo": "Hagamos la cuenta", "voz": "Hagamos la cuenta. Cuatro horas por corte, dos cortes al mes: ocho horas al mes." },
+    { "id": "total", "titulo": "≈ 96 horas al año", "voz": "Casi cien horas al año. Y cada diferencia, una discusión con tu equipo." },
+    { "id": "primero", "titulo": "Lo primero que construiría", "voz": "Esto es lo primero que construiría." },
+    { "id": "cierra", "titulo": "Cada sesión, con su fisio", "voz": "Cada sesión que se cierra en la agenda queda ligada al fisio que la dio. Sin libreta aparte." },
+    { "id": "sale", "titulo": "El corte sale solo", "voz": "El día quince, el corte sale solo, sesión por sesión. Y cada fisio ve el suyo." },
+    { "id": "medir", "titulo": "Lo que mediría", "voz": "Y mediría dos cosas: cuántas horas toma el corte, y cuántas diferencias te reclaman por quincena." },
+    { "id": "cierre", "titulo": "¿Revisamos tu clínica?", "voz": "Así pienso cada proceso de una clínica. Si quieres que revise el tuyo, entra a bodgar punto dev." }
+  ]
+}

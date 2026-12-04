@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Fisioterapia · pérdida: cada fisio con su propia libreta; recepción dice «no hay lugar» y otro fisio tenía horas libres.
+   Cifras de ejemplo. Qué fisio puede hacer una valoración lo decide la clínica. */
+.pac{display:flex;align-items:center;gap:22px;padding:30px 36px;border-bottom:1px solid var(--linea)}
+.pac .av{width:96px;height:96px;font-size:40px;background:#5B8DB8}
+.pac b{display:block;font-size:38px}.pac span{font-size:27px;color:var(--gris)}
+.estado{margin-left:auto;font-family:M;font-weight:600;font-size:24px;padding:10px 16px;border-radius:14px;background:var(--suave);color:var(--tinta);white-space:nowrap}
+.pide{display:flex;gap:16px;padding:26px 36px 32px;flex-wrap:wrap}
+.pide span{font-family:M;font-weight:600;font-size:26px;padding:12px 18px;border-radius:14px;background:var(--arena);color:#6d6253;opacity:0}
+.globo{position:absolute;left:150px;right:120px;top:1110px;background:#fff;color:var(--tinta);border-radius:36px 36px 36px 10px;padding:32px 36px;font-size:42px;font-weight:700;line-height:1.25;box-shadow:0 24px 50px rgba(0,0,0,.35);opacity:0}
+.globo small{display:block;margin-top:12px;font-size:24px;font-weight:600;color:var(--gris)}
+.globo.der{left:120px;right:150px;border-radius:36px 36px 10px 36px;background:#FBEADF}
+/* Libreta de Ana */
+.libreta{position:absolute;left:120px;right:120px;top:620px;background:#FFF8E1;color:#3b3a33;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.35);padding:30px 44px 40px 110px;opacity:0;
+  background-image:linear-gradient(transparent 0,transparent 74px,#E7D9AE 74px,#E7D9AE 76px);background-size:100% 76px;background-position:0 26px}
+.libreta:before{content:'';position:absolute;left:78px;top:0;bottom:0;width:3px;background:#E3A49A}
+.libreta .lt{font-family:B;font-weight:700;font-size:40px;height:76px;line-height:76px;color:var(--tinta)}
+.renglon{height:76px;line-height:76px;font-family:M;font-size:32px;display:flex;justify-content:space-between;opacity:0}
+.renglon .x{color:var(--terra2);font-weight:600}
+.sello{position:absolute;left:330px;top:1110px;font-family:B;font-weight:800;font-size:64px;color:var(--terra);border:7px solid var(--terra);border-radius:22px;padding:14px 30px;transform:rotate(-8deg);background:rgba(251,234,223,.92);opacity:0}
+/* Dos agendas */
+.dos{display:flex;gap:20px;padding:28px 30px 10px}
+.col{flex:1}
+.col h3{margin:0 0 16px;display:flex;align-items:center;gap:14px;font-size:34px}
+.col h3 .av{width:58px;height:58px;font-size:26px}
+.slot{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:22px 20px;border-radius:18px;font-size:28px;font-weight:700;opacity:0}
+.slot .h{font-family:M;font-weight:600;font-size:26px}
+.slot.oc{background:#EFE9DF;color:#8d8272}
+.slot.li{background:var(--verde2);color:var(--verde);border:4px dashed var(--verde)}
+.nadie{margin:6px 30px 30px;padding:20px 24px;border-radius:18px;background:#FBEADF;font-size:30px;font-weight:700;color:var(--terra2);text-align:center;opacity:0}
+/* Se fueron */
+.gente{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:34px 46px 20px}
+.per{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0}
+.per .av{width:104px;height:104px;font-size:42px;background:#C9C2B5}
+.per span{font-family:M;font-size:20px;color:var(--gris)}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:26px 36px 30px;border-top:1px solid var(--linea)}
+/* Teléfono: agenda de la clínica */
+.otop{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px}
+.otop b{font-size:30px}.otop span{font-family:M;font-size:22px;color:rgba(244,241,234,.7)}
+.filtro{margin:24px 26px 10px;display:flex;gap:12px}
+.filtro span{font-family:M;font-weight:600;font-size:22px;padding:10px 16px;border-radius:12px;background:var(--suave);color:var(--tinta)}
+.filtro span.on{background:var(--tinta);color:var(--crema)}
+.hl{display:flex;align-items:center;gap:16px;margin:12px 26px 0;padding:20px 20px;border-radius:18px;border:3px solid var(--linea);background:#fff;font-size:26px;font-weight:700;opacity:0}
+.hl .h{font-family:M;font-weight:600;font-size:24px;width:84px;color:var(--tinta)}
+.hl .av{width:50px;height:50px;font-size:22px}
+.hl .st{margin-left:auto;font-family:M;font-size:21px;color:var(--verde);font-weight:600}
+.hl.sel{border-color:var(--verde);background:var(--verde2)}
+.regla{margin:18px 26px 0;font-family:M;font-size:20px;font-weight:600;color:var(--gris);text-align:center;opacity:0}
+.btnc{position:absolute;left:26px;right:26px;bottom:20px;background:var(--verde);color:#fff;border-radius:20px;padding:26px;text-align:center;font-size:28px;font-weight:700;opacity:0}
+</style></head>
+<body><div class="frame" id="frame">
+  <div class="marca">bodgar<b>.</b>dev · clínicas de fisioterapia</div>
+
+  <div class="tit" id="t-llama"><h1>Sofía quiere <em>después de las 6</em></h1></div>
+  <div class="tit" id="t-nohay"><h1>«No hay <em>lugar»</em></h1></div>
+  <div class="tit" id="t-luis"><h1>Luis tenía <em>3 horas libres</em></h1></div>
+  <div class="tit" id="t-mes"><h1>≈ 8 pacientes <em>al mes</em></h1><p>Ejemplo: 2 por semana</p></div>
+  <div class="tit" id="t-cuenta"><h1>≈ $5,600 <em>al mes</em></h1><p>Ejemplo: 8 primeras sesiones × $700</p></div>
+  <div class="tit" id="t-giro"><h1>¿Y si vieras <em>todas?</em></h1></div>
+  <div class="tit" id="t-juntas"><h1>Todas las agendas, <em>juntas</em></h1></div>
+  <div class="tit" id="t-agenda"><h1>Sofía agenda <em>con Luis</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>¿Tu recepción ve <em>todas?</em></h1></div>
+
+  <!-- 1 · La llamada -->
+  <div class="card" id="llamada">
+    <div class="ccab"><span>Llamada · 10:15</span><span class="ej">Ejemplo</span></div>
+    <div class="pac"><div class="av">S</div><div><b>Sofía N.</b><span>Paciente nueva</span></div><span class="estado">Primera cita</span></div>
+    <div class="pide"><span id="p1">Valoración</span><span id="p2">Esta semana</span><span id="p3">Después de las 6 PM</span></div>
+  </div>
+  <div class="globo" id="g1">¿Tienen algo después de las 6? Salgo tarde del trabajo.<small>Sofía, por teléfono</small></div>
+
+  <!-- 2 · La libreta de Ana -->
+  <div class="libreta" id="lib">
+    <div class="lt">Ana · tarde</div>
+    <div class="renglon" id="r1"><span>Lun 6:00 · ocupado</span><span class="x">✗</span></div>
+    <div class="renglon" id="r2"><span>Mar 6:00 · ocupado</span><span class="x">✗</span></div>
+    <div class="renglon" id="r3"><span>Mié 6:00 · ocupado</span><span class="x">✗</span></div>
+    <div class="renglon" id="r4"><span>Jue 6:00 · ocupado</span><span class="x">✗</span></div>
+  </div>
+  <div class="sello" id="sello">No hay lugar</div>
+
+  <!-- 3 · Ana llena, Luis libre -->
+  <div class="card" id="dos">
+    <div class="ccab"><span>Hoy · después de las 6</span><span class="ej">Ejemplo</span></div>
+    <div class="dos">
+      <div class="col"><h3><span class="av" style="background:#9C7BB5">A</span>Ana</h3>
+        <div class="slot oc" id="a1"><span class="h">6:00</span>Ocupado</div>
+        <div class="slot oc" id="a2"><span class="h">7:00</span>Ocupado</div>
+        <div class="slot oc" id="a3"><span class="h">8:00</span>Ocupado</div></div>
+      <div class="col"><h3><span class="av" style="background:#6E9C82">L</span>Luis</h3>
+        <div class="slot li" id="l1"><span class="h">6:00</span>Libre</div>
+        <div class="slot li" id="l2"><span class="h">7:00</span>Libre</div>
+        <div class="slot li" id="l3"><span class="h">8:00</span>Libre</div></div>
+    </div>
+    <div class="nadie" id="nadie">Estaban en otra libreta. Nadie las vio.</div>
+  </div>
+
+  <!-- 4 y 5 · Un mes -->
+  <div class="card" id="mesc">
+    <div class="ccab"><span>Se fueron sin cita · un mes</span><span class="ej">Ejemplo</span></div>
+    <div class="gente" id="gente"></div>
+    <div class="total"><span id="tlab">2 por semana</span><b id="tnum">0</b></div>
+  </div>
+
+  <div class="giro" id="giro"></div>
+
+  <!-- 7 y 8 · Agenda de la clínica -->
+  <div class="phone" id="phone"><div class="scr">
+    <div class="otop"><b>Agenda de la clínica</b><span>Hoy</span></div>
+    <div class="filtro"><span>Todos los fisios</span><span class="on" id="fon">Después de 6 PM</span></div>
+    <div class="hl" id="h1"><span class="h">6:00</span><span class="av" style="background:#6E9C82">L</span>Luis<span class="st" id="s1">Libre</span></div>
+    <div class="hl" id="h2"><span class="h">7:00</span><span class="av" style="background:#6E9C82">L</span>Luis<span class="st">Libre</span></div>
+    <div class="hl" id="h3"><span class="h">7:00</span><span class="av" style="background:#C99A3A">M</span>Marta<span class="st">Libre</span></div>
+    <div class="hl" id="h4"><span class="h">8:00</span><span class="av" style="background:#6E9C82">L</span>Luis<span class="st">Libre</span></div>
+    <div class="regla" id="regla">Solo los fisios que tu clínica habilita para valoración</div>
+    <div class="btnc" id="btnc">✓ Sofía N. · hoy 6:00 con Luis</div>
+  </div></div>
+
+  <div id="fin">
+    <div class="pasos"><span>Llama</span><i>→</i><span>Ves todas las agendas</span><i>→</i><span class="v">Agenda</span></div>
+    <p>Te cuento cómo lo haría para tu clínica.</p>
+    <div class="url" id="url">bodgar.dev/plataformas/fisioterapia</div>
+    <div class="diag"><i>✓</i>Diagnóstico sin costo</div>
+    <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
+  </div>
+  <div id="tap"></div><div id="ripple"></div>
+</div>
+<script src="base.js"></script>
+<script>
+window.prepara = function () {
+  var h = '', sem = ['Sem 1', 'Sem 1', 'Sem 2', 'Sem 2', 'Sem 3', 'Sem 3', 'Sem 4', 'Sem 4'];
+  for (var i = 0; i < 8; i++) h += '<div class="per"><div class="av">?</div><span>' + sem[i] + '</span></div>';
+  $('gente').innerHTML = h;
+};
+function telefono(el, a, b, t) {
+  var pin = easeOut(clamp((t - S[a]) / 0.6)), pout = easeOut(clamp((t - (E[b] - 0.35)) / 0.45));
+  el.style.opacity = t >= S[a] && t < E[b] + 0.1 ? 1 : 0;
+  el.style.transform = 'translateY(' + ((1 - pin) * 900 + pout * 1200) + 'px)';
+}
+function globo(el, a, b, t, at) {
+  var on = t >= S[a] && t < E[b] + 0.1, q = clamp((t - at) / 0.35), o = 1 - clamp((t - (E[b] - 0.3)) / 0.3);
+  el.style.opacity = on ? Math.min(q, o) : 0;
+  el.style.transform = 'scale(' + (0.9 + 0.1 * back(q)) + ')';
+}
+window.escena = function (t) {
+  var tapped = false;
+  // 1 · Llamada
+  bloque($('llamada'), 'llama', 'llama', t);
+  ['p1', 'p2', 'p3'].forEach(function (id, i) { pop($(id), t, S.llama + 0.6 + i * 0.4); });
+  globo($('g1'), 'llama', 'llama', t, S.llama + 1.9);
+
+  // 2 · Libreta de Ana
+  bloque($('lib'), 'nohay', 'nohay', t);
+  ['r1', 'r2', 'r3', 'r4'].forEach(function (id, i) { aparece(id, t, S.nohay + 0.4 + i * 0.35, 30); });
+  var on2 = t >= S.nohay && t < E.nohay + 0.1, sq = clamp((t - S.nohay - 2.4) / 0.3), so = 1 - clamp((t - (E.nohay - 0.3)) / 0.3);
+  $('sello').style.opacity = on2 ? Math.min(sq, so) : 0;
+  $('sello').style.transform = 'rotate(-8deg) scale(' + (1.4 - 0.4 * easeOut(sq)) + ')';
+
+  // 3 · Dos agendas
+  bloque($('dos'), 'luis', 'luis', t);
+  ['a1', 'a2', 'a3'].forEach(function (id, i) { aparece(id, t, S.luis + 0.3 + i * 0.2, 30); });
+  ['l1', 'l2', 'l3'].forEach(function (id, i) { pop($(id), t, S.luis + 1.2 + i * 0.35); });
+  aparece('nadie', t, S.luis + 2.6);
+
+  // 4 y 5 · Un mes
+  var enM = t >= S.mes && t < E.mes + 0.1, enC = t >= S.cuenta && t < E.cuenta + 0.1;
+  if (enM || enC) bloque($('mesc'), 'mes', 'cuenta', t); else $('mesc').style.opacity = 0;
+  document.querySelectorAll('#gente .per').forEach(function (p, i) { aparece(p, t, S.mes + 0.4 + i * 0.28, 0); });
+  if (t >= S.cuenta) { $('tlab').textContent = '8 × $700'; $('tnum').textContent = '−' + pesos(Math.round(cuenta(t, S.cuenta + 0.4, 2.2, 5600) / 10) * 10); $('tnum').style.color = 'var(--terra2)'; }
+  else { $('tlab').textContent = '2 por semana × 4 semanas'; $('tnum').textContent = Math.round(cuenta(t, S.mes + 0.4, 2.3, 8)); $('tnum').style.color = ''; }
+
+  // 6 · Giro
+  giro($('giro'), t, 'giro');
+
+  // 7 y 8 · Agenda de la clínica
+  telefono($('phone'), 'juntas', 'agenda', t);
+  pop($('fon'), t, S.juntas + 0.8);
+  ['h1', 'h2', 'h3', 'h4'].forEach(function (id, i) { aparece(id, t, S.juntas + 1.2 + i * 0.3, 40); });
+  aparece('regla', t, S.juntas + 2.6);
+  var tapT = S.agenda + 1.0;
+  if (t > tapT - 0.5 && t < tapT + 0.4) tapped = toque(t, tapT, $('h1'));
+  var sel = t >= tapT;
+  $('h1').classList.toggle('sel', sel); $('s1').textContent = sel ? 'Sofía N.' : 'Libre';
+  aparece('btnc', t, tapT + 0.5);
+  return tapped;
+};
+</script>
+</body></html>

@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-09",
+  "dia": "miércoles",
+  "linea": "Psicología · pérdida · paquetes contados a mano",
+  "plantilla": "psico-paquete.html",
+  "nombre": "psico-paquete",
+  "url": "bodgar.dev/plataformas/psicologia",
+  "idioma": "es-MX",
+  "origen": "fisio-paquete-sesiones",
+  "portada": {
+    "etiqueta": "Psicología",
+    "titulo": "Pagó 8 sesiones. *¿Cuántas lleva?*",
+    "dato": { "num": "≈ $2,800", "texto": "al mes en sesiones sin cobrar", "tipo": "perd" }
+  },
+  "story": {
+    "chip": "Nuevo reel",
+    "titulo": "La libreta dice 6. *La agenda, 9.*",
+    "texto": "Lo que cuesta llevar a mano los paquetes de sesiones."
+  },
+  "post": "Valeria pagó un paquete de 8 sesiones. ¿Cuántas lleva? La cuenta está en tu libreta, con tachones.\n\nLa libreta dice 6, pero en la agenda ya van 9. La sesión 9 se dio y nadie la cobró. Si pasa 4 veces al mes, a $700 la sesión, son $2,800.\n\nSi registras cada sesión en tu agenda, el paquete la descuenta solo. Cuando quedan 2, te avisa a ti y a tu paciente. Si sigue con otro paquete lo deciden ella y tú; pero cada sesión que das queda cobrada. Sin notas ni datos clínicos de por medio.\n\nLas cifras del video son un ejemplo, no un resultado. Si te pasa, te cuento cómo lo haría para tu consultorio: bodgar.dev/plataformas/psicologia (link en la bio). Diagnóstico sin costo.\n\n#psicologia #psicologos #consultoriopsicologico #psicologiamexico #emprendedoresdelasalud",
+  "escenas": [
+    { "id": "paquete", "titulo": "Valeria pagó 8 sesiones", "voz": "Valeria pagó un paquete de ocho sesiones. Hoy tiene su sesión." },
+    { "id": "libreta", "titulo": "La cuenta, en una libreta", "voz": "¿Cuántas lleva? La cuenta está en tu libreta, con tachones." },
+    { "id": "agenda", "titulo": "La 9 salió gratis", "voz": "La libreta dice seis. Pero en la agenda ya van nueve. La sesión nueve se dio, y nadie la cobró." },
+    { "id": "mes", "titulo": "≈ $2,800 al mes", "voz": "Si eso pasa cuatro veces al mes, a setecientos pesos la sesión, son dos mil ochocientos pesos." },
+    { "id": "giro", "titulo": "¿Y si se contara sola?", "voz": "¿Y si la cuenta se llevara sola?" },
+    { "id": "registro", "titulo": "Registras y se descuenta", "voz": "Registras la sesión de Valeria en tu agenda. Y el paquete la descuenta solo." },
+    { "id": "aviso", "titulo": "Quedan 2: aviso", "voz": "Cuando le quedan dos, te llega un aviso. Y a Valeria también." },
+    { "id": "cobrada", "titulo": "Cada sesión, cobrada", "voz": "Si sigue con otro paquete, lo deciden ella y tú. Pero cada sesión que das queda cobrada." },
+    { "id": "cierre", "titulo": "¿Cuentas sesiones a mano?", "voz": "Si en tu consultorio los paquetes se cuentan a mano, te cuento cómo lo haría. Entra a bodgar punto dev." }
+  ]
+}

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Viernes · caso práctico: el corte de quincena de los fisios, armado a mano (pago por sesión).
+   Cuenta → primer flujo (cada sesión cerrada ligada a su fisio; corte automático) → qué mediría.
+   Cifras de ejemplo: 4 h por quincena × 2 = 8 h al mes ≈ 96 h al año. Sin montos de pago: la tarifa la define la clínica. */
+.caso{padding:40px 36px 36px}
+.caso .k{font-family:M;font-weight:600;font-size:28px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra2)}
+.caso h2{margin:16px 0 26px;font-family:B;font-weight:800;font-size:58px;line-height:1.05}
+.dato{display:flex;align-items:center;gap:16px;font-size:32px;font-weight:600;padding:12px 0;opacity:0}
+.dato i{width:18px;height:18px;border-radius:5px;background:var(--terra);flex:none}
+/* 2 · Tres fuentes */
+.fuentes{display:flex;gap:16px;padding:28px 30px 10px}
+.fu{flex:1;border-radius:20px;padding:20px 14px;text-align:center;border:3px solid var(--linea);opacity:0}
+.fu .ic{font-size:44px;line-height:1}
+.fu b{display:block;margin-top:8px;font-size:28px}
+.fu small{display:block;font-family:M;font-size:20px;color:var(--gris);margin-top:4px}
+.fu.lib{background:#FFF8E1}
+.cmp{display:flex;align-items:center;gap:18px;padding:22px 36px;border-top:1px solid var(--linea);font-size:30px;font-weight:600;opacity:0}
+.cmp .av{width:56px;height:56px;font-size:24px}
+.cmp .der{margin-left:auto;font-family:M;font-weight:600;font-size:26px}
+.cmp .der s{color:var(--gris)}
+.cmp .der em{font-style:normal;color:var(--terra2)}
+.reclamo{margin:4px 36px 30px;padding:20px 24px;border-radius:20px 20px 20px 6px;background:#FBEADF;font-size:29px;font-weight:700;color:var(--terra2);opacity:0}
+/* 6 · Agenda del fisio */
+.otop{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px}
+.otop b{font-size:30px}.otop span{font-family:M;font-size:22px;color:rgba(244,241,234,.7)}
+.ses{display:flex;align-items:center;gap:16px;margin:16px 26px 0;padding:20px;border-radius:18px;border:3px solid var(--linea);background:#fff;font-size:26px;font-weight:700;opacity:0}
+.ses .h{font-family:M;font-weight:600;font-size:23px;width:80px}
+.ses .st{margin-left:auto;font-family:M;font-size:21px;font-weight:600;color:var(--gris)}
+.ses.ok3{border-color:var(--verde);background:#F2F8F4}
+.ses.ok3 .st{color:var(--verde)}
+.btnc{position:absolute;left:26px;right:26px;bottom:44px;background:var(--terra);color:#fff;border-radius:20px;padding:24px;text-align:center;font-size:28px;font-weight:700;opacity:0}
+.btnc.ok2{background:var(--verde)}
+.liga{position:absolute;left:26px;right:26px;bottom:150px;font-family:M;font-size:20px;font-weight:600;color:var(--gris);text-align:center;opacity:0}
+/* 7 · El corte */
+.cf{display:flex;align-items:center;gap:18px;padding:22px 36px;border-bottom:1px solid var(--linea);font-size:31px;font-weight:600;opacity:0}
+.cf .av{width:58px;height:58px;font-size:26px}
+.cf .der{margin-left:auto;font-family:M;font-weight:600;font-size:28px}
+.cf .ver{font-family:M;font-size:20px;color:var(--verde);background:var(--verde2);padding:6px 12px;border-radius:10px;margin-left:16px}
+.cnota{padding:22px 36px 28px;font-size:26px;font-weight:600;color:var(--gris);opacity:0}
+/* 3-4 · Ecuación */
+.term{display:flex;align-items:center;gap:22px;padding:24px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.term .op{width:60px;font-family:B;font-weight:800;font-size:56px;color:var(--terra);text-align:center}
+.term b{font-family:B;font-weight:800;font-size:62px;min-width:250px}
+.term span{font-size:29px;font-weight:600;color:var(--gris);line-height:1.25}
+.res{display:flex;justify-content:space-between;align-items:baseline;padding:28px 36px 34px;background:var(--suave)}
+.res span{font-size:32px;font-weight:700}
+.res b{font-family:B;font-weight:800;font-size:92px;color:var(--terra2)}
+.nota2{padding:20px 36px 28px;font-size:27px;font-weight:600;color:var(--gris);opacity:0}
+/* 8 · Medir */
+.mt{display:flex;align-items:center;gap:26px;padding:28px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.mt b{font-family:B;font-weight:800;font-size:60px;line-height:1;color:var(--verde);white-space:nowrap;min-width:210px;text-align:center}
+.mt span{font-size:30px;font-weight:700;line-height:1.25}
+.mt small{display:block;font-size:23px;font-weight:600;color:var(--gris);margin-top:4px}
+.mn{padding:24px 36px 30px;font-size:27px;font-weight:600;color:var(--gris);opacity:0}
+</style></head>
+<body><div class="frame" id="frame">
+  <div class="marca">bodgar<b>.</b>dev · caso práctico</div>
+
+  <div class="tit" id="t-caso"><h1>Caso <em>práctico</em></h1></div>
+  <div class="tit" id="t-corte"><h1>El corte, <em>a mano</em></h1></div>
+  <div class="tit" id="t-cuenta"><h1>Hagamos la <em>cuenta</em></h1><p>Ejemplo</p></div>
+  <div class="tit" id="t-total"><h1>≈ 96 horas <em>al año</em></h1><p>Ejemplo: 8 h × 12 meses</p></div>
+  <div class="tit" id="t-primero"><h1>Lo primero que <em>construiría</em></h1></div>
+  <div class="tit" id="t-cierra"><h1>Cada sesión, <em>con su fisio</em></h1></div>
+  <div class="tit" id="t-sale"><h1>El corte sale <em>solo</em></h1></div>
+  <div class="tit" id="t-medir"><h1>Lo que <em>mediría</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>¿Revisamos tu <em>clínica?</em></h1></div>
+
+  <!-- 1 · El caso -->
+  <div class="card" id="caso">
+    <div class="caso">
+      <div class="k">Caso práctico · ejemplo</div>
+      <h2>Clínica de fisioterapia</h2>
+      <div class="dato" id="d1"><i></i>4 fisioterapeutas</div>
+      <div class="dato" id="d2"><i></i>A cada uno se le paga por sesión</div>
+      <div class="dato" id="d3"><i></i>Corte cada quincena</div>
+    </div>
+  </div>
+
+  <!-- 2 · El corte a mano -->
+  <div class="card" id="corte">
+    <div class="ccab"><span>Corte · 1 al 15</span><span class="ej">Ejemplo</span></div>
+    <div class="fuentes">
+      <div class="fu" id="f1"><div class="ic">📅</div><b>Agenda</b><small>citas</small></div>
+      <div class="fu lib" id="f2"><div class="ic">📒</div><b>Libreta</b><small>asistencias</small></div>
+      <div class="fu" id="f3"><div class="ic">🧾</div><b>Recibos</b><small>cobros</small></div>
+    </div>
+    <div class="cmp" id="k1"><div class="av" style="background:#6E9C82">L</div>Luis<span class="der">agenda 38 · libreta <em>36</em></span></div>
+    <div class="reclamo" id="rec">«Di 38 sesiones y me pagaste 36.»</div>
+  </div>
+
+  <!-- 3 · La cuenta -->
+  <div class="card" id="cuenta">
+    <div class="ccab"><span>La cuenta · ejemplo</span><span>Al mes</span></div>
+    <div class="term" id="c1"><span class="op"></span><b>4 h</b><span>armando cada<br>corte</span></div>
+    <div class="term" id="c2"><span class="op">×</span><b>2</b><span>quincenas</span></div>
+    <div class="res"><span>= al mes</span><b id="cres">0 h</b></div>
+  </div>
+
+  <!-- 4 · El año -->
+  <div class="card" id="total">
+    <div class="ccab"><span>La cuenta · ejemplo</span><span>Al año</span></div>
+    <div class="term" id="e1"><span class="op"></span><b>8 h</b><span>al mes</span></div>
+    <div class="term" id="e2"><span class="op">×</span><b>12</b><span>meses</span></div>
+    <div class="res"><span>= al año</span><b id="eres">0 h</b></div>
+    <div class="nota2" id="enota">Y cada diferencia, una discusión con tu equipo.</div>
+  </div>
+
+  <div class="giro" id="giro"></div>
+
+  <!-- 6 · La sesión se cierra en la agenda -->
+  <div class="phone" id="phone1"><div class="scr">
+    <div class="otop"><b>Agenda · Luis</b><span>Hoy</span></div>
+    <div class="ses ok3" id="s1"><span class="h">9:00</span>Sesión<span class="st">✓ Dada</span></div>
+    <div class="ses ok3" id="s2"><span class="h">10:00</span>Sesión<span class="st">✓ Dada</span></div>
+    <div class="ses" id="s3"><span class="h">11:00</span>Sesión<span class="st" id="st3">En curso</span></div>
+    <div class="liga" id="liga">Queda ligada a Luis. Sin libreta aparte.</div>
+    <div class="btnc" id="btnc">Cerrar sesión de las 11:00</div>
+  </div></div>
+
+  <!-- 7 · El corte sale solo -->
+  <div class="card" id="sale">
+    <div class="ccab"><span>Corte · 1 al 15 de diciembre</span><span class="ej">Ejemplo</span></div>
+    <div class="cf" id="q1"><div class="av" style="background:#9C7BB5">A</div>Ana<span class="der">46 sesiones</span><span class="ver">detalle</span></div>
+    <div class="cf" id="q2"><div class="av" style="background:#6E9C82">L</div>Luis<span class="der">38 sesiones</span><span class="ver">detalle</span></div>
+    <div class="cf" id="q3"><div class="av" style="background:#C99A3A">M</div>Marta<span class="der">41 sesiones</span><span class="ver">detalle</span></div>
+    <div class="cf" id="q4"><div class="av" style="background:#5B8DB8">J</div>Jorge<span class="der">29 sesiones</span><span class="ver">detalle</span></div>
+    <div class="cnota" id="cnota">Cada fisio ve su propio detalle, sesión por sesión.</div>
+  </div>
+
+  <!-- 8 · Qué mediría -->
+  <div class="card" id="medir">
+    <div class="ccab"><span>Dos números</span><span>Cada mes</span></div>
+    <div class="mt" id="m1"><b>8 h → ?</b><span>Horas armando el corte<small>al mes</small></span></div>
+    <div class="mt" id="m2"><b>? </b><span>Diferencias que te reclaman<small>por quincena</small></span></div>
+    <div class="mn" id="mn">Si no bajan, se ajusta antes de construir lo siguiente.</div>
+  </div>
+
+  <div id="fin">
+    <div class="pasos"><span>La cuenta</span><i>→</i><span>Un flujo</span><i>→</i><span class="v">Se mide</span></div>
+    <p>Así pienso cada proceso de una clínica.</p>
+    <div class="url" id="url">bodgar.dev/plataformas/fisioterapia</div>
+    <div class="diag"><i>✓</i>Diagnóstico sin costo</div>
+    <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
+  </div>
+  <div id="tap"></div><div id="ripple"></div>
+</div>
+<script src="base.js"></script>
+<script>
+function telefono(el, a, b, t) {
+  var pin = easeOut(clamp((t - S[a]) / 0.6)), pout = easeOut(clamp((t - (E[b] - 0.35)) / 0.45));
+  el.style.opacity = t >= S[a] && t < E[b] + 0.1 ? 1 : 0;
+  el.style.transform = 'translateY(' + ((1 - pin) * 900 + pout * 1200) + 'px)';
+}
+window.escena = function (t) {
+  var tapped = false;
+  // 1 · El caso
+  bloque($('caso'), 'caso', 'caso', t);
+  ['d1', 'd2', 'd3'].forEach(function (id, i) { aparece(id, t, S.caso + 0.6 + i * 0.6, 40); });
+
+  // 2 · El corte a mano
+  bloque($('corte'), 'corte', 'corte', t);
+  ['f1', 'f2', 'f3'].forEach(function (id, i) { pop($(id), t, S.corte + 0.4 + i * 0.4); });
+  aparece('k1', t, S.corte + 2.0, 50);
+  pop($('rec'), t, S.corte + 3.2);
+
+  // 3 · La cuenta
+  bloque($('cuenta'), 'cuenta', 'cuenta', t);
+  aparece('c1', t, S.cuenta + 0.4, 50); aparece('c2', t, S.cuenta + 1.2, 50);
+  $('cres').textContent = Math.round(cuenta(t, S.cuenta + 2.2, 1.0, 8)) + ' h';
+
+  // 4 · El año
+  bloque($('total'), 'total', 'total', t);
+  aparece('e1', t, S.total + 0.3, 50); aparece('e2', t, S.total + 0.9, 50);
+  $('eres').textContent = '≈ ' + Math.round(cuenta(t, S.total + 1.5, 1.2, 96)) + ' h';
+  aparece('enota', t, S.total + 2.8);
+
+  // 5 · Giro
+  giro($('giro'), t, 'primero');
+
+  // 6 · La sesión se cierra
+  telefono($('phone1'), 'cierra', 'cierra', t);
+  ['s1', 's2', 's3'].forEach(function (id, i) { aparece(id, t, S.cierra + 0.7 + i * 0.35, 40); });
+  aparece('btnc', t, S.cierra + 1.8);
+  var tapT = S.cierra + 2.8;
+  if (t > tapT - 0.5 && t < tapT + 0.4 && t < E.cierra) tapped = toque(t, tapT, $('btnc'));
+  var ok = t >= tapT;
+  $('btnc').textContent = ok ? '✓ Sesión cerrada' : 'Cerrar sesión de las 11:00';
+  $('btnc').classList.toggle('ok2', ok);
+  $('s3').classList.toggle('ok3', ok); $('st3').textContent = ok ? '✓ Dada' : 'En curso';
+  aparece('liga', t, tapT + 0.4);
+
+  // 7 · El corte sale solo
+  bloque($('sale'), 'sale', 'sale', t);
+  ['q1', 'q2', 'q3', 'q4'].forEach(function (id, i) { aparece(id, t, S.sale + 0.5 + i * 0.35, 50); });
+  aparece('cnota', t, S.sale + 2.6);
+
+  // 8 · Medir
+  bloque($('medir'), 'medir', 'medir', t);
+  ['m1', 'm2'].forEach(function (id, i) { aparece(id, t, S.medir + 0.8 + i * 1.8, 50); });
+  aparece('mn', t, S.medir + 4.2);
+  return tapped;
+};
+</script>
+</body></html>
