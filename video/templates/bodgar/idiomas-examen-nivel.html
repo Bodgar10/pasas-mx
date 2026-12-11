@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Idiomas · pérdida: cada interesado nuevo cuesta una clase solo para saber su nivel.
+   Cifras de ejemplo, de la tarjeta «Alumnos nuevos · placement test» de la landing: 6 interesados × 1 hora × $250 = $1,500 al mes.
+   A qué grupo entra lo decide la maestra o el maestro. */
+/* Chat */
+.mcab{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;gap:16px;padding:0 26px 22px}
+.mcab b{display:block;font-size:28px}.mcab span{font-family:M;font-size:20px;color:rgba(244,241,234,.7)}
+.mcab .av{width:58px;height:58px;font-size:26px;background:#C99A3A}
+.bur{margin:26px 90px 0 26px;padding:22px 24px;border-radius:24px 24px 24px 8px;background:var(--suave);color:var(--tinta);font-size:29px;font-weight:600;line-height:1.35;opacity:0}
+.bur small{display:block;margin-top:8px;font-family:M;font-size:18px;color:var(--gris)}
+/* Agenda: la hora de evaluación */
+.dia .hora{display:flex;align-items:center;gap:22px;padding:22px 36px;border-bottom:1px solid var(--linea);font-size:30px;font-weight:600}
+.dia .hora span{width:120px;font-family:M;font-weight:600;font-size:25px;color:var(--gris)}
+.dia .slot{flex:1;height:78px;border-radius:16px;display:flex;align-items:center;padding:0 22px;font-size:28px;font-weight:700}
+.dia .lleno{background:var(--suave)}
+.dia .lleno::before{content:"";width:170px;height:12px;border-radius:6px;background:#c9d6d1}
+.dia #ev{background:#FBEADF;color:var(--terra2);border:3px dashed var(--terra);justify-content:space-between}
+.dia #ev small{font-family:M;font-size:22px;font-weight:600}
+.cobra{display:flex;justify-content:space-between;align-items:baseline;padding:22px 36px 28px}
+.cobra span{font-size:30px;font-weight:600;color:var(--gris)}
+.cobra b{font-family:B;font-weight:800;font-size:72px;color:var(--terra2);opacity:0}
+.nopago{margin:0 36px 30px;padding:18px 22px;border-radius:16px;background:var(--arena);font-size:27px;font-weight:700;color:#6d6253;text-align:center;opacity:0}
+/* Ecuación */
+.term{display:flex;align-items:center;gap:22px;padding:22px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.term .op{width:60px;font-family:B;font-weight:800;font-size:56px;color:var(--terra);text-align:center}
+.term b{font-family:B;font-weight:800;font-size:62px;min-width:170px}
+.term span{font-size:29px;font-weight:600;color:var(--gris);line-height:1.25}
+.res{display:flex;justify-content:space-between;align-items:baseline;padding:28px 36px 34px;background:var(--suave)}
+.res span{font-size:32px;font-weight:700}
+.res b{font-family:B;font-weight:800;font-size:96px;color:var(--terra2)}
+/* Teléfono: examen */
+.otop{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px}
+.otop b{font-size:30px}.otop span{font-family:M;font-size:22px;color:rgba(244,241,234,.7)}
+.prog{margin:26px 28px 0;height:14px;border-radius:7px;background:var(--arena);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--verde);border-radius:7px}
+.pn{margin:14px 28px 0;font-family:M;font-size:21px;color:var(--gris)}
+.preg{padding:20px 28px 6px;font-size:31px;font-weight:700;line-height:1.3}
+.preg em{font-style:normal;color:var(--terra2)}
+.opc{margin:14px 28px 0;padding:22px 24px;border-radius:18px;border:3px solid var(--linea);font-size:28px;font-weight:600;display:flex;align-items:center;gap:16px;opacity:0}
+.opc i{width:30px;height:30px;border-radius:50%;border:3px solid var(--gris);flex:none}
+.opc.sel{border-color:var(--verde);background:var(--verde2)}
+.opc.sel i{border-color:var(--verde);background:var(--verde);box-shadow:inset 0 0 0 5px var(--verde2)}
+/* Resultado */
+.nivel{display:flex;align-items:center;gap:28px;padding:30px 36px;border-bottom:1px solid var(--linea)}
+.nivel .big{width:150px;height:150px;border-radius:30px;background:var(--verde);color:#fff;display:grid;place-items:center;font-family:B;font-weight:800;font-size:74px;flex:none;transform:scale(0)}
+.nivel b{display:block;font-size:38px}.nivel small{display:block;margin-top:6px;font-size:26px;font-weight:600;color:var(--gris)}
+.inf{display:flex;justify-content:space-between;gap:20px;padding:22px 36px;border-bottom:1px solid var(--linea);font-size:29px;font-weight:600;opacity:0}
+.inf span{color:var(--gris);font-weight:600;flex:none}
+.inf b{text-align:right}
+.guard{margin:24px 36px 30px;padding:18px 22px;border-radius:16px;background:var(--verde2);color:var(--verde);font-size:27px;font-weight:700;text-align:center;opacity:0}
+/* Grupos */
+.gr{display:flex;align-items:center;gap:20px;margin:0;padding:26px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.gr .ic{width:70px;height:70px;border-radius:18px;background:var(--suave);color:var(--tinta);display:grid;place-items:center;font-family:B;font-weight:800;font-size:28px;flex:none}
+.gr b{display:block;font-size:31px}.gr small{display:block;margin-top:4px;font-size:24px;font-weight:600;color:var(--gris)}
+.gr .der{margin-left:auto;font-family:M;font-weight:600;font-size:26px;color:var(--gris)}
+.gr.sel{background:var(--verde2)}
+.gr.sel .ic{background:var(--verde);color:#fff}
+.gr.sel .der{color:var(--verde)}
+.tud{margin:24px 36px 30px;padding:18px 22px;border-radius:16px;background:var(--arena);font-size:27px;font-weight:700;color:#6d6253;text-align:center;opacity:0}
+</style></head>
+<body><div class="frame" id="frame">
+  <div class="marca">bodgar<b>.</b>dev · academias de idiomas</div>
+
+  <div class="tit" id="t-mensaje"><h1>«¿Qué nivel <em>tengo?»</em></h1></div>
+  <div class="tit" id="t-prueba"><h1>Una hora, <em>solo para saber</em></h1></div>
+  <div class="tit" id="t-noinscribe"><h1>Y no se <em>inscribió</em></h1></div>
+  <div class="tit" id="t-mes"><h1>≈ $1,500 <em>al mes</em></h1><p>Ejemplo: 6 × $250</p></div>
+  <div class="tit" id="t-giro"><h1>¿Y si el examen <em>se hiciera solo?</em></h1></div>
+  <div class="tit" id="t-enlace"><h1>El examen, <em>en su celular</em></h1></div>
+  <div class="tit" id="t-resultado"><h1>Te llega <em>su nivel</em></h1></div>
+  <div class="tit" id="t-decides"><h1>Tú decides <em>su grupo</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>¿Cuántas clases <em>regalas?</em></h1></div>
+
+  <!-- 1 · El mensaje -->
+  <div class="phone" id="ph1"><div class="scr">
+    <div class="mcab"><div class="av">S</div><div><b>Sofía R.</b><span>Interesada nueva</span></div></div>
+    <div class="bur" id="b1">Hola, quiero inglés para entrevistas de trabajo.<small>10:12 AM</small></div>
+    <div class="bur" id="b2">¿Qué nivel tengo? ¿En qué grupo entraría?<small>10:12 AM</small></div>
+  </div></div>
+
+  <!-- 2 y 3 · La hora de evaluación -->
+  <div class="card dia" id="dia">
+    <div class="ccab"><span>Tu agenda · martes</span><span class="ej">Ejemplo</span></div>
+    <div class="hora"><span>6:00 PM</span><div class="slot lleno"></div></div>
+    <div class="hora"><span>7:00 PM</span><div class="slot" id="ev">Evaluación · Sofía R.<small>sin costo</small></div></div>
+    <div class="hora"><span>8:00 PM</span><div class="slot lleno"></div></div>
+    <div class="cobra"><span>Esa hora te deja</span><b id="cero">$0</b></div>
+    <div class="nopago" id="nopago">Y Sofía no se inscribió</div>
+  </div>
+
+  <!-- 4 · La cuenta -->
+  <div class="card" id="ecu">
+    <div class="ccab"><span>La cuenta · ejemplo</span><span>Un mes</span></div>
+    <div class="term" id="e1"><span class="op"></span><b>6</b><span>interesados<br>= 6 horas</span></div>
+    <div class="term" id="e2"><span class="op">×</span><b>$250</b><span>tu hora<br>de clase</span></div>
+    <div class="res"><span>= al mes</span><b id="eres">$0</b></div>
+  </div>
+
+  <div class="giro" id="giro"></div>
+
+  <!-- 6 · El examen en su celular -->
+  <div class="phone" id="ph2"><div class="scr">
+    <div class="otop"><b>Examen de nivel</b><span>Tu academia</span></div>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="pn" id="pn">Pregunta 14 de 20</div>
+    <div class="preg">She <em>___</em> in Monterrey since 2019.</div>
+    <div class="opc" id="o1"><i></i>lives</div>
+    <div class="opc" id="o2"><i></i>has lived</div>
+    <div class="opc" id="o3"><i></i>is living</div>
+  </div></div>
+
+  <!-- 7 · El resultado -->
+  <div class="card" id="resul">
+    <div class="ccab"><span>Nuevo interesado</span><span class="ej">Ejemplo</span></div>
+    <div class="nivel"><div class="big" id="big">B1</div><div><b>Sofía R.</b><small>Examen de nivel · hace 2 min</small></div></div>
+    <div class="inf" id="i1"><span>Quiere</span><b>Inglés para entrevistas</b></div>
+    <div class="inf" id="i2"><span>Horario</span><b>Martes y jueves, noche</b></div>
+    <div class="guard" id="guard">✓ Guardada en tus contactos</div>
+  </div>
+
+  <!-- 8 · Tú decides el grupo -->
+  <div class="card" id="grupos">
+    <div class="ccab"><span>¿A qué grupo entra?</span><span class="ej">Ejemplo</span></div>
+    <div class="gr" id="g1"><span class="ic">A2</span><div><b>Grupo A2</b><small>Lunes y miércoles · 7 PM</small></div><span class="der">5/8</span></div>
+    <div class="gr" id="g2"><span class="ic">B1</span><div><b>Grupo B1</b><small>Martes y jueves · 8 PM</small></div><span class="der" id="cupo">6/8</span></div>
+    <div class="gr" id="g3"><span class="ic">B2</span><div><b>Grupo B2</b><small>Sábados · 10 AM</small></div><span class="der">7/8</span></div>
+    <div class="tud" id="tud">Tú decides. Sin gastar una clase.</div>
+  </div>
+
+  <div id="fin">
+    <div class="pasos"><span>Enlace</span><i>→</i><span>Examen</span><i>→</i><span class="v">Tú eliges grupo</span></div>
+    <p>Tus horas, para dar clase. No para evaluar.</p>
+    <div class="url" id="url">bodgar.dev/plataformas/idiomas</div>
+    <div class="diag"><i>✓</i>Diagnóstico sin costo</div>
+    <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
+  </div>
+  <div id="tap"></div><div id="ripple"></div>
+</div>
+<script src="base.js"></script>
+<script>
+function telefono(el, a, b, t) {
+  var pin = easeOut(clamp((t - S[a]) / 0.6)), pout = easeOut(clamp((t - (E[b] - 0.35)) / 0.45));
+  el.style.opacity = t >= S[a] && t < E[b] + 0.1 ? 1 : 0;
+  el.style.transform = 'translateY(' + ((1 - pin) * 900 + pout * 1200) + 'px)';
+}
+window.escena = function (t) {
+  // 1 · Mensaje
+  telefono($('ph1'), 'mensaje', 'mensaje', t);
+  aparece('b1', t, S.mensaje + 0.6); aparece('b2', t, S.mensaje + 1.8);
+
+  // 2 y 3 · Agenda
+  bloque($('dia'), 'prueba', 'noinscribe', t);
+  var ev = $('ev'); var q = clamp((t - S.prueba - 0.8) / 0.3);
+  ev.style.opacity = q; ev.style.transform = 'scale(' + (0.9 + 0.1 * back(q)) + ')';
+  pop($('cero'), t, S.prueba + 2.0);
+  aparece('nopago', t, S.noinscribe + 0.4);
+
+  // 4 · La cuenta
+  bloque($('ecu'), 'mes', 'mes', t);
+  aparece('e1', t, S.mes + 0.6, 50); aparece('e2', t, S.mes + 1.6, 50);
+  $('eres').textContent = pesos(Math.round(cuenta(t, S.mes + 2.6, 1.0, 1500) / 10) * 10);
+
+  // 5 · Giro
+  giro($('giro'), t, 'giro');
+
+  // 6 · Examen
+  telefono($('ph2'), 'enlace', 'enlace', t);
+  ['o1', 'o2', 'o3'].forEach(function (id, i) { aparece(id, t, S.enlace + 0.7 + i * 0.3, 40); });
+  var tt = S.enlace + 2.6, tapOn = false;
+  if (t >= S.enlace && t < E.enlace) tapOn = toque(t, tt, $('o2'));
+  $('o2').classList.toggle('sel', t >= tt);
+  var p = t >= tt + 0.4 ? 15 : 14;
+  $('pn').textContent = 'Pregunta ' + p + ' de 20';
+  $('prog').style.width = (p / 20 * 100) + '%';
+
+  // 7 · Resultado
+  bloque($('resul'), 'resultado', 'resultado', t);
+  var bq = clamp((t - S.resultado - 0.5) / 0.4); $('big').style.transform = 'scale(' + back(bq) + ')';
+  aparece('i1', t, S.resultado + 1.4, 40); aparece('i2', t, S.resultado + 2.2, 40);
+  aparece('guard', t, S.resultado + 3.2);
+
+  // 8 · Grupos
+  bloque($('grupos'), 'decides', 'decides', t);
+  ['g1', 'g2', 'g3'].forEach(function (id, i) { aparece(id, t, S.decides + 0.4 + i * 0.3, 40); });
+  var tg = S.decides + 1.8;
+  if (t >= S.decides && t < E.decides) tapOn = toque(t, tg, $('g2')) || tapOn;
+  $('g2').classList.toggle('sel', t >= tg);
+  $('cupo').textContent = t >= tg ? '7/8 ✓' : '6/8';
+  aparece('tud', t, tg + 0.5);
+  return tapOn;
+};
+</script>
+</body></html>

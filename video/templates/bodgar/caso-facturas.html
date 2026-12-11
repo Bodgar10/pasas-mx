@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Viernes · caso práctico: facturas que recepción hace a mano en una clínica de fisioterapia. Cuenta → primer flujo → qué mediría.
+   Cifras de ejemplo: 60 facturas al mes × 10 minutos = 600 minutos = 10 horas al mes. Nada de resultados prometidos: se mide y se ajusta. */
+.caso{padding:40px 36px 36px}
+.caso .k{font-family:M;font-weight:600;font-size:28px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra2)}
+.caso h2{margin:16px 0 26px;font-family:B;font-weight:800;font-size:58px;line-height:1.05}
+.dato{display:flex;align-items:center;gap:16px;font-size:32px;font-weight:600;padding:12px 0;opacity:0}
+.dato i{width:18px;height:18px;border-radius:5px;background:var(--terra);flex:none}
+/* Pasos a mano */
+.paso{display:flex;align-items:center;gap:20px;padding:22px 36px;border-bottom:1px solid var(--linea);font-size:31px;font-weight:600;opacity:0}
+.paso .n{width:52px;height:52px;border-radius:14px;background:#FBEADF;color:var(--terra2);display:grid;place-items:center;font-family:M;font-weight:600;font-size:24px;flex:none}
+.paso small{margin-left:auto;font-family:M;font-size:22px;color:var(--gris)}
+.reloj{display:flex;justify-content:space-between;align-items:baseline;padding:22px 36px 30px}
+.reloj span{font-size:30px;font-weight:600;color:var(--gris)}
+.reloj b{font-family:B;font-weight:800;font-size:76px;color:var(--terra2)}
+/* Ecuación */
+.term{display:flex;align-items:center;gap:22px;padding:22px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.term .op{width:60px;font-family:B;font-weight:800;font-size:56px;color:var(--terra);text-align:center}
+.term b{font-family:B;font-weight:800;font-size:62px;min-width:190px}
+.term span{font-size:29px;font-weight:600;color:var(--gris);line-height:1.25}
+.res{display:flex;justify-content:space-between;align-items:baseline;padding:28px 36px 34px;background:var(--suave)}
+.res span{font-size:32px;font-weight:700}
+.res b{font-family:B;font-weight:800;font-size:96px;color:var(--terra2)}
+/* Horas del mes */
+.horas{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:34px 36px 20px}
+.horas i{aspect-ratio:1;border-radius:18px;background:var(--terra);display:grid;place-items:center;font-style:normal;font-family:M;font-weight:600;font-size:24px;color:#fff;transform:scale(0)}
+.rehace{margin:6px 36px 30px;padding:18px 22px;border-radius:16px;background:#FBEADF;color:var(--terra2);font-size:27px;font-weight:700;text-align:center;opacity:0}
+/* Teléfono */
+.otop{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px}
+.otop b{font-size:30px}.otop span{font-family:M;font-size:22px;color:rgba(244,241,234,.7)}
+.pant{padding-top:150px}
+.campo{margin:20px 26px 0;padding:16px 22px;border-radius:16px;border:3px solid var(--linea);opacity:0}
+.campo small{display:block;font-family:M;font-size:19px;color:var(--gris);letter-spacing:.04em;text-transform:uppercase}
+.campo b{display:block;margin-top:4px;font-size:27px}
+.btnc{position:absolute;left:26px;right:26px;bottom:44px;background:var(--tinta);color:#fff;border-radius:20px;padding:24px;text-align:center;font-size:28px;font-weight:700;opacity:0}
+.btnc.ok2{background:var(--verde)}
+.pago{margin:30px 26px 0;padding:26px;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.pago .q{font-family:M;font-weight:600;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--verde)}
+.pago h3{margin:10px 0 4px;font-family:B;font-weight:800;font-size:56px;line-height:1}
+.pago p{margin:0;font-size:25px;font-weight:600;color:var(--gris)}
+.fac{margin:22px 26px 0;padding:22px;border-radius:18px;background:var(--suave);font-size:28px;font-weight:700;text-align:center;color:var(--tinta)}
+.fac.ok2{background:var(--verde2);color:var(--verde)}
+.fdat{margin:16px 26px 0;font-family:M;font-size:20px;color:var(--gris);text-align:center;opacity:0}
+/* Bandeja de recepción */
+.sol{display:flex;align-items:center;gap:20px;padding:24px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.sol .av{width:58px;height:58px;font-size:26px}
+.sol b{display:block;font-size:30px}.sol small{display:block;margin-top:4px;font-size:23px;font-weight:600;color:var(--verde)}
+.sol .em{margin-left:auto;padding:12px 18px;border-radius:14px;background:var(--tinta);color:#fff;font-size:24px;font-weight:700;white-space:nowrap}
+.sol .em.ok2{background:var(--verde2);color:var(--verde)}
+.sincop{margin:24px 36px 30px;padding:18px 22px;border-radius:16px;background:var(--arena);font-size:27px;font-weight:700;color:#6d6253;text-align:center;opacity:0}
+/* Medir */
+.medir{padding:36px}
+.medir .k{font-size:32px;font-weight:700;line-height:1.25}
+.medir .val{display:flex;align-items:baseline;gap:16px;margin:20px 0 26px}
+.medir .val b{font-family:B;font-weight:800;font-size:120px;line-height:1;color:var(--verde)}
+.medir .val span{font-size:38px;font-weight:700;color:var(--gris)}
+.sem2{display:inline-block;background:var(--verde2);color:var(--verde);border-radius:16px;padding:14px 20px;font-size:28px;font-weight:700;opacity:0}
+.medir .n{margin-top:26px;font-size:28px;color:var(--gris);line-height:1.35;opacity:0}
+</style></head>
+<body><div class="frame" id="frame">
+  <div class="marca">bodgar<b>.</b>dev · caso práctico</div>
+
+  <div class="tit" id="t-caso"><h1>Caso <em>práctico</em></h1></div>
+  <div class="tit" id="t-mano"><h1>La factura, <em>a mano</em></h1></div>
+  <div class="tit" id="t-cuenta"><h1>Hagamos la <em>cuenta</em></h1></div>
+  <div class="tit" id="t-mes"><h1>≈ 10 horas <em>al mes</em></h1><p>Ejemplo: 60 × 10 minutos</p></div>
+  <div class="tit" id="t-primero"><h1>Lo primero que <em>construiría</em></h1></div>
+  <div class="tit" id="t-datos"><h1>Sus datos, <em>una sola vez</em></h1></div>
+  <div class="tit" id="t-boton"><h1>La pide <em>con un botón</em></h1></div>
+  <div class="tit" id="t-revisa"><h1>Recepción solo <em>revisa</em></h1></div>
+  <div class="tit" id="t-medir"><h1>Lo que <em>mediría</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>¿Revisamos tu <em>clínica?</em></h1></div>
+
+  <!-- 1 · El caso -->
+  <div class="card" id="caso">
+    <div class="caso">
+      <div class="k">Caso práctico · ejemplo</div>
+      <h2>Clínica de fisioterapia</h2>
+      <div class="dato" id="d1"><i></i>3 terapeutas</div>
+      <div class="dato" id="d2"><i></i>60 facturas al mes</div>
+      <div class="dato" id="d3"><i></i>Los datos llegan por mensaje</div>
+    </div>
+  </div>
+
+  <!-- 2 · Pasos a mano -->
+  <div class="card" id="mano">
+    <div class="ccab"><span>Una factura, a mano</span><span class="ej">Ejemplo</span></div>
+    <div class="paso" id="s1"><span class="n">1</span>Buscar su pago<small>días después</small></div>
+    <div class="paso" id="s2"><span class="n">2</span>Copiar RFC y nombre<small>de una foto</small></div>
+    <div class="paso" id="s3"><span class="n">3</span>Régimen y código postal</div>
+    <div class="paso" id="s4"><span class="n">4</span>Uso de la factura</div>
+    <div class="reloj"><span>Cada factura</span><b id="min">0 min</b></div>
+  </div>
+
+  <!-- 3 · La cuenta -->
+  <div class="card" id="ecu">
+    <div class="ccab"><span>La cuenta · ejemplo</span><span>Un mes</span></div>
+    <div class="term" id="e1"><span class="op"></span><b>60</b><span>facturas<br>al mes</span></div>
+    <div class="term" id="e2"><span class="op">×</span><b>10 min</b><span>cada una</span></div>
+    <div class="res"><span>= al mes</span><b id="eres">0 min</b></div>
+  </div>
+
+  <!-- 4 · Diez horas -->
+  <div class="card" id="mes">
+    <div class="ccab"><span>Recepción · un mes</span><span class="ej">Ejemplo</span></div>
+    <div class="horas" id="horas"></div>
+    <div class="total"><span>Copiando datos</span><b id="htot" style="color:var(--terra2)">0 h</b></div>
+    <div class="rehace" id="rehace">Y si un dato va mal: cancelar y rehacer</div>
+  </div>
+
+  <div class="giro" id="giro"></div>
+
+  <!-- 6 · Datos fiscales una vez -->
+  <div class="phone" id="ph1"><div class="scr">
+    <div class="otop"><b>Mis datos fiscales</b><span>Clínica</span></div>
+    <div class="campo" id="c1"><small>RFC</small><b>ABCD000000XX0</b></div>
+    <div class="campo" id="c2"><small>Nombre</small><b>Mariana López G.</b></div>
+    <div class="campo" id="c3"><small>Régimen · C.P.</small><b>Sueldos y salarios · 03100</b></div>
+    <div class="campo" id="c4"><small>Uso</small><b>Gastos médicos</b></div>
+    <div class="btnc" id="btn1">Guardar</div>
+  </div></div>
+
+  <!-- 7 · Pide su factura -->
+  <div class="phone" id="ph2"><div class="scr">
+    <div class="otop"><b>Mis pagos</b><span>Clínica</span></div>
+    <div class="pago">
+      <div class="q">✓ Pago recibido</div>
+      <h3>$700</h3>
+      <p>Sesión · 12 dic · con Ana</p>
+    </div>
+    <div class="fac" id="fac">Pedir factura</div>
+    <div class="fdat" id="fdat">Con tus datos guardados</div>
+  </div></div>
+
+  <!-- 8 · Bandeja de recepción -->
+  <div class="card" id="bandeja">
+    <div class="ccab"><span>Facturas por emitir</span><span class="ej">Ejemplo</span></div>
+    <div class="sol" id="r1"><div class="av" style="background:#5B8DB8">M</div><div><b>Mariana L.</b><small>✓ Datos · ✓ Pago ligado</small></div><span class="em" id="em1">Emitir</span></div>
+    <div class="sol" id="r2"><div class="av" style="background:#8F6BB0">J</div><div><b>Jorge R.</b><small>✓ Datos · ✓ Pago ligado</small></div><span class="em">Emitir</span></div>
+    <div class="sol" id="r3"><div class="av" style="background:#3E8E6A">C</div><div><b>Carmen T.</b><small>✓ Datos · ✓ Pago ligado</small></div><span class="em">Emitir</span></div>
+    <div class="sincop" id="sincop">Sin buscar pagos ni copiar datos</div>
+  </div>
+
+  <!-- 9 · Qué mediría -->
+  <div class="card" id="medir">
+    <div class="ccab"><span>Una sola métrica</span><span>Cada mes</span></div>
+    <div class="medir">
+      <div class="k">Minutos de recepción por factura</div>
+      <div class="val"><b>10 → ?</b><span>min</span></div>
+      <div class="sem2" id="sem2">Se mide desde el primer mes</div>
+      <div class="n" id="mn">Si no baja, se ajusta antes de construir lo siguiente.</div>
+    </div>
+  </div>
+
+  <div id="fin">
+    <div class="pasos"><span>La cuenta</span><i>→</i><span>Un flujo</span><i>→</i><span class="v">Se mide</span></div>
+    <p>Así pienso cada proceso de una clínica.</p>
+    <div class="url" id="url">bodgar.dev/plataformas/fisioterapia</div>
+    <div class="diag"><i>✓</i>Diagnóstico sin costo</div>
+    <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
+  </div>
+  <div id="tap"></div><div id="ripple"></div>
+</div>
+<script src="base.js"></script>
+<script>
+window.prepara = function () {
+  var h = ''; for (var i = 1; i <= 10; i++) h += '<i>' + i + ' h</i>'; $('horas').innerHTML = h;
+};
+function telefono(el, a, t) {
+  var pin = easeOut(clamp((t - S[a]) / 0.6)), pout = easeOut(clamp((t - (E[a] - 0.35)) / 0.45));
+  el.style.opacity = t >= S[a] && t < E[a] + 0.1 ? 1 : 0;
+  el.style.transform = 'translateY(' + ((1 - pin) * 900 + pout * 1200) + 'px)';
+}
+window.escena = function (t) {
+  var tapOn = false;
+  // 1 · El caso
+  bloque($('caso'), 'caso', 'caso', t);
+  ['d1', 'd2', 'd3'].forEach(function (id, i) { aparece(id, t, S.caso + 0.6 + i * 0.45, 40); });
+
+  // 2 · Pasos a mano
+  bloque($('mano'), 'mano', 'mano', t);
+  ['s1', 's2', 's3', 's4'].forEach(function (id, i) { aparece(id, t, S.mano + 0.5 + i * 0.6, 40); });
+  $('min').textContent = Math.round(cuenta(t, S.mano + 0.5, 2.6, 10)) + ' min';
+
+  // 3 · La cuenta
+  bloque($('ecu'), 'cuenta', 'cuenta', t);
+  aparece('e1', t, S.cuenta + 0.8, 50); aparece('e2', t, S.cuenta + 1.8, 50);
+  $('eres').textContent = Math.round(cuenta(t, S.cuenta + 2.8, 1.0, 600) / 10) * 10 + ' min';
+
+  // 4 · Diez horas
+  bloque($('mes'), 'mes', 'mes', t);
+  document.querySelectorAll('#horas i').forEach(function (h, i) { h.style.transform = 'scale(' + back(clamp((t - (S.mes + 0.4 + i * 0.15)) / 0.3)) + ')'; });
+  $('htot').textContent = Math.round(cuenta(t, S.mes + 0.4, 1.6, 10)) + ' h';
+  aparece('rehace', t, S.mes + 2.4);
+
+  // 5 · Giro
+  giro($('giro'), t, 'primero');
+
+  // 6 · Datos fiscales
+  telefono($('ph1'), 'datos', t);
+  ['c1', 'c2', 'c3', 'c4'].forEach(function (id, i) { aparece(id, t, S.datos + 0.7 + i * 0.35, 40); });
+  aparece('btn1', t, S.datos + 2.2);
+  var tg = S.datos + 3.0;
+  if (t >= S.datos && t < E.datos) tapOn = toque(t, tg, $('btn1')) || tapOn;
+  $('btn1').textContent = t >= tg ? '✓ Guardados una vez' : 'Guardar';
+  $('btn1').classList.toggle('ok2', t >= tg);
+
+  // 7 · Pide la factura
+  telefono($('ph2'), 'boton', t);
+  var tf = S.boton + 2.0;
+  if (t >= S.boton && t < E.boton) tapOn = toque(t, tf, $('fac')) || tapOn;
+  $('fac').textContent = t >= tf ? '✓ Factura solicitada' : 'Pedir factura';
+  $('fac').classList.toggle('ok2', t >= tf);
+  aparece('fdat', t, tf + 0.4);
+
+  // 8 · Bandeja
+  bloque($('bandeja'), 'revisa', 'revisa', t);
+  ['r1', 'r2', 'r3'].forEach(function (id, i) { aparece(id, t, S.revisa + 0.5 + i * 0.35, 40); });
+  var te = S.revisa + 2.2;
+  if (t >= S.revisa && t < E.revisa) tapOn = toque(t, te, $('em1')) || tapOn;
+  $('em1').textContent = t >= te ? '✓ Emitida' : 'Emitir';
+  $('em1').classList.toggle('ok2', t >= te);
+  aparece('sincop', t, te + 0.6);
+
+  // 9 · Qué mediría
+  bloque($('medir'), 'medir', 'medir', t);
+  aparece('sem2', t, S.medir + 1.6); aparece('mn', t, S.medir + 2.6);
+  return tapOn;
+};
+</script>
+</body></html>

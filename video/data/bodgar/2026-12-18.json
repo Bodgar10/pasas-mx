@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-18",
+  "dia": "viernes",
+  "linea": "Caso práctico · facturas hechas a mano en recepción",
+  "plantilla": "caso-facturas.html",
+  "nombre": "caso-facturas",
+  "url": "bodgar.dev/plataformas/fisioterapia",
+  "idioma": "es-MX",
+  "portada": {
+    "etiqueta": "Caso práctico",
+    "titulo": "Caso práctico: *la factura a mano*",
+    "dato": { "num": "≈ 10 h", "texto": "al mes de recepción copiando datos fiscales", "tipo": "perd" }
+  },
+  "story": {
+    "chip": "Caso práctico",
+    "titulo": "60 × 10 min = *10 horas*",
+    "texto": "Así atacaría las facturas que recepción hace a mano en una clínica de fisioterapia."
+  },
+  "post": "Caso práctico: una clínica de fisioterapia con 3 terapeutas. Cada mes, 60 pacientes piden factura y mandan sus datos por mensaje, días después.\n\nPara cada una, recepción busca el pago y copia RFC, nombre, régimen, código postal y uso. Unos 10 minutos por factura: 60 × 10 = 600 minutos, unas 10 horas al mes. Y si un dato va mal, hay que cancelar y rehacer.\n\nLo primero que construiría: que el paciente guarde sus datos fiscales una sola vez desde su celular y, en cada pago, pida su factura con un botón, ya ligada a ese pago. Recepción solo revisa y la emite. Y mediría una sola cosa: cuántos minutos le toma a recepción cada factura.\n\nLas cifras son un ejemplo, no un resultado. Si quieres que revise el proceso de tu clínica, entra a bodgar.dev/plataformas/fisioterapia (link en la bio). Diagnóstico sin costo.\n\n#fisioterapia #clinicas #rehabilitacion #facturacion #pymesmexico",
+  "escenas": [
+    { "id": "caso", "titulo": "Caso práctico", "voz": "Caso práctico. Una clínica de fisioterapia con tres terapeutas. Sesenta pacientes al mes piden factura." },
+    { "id": "mano", "titulo": "La factura, a mano", "voz": "Mandan sus datos por mensaje, días después. Recepción busca el pago y copia sus datos fiscales." },
+    { "id": "cuenta", "titulo": "Hagamos la cuenta", "voz": "Hagamos la cuenta. Sesenta facturas por diez minutos: seiscientos minutos al mes." },
+    { "id": "mes", "titulo": "≈ 10 horas al mes", "voz": "Unas diez horas de recepción copiando datos. Y si uno va mal, a rehacer." },
+    { "id": "primero", "titulo": "Lo primero que construiría", "voz": "Esto es lo primero que construiría." },
+    { "id": "datos", "titulo": "Sus datos, una sola vez", "voz": "El paciente guarda sus datos fiscales una sola vez, desde su celular." },
+    { "id": "boton", "titulo": "La pide con un botón", "voz": "Y en cada pago, pide su factura con un botón. Ya va ligada a ese pago." },
+    { "id": "revisa", "titulo": "Recepción solo revisa", "voz": "Recepción solo revisa y la emite. Sin copiar nada." },
+    { "id": "medir", "titulo": "Lo que mediría", "voz": "Y mediría una sola cosa: cuántos minutos le toma a recepción cada factura." },
+    { "id": "cierre", "titulo": "¿Revisamos tu clínica?", "voz": "Así pienso cada proceso de una clínica. Si quieres que revise el tuyo, entra a bodgar punto dev." }
+  ]
+}
