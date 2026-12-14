@@ -2,6 +2,8 @@
 
 Un video al día, los 7 días de la semana, para las redes de bodgar.dev. Plataformas a la medida en español (clínicas de fisioterapia y bodegas) y, en su propia cuenta, mantenimiento de apps en inglés. Viven en este repo porque reutilizan la maquinaria de Pasas: Playwright, ffmpeg, Resend y GitHub Actions.
 
+> **En pausa desde el 14 de diciembre de 2026 (decisión de Bodgar).** Ya no sale un video diario ni se publica en Instagram o TikTok: los reels orgánicos tenían 4 a 12 vistas en Instagram, ningún seguidor nuevo, y TikTok no mandaba visitas a bodgar.dev. Lo que trae clientes son los anuncios con un video específico y formulario. Ahora el lote de cada viernes hace **2 videos para anuncio** (ver «Videos para anuncios» al final). La tarea programada del correo diario está apagada. El calendario de abajo queda como historia.
+
 ## Cómo llega cada mañana
 
 1. Una tarea programada de Claude dispara el workflow **"Videos de bodgar.dev"** (`.github/workflows/bodgar-videos.yml`) todos los días a las 06:40, hora de México, y confirma que terminó bien. Los horarios propios de GitHub (06:47, 07:23, 07:53) quedan solo de respaldo: en este repo GitHub los retrasa horas o se los salta. Si el correo del día ya salió, los respaldos no hacen nada.
@@ -134,3 +136,11 @@ cd ~/Movies/bodgar-videos && python3 ponvoz.py
 - Voz por omisión: **Jorge** (`es-MX-JorgeNeural`). Mujer: `--voz dalia`. Apps en inglés: `--voz en-US-GuyNeural` (o cualquier voz de `edge-tts --list-voices`).
 - Sin internet: `--motor say` usa las voces de México de la Mac (Paulina o Juan; mejor la versión mejorada, que se baja en Configuración → Accesibilidad → Contenido leído → Voz del sistema → Administrar voces).
 - edge-tts usa el servicio de lectura en voz alta de Microsoft Edge; no es un servicio oficial con contrato. Si algún día deja de funcionar, `--motor say` sigue funcionando, o se graba la voz con el guion que trae el correo.
+
+## Videos para anuncios (desde el 14 dic 2026)
+
+- El lote de cada viernes escribe **2 videos** pensados para correr como anuncio con formulario en Meta: uno de fisioterapia y uno de dentistas, salvo que Bodgar pida otro sector.
+- El JSON va en `data/bodgar/extra/anuncio-AAAA-MM-DD-<nombre>.json` y se manda por correo con Run workflow → `data` = esa ruta (uno por corrida, esperando a que termine el anterior).
+- Misma fórmula y mismas reglas que arriba, con dos cambios: el problema tiene que entenderse en los **primeros 3 segundos** (es lo que decide si alguien se queda en un anuncio) y el cierre invita a dejar sus datos para un diagnóstico sin costo; la landing del sector sigue en pantalla.
+- No se publican en Instagram ni TikTok. Bodgar elige en Ads Manager cuál probar.
+
