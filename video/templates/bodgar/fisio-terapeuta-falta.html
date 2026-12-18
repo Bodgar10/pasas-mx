@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Fisioterapia · anuncio · pérdida: un terapeuta se enferma y mañana tenía 12 citas.
+   Recepción marca la ausencia; el sistema encuentra sus citas y le manda a cada paciente un aviso
+   con las opciones que decide la clínica (otro terapeuta a la misma hora, otro día, que le llamen).
+   Recepción llama solo a los que no respondieron. Cifras de ejemplo: 12 citas × $700 = $8,400;
+   5 con Daniel + 4 otro día + 3 sin respuesta = 12. */
+.otop{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px}
+.otop b{font-size:30px}.otop span{font-family:M;font-size:22px;color:rgba(244,241,234,.7)}
+/* 1 · Agenda de Laura */
+.ban{margin:26px 30px 6px;padding:18px 24px;border-radius:18px;background:var(--terra);color:#fff;font-size:32px;font-weight:700;display:flex;align-items:center;gap:16px;opacity:0}
+.ban i{font-style:normal;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:26px}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 30px 30px}
+.ci{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:var(--suave);font-size:26px;font-weight:700;opacity:0}
+.ci span{font-family:M;font-weight:600;font-size:21px;color:var(--gris);width:70px}
+.ci.x{background:#FBEADF;color:var(--terra2)}
+.ci.x span{color:var(--terra2)}
+/* 2 · Llamadas */
+.reloj{display:flex;justify-content:space-between;align-items:baseline;padding:22px 26px 8px}
+.reloj b{font-family:B;font-weight:800;font-size:76px}
+.reloj span{font-family:M;font-weight:600;font-size:22px;color:var(--gris)}
+.ll{display:flex;align-items:center;gap:14px;padding:15px 26px;border-top:1px solid var(--linea);font-size:25px;font-weight:700;opacity:0}
+.ll .av{width:48px;height:48px;font-size:21px}
+.ll em{margin-left:auto;font-style:normal;font-family:M;font-weight:600;font-size:19px;padding:6px 10px;border-radius:10px;background:#FBEADF;color:var(--terra2);white-space:nowrap}
+.ll em.v{background:var(--verde2);color:var(--verde)}
+.cont{margin:12px 26px 0;padding:16px 20px;border-radius:16px;background:var(--tinta);color:var(--crema);font-family:M;font-weight:600;font-size:24px;text-align:center}
+/* 3 · Sala de espera */
+.sala{padding:20px 30px 10px}
+.pe{display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--linea);opacity:0}
+.pe b{display:block;font-size:31px}.pe span{display:block;font-size:24px;font-weight:600;color:var(--gris);margin-top:2px}
+.pe em{margin-left:auto;font-style:normal;font-family:M;font-weight:600;font-size:21px;padding:8px 12px;border-radius:12px;background:#FBEADF;color:var(--terra2);white-space:nowrap}
+.van{margin:20px 30px 30px;padding:20px 24px;border-radius:18px;background:var(--terra);color:#fff;font-size:30px;font-weight:700;opacity:0}
+/* 4 · Ecuación */
+.term{display:flex;align-items:center;gap:22px;padding:24px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.term .op{width:60px;font-family:B;font-weight:800;font-size:56px;color:var(--terra);text-align:center}
+.term b{font-family:B;font-weight:800;font-size:62px;min-width:190px}
+.term span{font-size:30px;font-weight:600;color:var(--gris)}
+.res{display:flex;justify-content:space-between;align-items:baseline;padding:28px 36px 34px;background:#FBEADF}
+.res span{font-size:32px;font-weight:700}
+.res b{font-family:B;font-weight:800;font-size:96px;color:var(--terra2)}
+/* 6 · Marcar ausencia */
+.eq{display:flex;align-items:center;gap:20px;padding:24px 30px;border-bottom:1px solid var(--linea)}
+.eq b{display:block;font-size:31px}.eq span{display:block;font-size:24px;font-weight:600;color:var(--gris)}
+.sw{margin-left:auto;padding:12px 18px;border-radius:14px;font-family:M;font-weight:600;font-size:22px;background:var(--verde2);color:var(--verde);white-space:nowrap}
+.sw.x{background:var(--terra);color:#fff}
+.enc{margin:24px 30px 30px;padding:22px 24px;border-radius:18px;background:var(--tinta);color:var(--crema);font-size:30px;font-weight:700;display:flex;justify-content:space-between;align-items:center;opacity:0}
+.enc em{font-style:normal;font-family:B;font-weight:800;font-size:56px;color:var(--oro)}
+/* 7 · Aviso al paciente */
+.not{margin:26px 24px 0;padding:24px;border-radius:26px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);opacity:0}
+.not .q{font-family:M;font-weight:600;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra2)}
+.not p{margin:12px 0 16px;font-size:27px;font-weight:600;line-height:1.35}
+.bt{display:block;text-align:center;padding:18px;border-radius:18px;font-size:28px;font-weight:700;background:var(--suave);color:var(--tinta);margin-top:10px}
+.bt.g{background:var(--verde);color:#fff}
+.conf{margin:20px 24px 0;padding:20px 24px;border-radius:20px;background:var(--verde2);color:var(--verde);font-size:27px;font-weight:700;opacity:0}
+.quien{margin:16px 24px 0;font-family:M;font-size:21px;color:var(--gris);opacity:0}
+/* 8 · Tablero */
+.barra{display:flex;height:64px;margin:30px 30px 10px;border-radius:16px;overflow:hidden}
+.barra i{display:block;height:100%;transform-origin:0 50%}
+.rs{display:flex;align-items:center;gap:20px;padding:22px 30px;border-bottom:1px solid var(--linea);font-size:31px;font-weight:700;opacity:0}
+.rs:last-child{border-bottom:0}
+.rs .pt{width:28px;height:28px;border-radius:8px;flex:none}
+.rs b{margin-left:auto;font-family:B;font-weight:800;font-size:56px}
+.rs em{font-style:normal;font-family:M;font-weight:600;font-size:22px;padding:8px 12px;border-radius:12px;background:var(--terra);color:#fff;margin-left:16px}
+/* 9 · Antes y ahora */
+.vs{display:grid;grid-template-columns:1fr 1fr}
+.vs div{padding:34px 30px 38px;text-align:center;opacity:0}
+.vs div:first-child{border-right:1px solid var(--linea)}
+.vs span{display:block;font-family:M;font-weight:600;font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.vs b{display:block;font-family:B;font-weight:800;font-size:150px;line-height:1.1}
+.vs p{margin:0;font-size:28px;font-weight:700}
+.vs .a b{color:var(--terra2)}.vs .n b{color:var(--verde)}
+.fn{padding:22px 30px 28px;border-top:1px solid var(--linea);font-size:27px;font-weight:600;color:var(--gris);opacity:0}
+</style></head>
+<body><div class="frame" id="frame">
+  <div class="marca">bodgar<b>.</b>dev · clínicas de fisioterapia</div>
+
+  <div class="tit" id="t-hook"><h1>Laura no viene. <em>12 citas mañana.</em></h1><p>Tu terapeuta se enfermó · ejemplo</p></div>
+  <div class="tit" id="t-noche"><h1>12 llamadas <em>a las 9 PM</em></h1></div>
+  <div class="tit" id="t-llegan"><h1>3 llegan. <em>Nadie los atiende.</em></h1></div>
+  <div class="tit" id="t-cuenta"><h1>$8,400 <em>en juego</em></h1><p>Ejemplo: 12 citas × $700, en un día</p></div>
+  <div class="tit" id="t-giro"><h1>¿Y si el aviso <em>saliera solo?</em></h1></div>
+  <div class="tit" id="t-marca"><h1>Marcas: <em>Laura no viene</em></h1></div>
+  <div class="tit" id="t-aviso"><h1>Un aviso <em>con opciones</em></h1></div>
+  <div class="tit" id="t-tablero"><h1>Llamas solo <em>a los que faltan</em></h1></div>
+  <div class="tit" id="t-gana"><h1>3 llamadas, <em>no 12</em></h1><p>Ejemplo</p></div>
+  <div class="tit" id="t-cierre"><h1>¿Un día así te desarma <em>la agenda?</em></h1></div>
+
+  <!-- 1 · La agenda de Laura -->
+  <div class="card" id="agenda">
+    <div class="ccab"><span>Laura · mañana</span><span class="ej">Ejemplo</span></div>
+    <div class="ban" id="ban"><i>!</i>Laura se enfermó · no viene</div>
+    <div class="ag" id="ag"></div>
+  </div>
+
+  <!-- 2 · Llamadas de noche -->
+  <div class="phone" id="phone1"><div class="scr">
+    <div class="otop"><b>Recepción</b><span>Llamadas</span></div>
+    <div class="reloj"><b id="hora">9:00 PM</b><span>Domingo</span></div>
+    <div id="llam"></div>
+    <div class="cont" id="cont">Llamadas: 0 de 12</div>
+  </div></div>
+
+  <!-- 3 · Sala de espera -->
+  <div class="card" id="sala">
+    <div class="ccab"><span>Sala de espera · lunes</span><span class="ej">Ejemplo</span></div>
+    <div class="sala">
+      <div class="pe" id="s1"><div class="av" style="background:#5B8DB8">P</div><div><b>Pedro L.</b><span>Cita 9:00 con Laura</span></div><em>No se enteró</em></div>
+      <div class="pe" id="s2"><div class="av" style="background:#8F6BB0">M</div><div><b>Marta S.</b><span>Cita 10:00 con Laura</span></div><em>No se enteró</em></div>
+      <div class="pe" id="s3"><div class="av" style="background:#3E8E6A">J</div><div><b>Jorge R.</b><span>Cita 12:00 con Laura</span></div><em>No se enteró</em></div>
+    </div>
+    <div class="van" id="van">Esperan, y se van molestos</div>
+  </div>
+
+  <!-- 4 · La cuenta -->
+  <div class="card" id="cuenta">
+    <div class="ccab"><span>Un día · ejemplo</span><span>Laura</span></div>
+    <div class="term" id="e1"><span class="op"></span><b>12</b><span>citas</span></div>
+    <div class="term" id="e2"><span class="op">×</span><b>$700</b><span>por sesión</span></div>
+    <div class="res"><span>= en juego</span><b id="eres">$0</b></div>
+  </div>
+
+  <div class="giro" id="giro"></div>
+
+  <!-- 6 · Marcar ausencia -->
+  <div class="card" id="marca">
+    <div class="ccab"><span>Equipo · mañana</span><span class="ej">Ejemplo</span></div>
+    <div class="eq"><div class="av" style="background:#6C8A7F">D</div><div><b>Daniel P.</b><span>Fisioterapeuta</span></div><span class="sw">Viene</span></div>
+    <div class="eq"><div class="av" style="background:#C96F4A">L</div><div><b>Laura G.</b><span>Fisioterapeuta</span></div><span class="sw" id="sw">Viene</span></div>
+    <div class="eq"><div class="av" style="background:#B5739A">A</div><div><b>Ana T.</b><span>Fisioterapeuta</span></div><span class="sw">Viene</span></div>
+    <div class="enc" id="enc">Citas de Laura encontradas<em id="encn">0</em></div>
+  </div>
+
+  <!-- 7 · Aviso al paciente -->
+  <div class="phone" id="phone2"><div class="scr">
+    <div class="otop"><b>Rosa G.</b><span>Aviso · domingo</span></div>
+    <div class="not" id="not">
+      <div class="q">Tu clínica de fisioterapia</div>
+      <p>Hola, Rosa. Laura no podrá atenderte mañana a las 8:00. Elige una opción:</p>
+      <div class="bt g" id="si">Con Daniel, 8:00</div>
+      <div class="bt">Otro día</div>
+      <div class="bt">Que me llamen</div>
+    </div>
+    <div class="conf" id="conf">✓ Mañana 8:00 con Daniel</div>
+    <div class="quien" id="quien">Las opciones las decide tu clínica</div>
+  </div></div>
+
+  <!-- 8 · Tablero -->
+  <div class="card" id="tablero">
+    <div class="ccab"><span>Citas de Laura · 12</span><span class="ej">Ejemplo</span></div>
+    <div class="barra"><i id="b1" style="width:41.67%;background:var(--verde)"></i><i id="b2" style="width:33.33%;background:#8FC3A8"></i><i id="b3" style="width:25%;background:var(--terra)"></i></div>
+    <div class="rs" id="r1"><span class="pt" style="background:var(--verde)"></span>Con Daniel<b>5</b></div>
+    <div class="rs" id="r2"><span class="pt" style="background:#8FC3A8"></span>Otro día<b>4</b></div>
+    <div class="rs" id="r3"><span class="pt" style="background:var(--terra)"></span>Sin respuesta<b>3</b><em>Llamar</em></div>
+  </div>
+
+  <!-- 9 · Antes y ahora -->
+  <div class="card" id="gana">
+    <div class="ccab"><span>Recepción · ese día</span><span class="ej">Ejemplo</span></div>
+    <div class="vs">
+      <div class="a" id="va"><span>Antes</span><b>12</b><p>llamadas de noche</p></div>
+      <div class="n" id="vn"><span>Así</span><b>3</b><p>llamadas</p></div>
+    </div>
+    <div class="fn" id="fn">El sistema avisa. Las opciones y las llamadas las decide tu equipo.</div>
+  </div>
+
+  <div id="fin">
+    <div class="pasos"><span>Ausencia</span><i>→</i><span>Aviso</span><i>→</i><span class="v">Cita reacomodada</span></div>
+    <p>Deja tus datos y reviso tu clínica contigo.</p>
+    <div class="url" id="url">bodgar.dev/plataformas/fisioterapia</div>
+    <div class="diag"><i>✓</i>Diagnóstico sin costo</div>
+    <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
+  </div>
+  <div id="tap"></div><div id="ripple"></div>
+</div>
+<script src="base.js"></script>
+<script>
+var CITAS = [['8:00', 'Rosa G.'], ['9:00', 'Pedro L.'], ['10:00', 'Marta S.'], ['11:00', 'Luis C.'], ['12:00', 'Jorge R.'], ['13:00', 'Sara V.'],
+  ['15:00', 'Iván M.'], ['16:00', 'Elena P.'], ['17:00', 'Raúl D.'], ['18:00', 'Carmen T.'], ['19:00', 'Óscar N.'], ['20:00', 'Lucía F.']];
+var LL = [['R', '#B5739A', 'Rosa G.', 'Avisada', 1], ['P', '#5B8DB8', 'Pedro L.', 'No contesta', 0], ['M', '#8F6BB0', 'Marta S.', 'Buzón', 0],
+  ['L', '#6C8A7F', 'Luis C.', 'Avisado', 1], ['J', '#3E8E6A', 'Jorge R.', 'No contesta', 0], ['S', '#C96F4A', 'Sara V.', 'Avisada', 1]];
+window.prepara = function () {
+  var h = ''; CITAS.forEach(function (c, i) { h += '<div class="ci" id="c' + i + '"><span>' + c[0] + '</span>' + c[1] + '</div>'; });
+  $('ag').innerHTML = h;
+  var l = ''; LL.forEach(function (c, i) { l += '<div class="ll" id="l' + i + '"><div class="av" style="background:' + c[1] + '">' + c[0] + '</div>' + c[2] + '<em' + (c[4] ? ' class="v"' : '') + '>' + c[3] + '</em></div>'; });
+  $('llam').innerHTML = l;
+};
+function telefono(el, a, b, t) {
+  var pin = easeOut(clamp((t - S[a]) / 0.6)), pout = easeOut(clamp((t - (E[b] - 0.35)) / 0.45));
+  el.style.opacity = t >= S[a] && t < E[b] + 0.1 ? 1 : 0;
+  el.style.transform = 'translateY(' + ((1 - pin) * 900 + pout * 1200) + 'px)';
+}
+window.escena = function (t) {
+  var tap = false;
+  // 1 · Gancho: la agenda llena y la ausencia, en el primer segundo y medio
+  bloque($('agenda'), 'hook', 'hook', t, 60);
+  CITAS.forEach(function (c, i) {
+    var el = $('c' + i); aparece(el, t, S.hook + 0.1 + i * 0.04);
+    el.className = 'ci' + (t >= S.hook + 1.2 + i * 0.05 ? ' x' : '');
+  });
+  pop($('ban'), t, S.hook + 0.9);
+
+  // 2 · Llamadas
+  telefono($('phone1'), 'noche', 'noche', t);
+  var k = 0;
+  LL.forEach(function (c, i) { var at = S.noche + 0.8 + i * 0.6; aparece('l' + i, t, at, 40); if (t >= at) k++; });
+  var min = Math.round(cuenta(t, S.noche + 0.6, 3.8, 75)), hh = 9 + Math.floor(min / 60), mm = min % 60;
+  $('hora').textContent = hh + ':' + (mm < 10 ? '0' : '') + mm + ' PM';
+  $('cont').textContent = 'Llamadas: ' + k + ' de 12';
+
+  // 3 · Sala
+  bloque($('sala'), 'llegan', 'llegan', t);
+  aparece('s1', t, S.llegan + 0.5, 50); aparece('s2', t, S.llegan + 1.0, 50); aparece('s3', t, S.llegan + 1.5, 50);
+  pop($('van'), t, S.llegan + 2.8);
+
+  // 4 · Cuenta
+  bloque($('cuenta'), 'cuenta', 'cuenta', t);
+  aparece('e1', t, S.cuenta + 0.6, 50); aparece('e2', t, S.cuenta + 1.8, 50);
+  $('eres').textContent = pesos(Math.round(cuenta(t, S.cuenta + 2.9, 1.0, 8400) / 100) * 100);
+
+  // 5 · Giro
+  giro($('giro'), t, 'giro');
+
+  // 6 · Marcar ausencia
+  bloque($('marca'), 'marca', 'marca', t);
+  var tm = S.marca + 1.4;
+  if (t >= S.marca && t < E.marca) tap = toque(t, tm, $('sw')) || tap;
+  var off = t >= tm + 0.1;
+  $('sw').className = 'sw' + (off ? ' x' : ''); $('sw').textContent = off ? 'No viene' : 'Viene';
+  pop($('enc'), t, tm + 0.8);
+  $('encn').textContent = Math.round(cuenta(t, tm + 1.0, 1.2, 12));
+
+  // 7 · Aviso
+  telefono($('phone2'), 'aviso', 'aviso', t);
+  pop($('not'), t, S.aviso + 0.7);
+  var tt = S.aviso + 3.8;
+  if (t >= S.aviso && t < E.aviso) tap = toque(t, tt, $('si')) || tap;
+  pop($('conf'), t, tt + 0.35); aparece('quien', t, tt + 0.9);
+
+  // 8 · Tablero
+  bloque($('tablero'), 'tablero', 'tablero', t);
+  ['b1', 'b2', 'b3'].forEach(function (id, i) { $(id).style.transform = 'scaleX(' + easeOut(clamp((t - S.tablero - 0.4 - i * 0.4) / 0.4)) + ')'; });
+  aparece('r1', t, S.tablero + 0.5, 50); aparece('r2', t, S.tablero + 0.9, 50); aparece('r3', t, S.tablero + 1.3, 50);
+
+  // 9 · Antes y ahora
+  bloque($('gana'), 'gana', 'gana', t);
+  aparece('va', t, S.gana + 0.4); aparece('vn', t, S.gana + 1.1); aparece('fn', t, S.gana + 2.2);
+  return tap;
+};
+</script>
+</body></html>

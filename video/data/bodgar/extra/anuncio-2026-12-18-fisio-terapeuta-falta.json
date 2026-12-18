@@ -1,0 +1,76 @@
+{
+  "fecha": "2026-12-18",
+  "dia": "viernes",
+  "linea": "Anuncio · Fisioterapia · el terapeuta que falta",
+  "plantilla": "fisio-terapeuta-falta.html",
+  "nombre": "anuncio-fisio-terapeuta-falta",
+  "url": "bodgar.dev/plataformas/fisioterapia",
+  "idioma": "es-MX",
+  "portada": {
+    "etiqueta": "Clínicas de fisioterapia",
+    "titulo": "Laura no viene. *Mañana tenía 12 citas.*",
+    "dato": {
+      "num": "$8,400",
+      "texto": "de citas en juego en un solo día (ejemplo)",
+      "tipo": "perd"
+    }
+  },
+  "story": {
+    "chip": "Diagnóstico sin costo",
+    "titulo": "Se enfermó tu terapeuta. *¿Quién avisa a sus pacientes?*",
+    "texto": "Doce llamadas a las 9 de la noche, o un aviso con opciones. Así lo haría."
+  },
+  "post": "Laura, tu terapeuta, se enfermó. Mañana tenía 12 pacientes.\n\nA las 9 de la noche, recepción les llama uno por uno. Algunos no contestan. Al día siguiente, tres llegan, esperan y se van molestos. Son 12 citas de $700: $8,400 en juego en un solo día.\n\nAsí lo haría: recepción marca que Laura no viene y el sistema encuentra sus citas. A cada paciente le llega un aviso con las opciones que tu clínica decide: otro terapeuta a la misma hora, otro día o que le llamen. Recepción ve quién ya eligió y llama solo a los que faltan.\n\nLas cifras del video son un ejemplo, no un resultado. Deja tus datos y te hago un diagnóstico sin costo de tu clínica: bodgar.dev/plataformas/fisioterapia",
+  "escenas": [
+    {
+      "id": "hook",
+      "titulo": "Laura no viene. 12 citas mañana.",
+      "voz": "Laura, tu terapeuta, se enfermó. Mañana tenía doce pacientes."
+    },
+    {
+      "id": "noche",
+      "titulo": "12 llamadas a las 9 PM",
+      "voz": "A las nueve de la noche, recepción les llama uno por uno. Varios no contestan."
+    },
+    {
+      "id": "llegan",
+      "titulo": "3 llegan. Nadie los atiende.",
+      "voz": "Al día siguiente, tres no se enteraron. Llegan, esperan y se van molestos."
+    },
+    {
+      "id": "cuenta",
+      "titulo": "$8,400 en juego",
+      "voz": "Son doce citas de setecientos pesos: ocho mil cuatrocientos en juego, en un solo día."
+    },
+    {
+      "id": "giro",
+      "titulo": "¿Y si el aviso saliera solo?",
+      "voz": "¿Y si el aviso a cada paciente saliera solo?"
+    },
+    {
+      "id": "marca",
+      "titulo": "Marcas: Laura no viene",
+      "voz": "Recepción marca que Laura no viene mañana. El sistema encuentra sus doce citas."
+    },
+    {
+      "id": "aviso",
+      "titulo": "Un aviso con opciones",
+      "voz": "A cada paciente le llega un aviso con opciones: otro terapeuta a la misma hora, u otro día."
+    },
+    {
+      "id": "tablero",
+      "titulo": "Llamas solo a los que faltan",
+      "voz": "Recepción ve quién ya eligió, y llama solo a los que faltan."
+    },
+    {
+      "id": "gana",
+      "titulo": "3 llamadas, no 12",
+      "voz": "Tres llamadas en lugar de doce. Las opciones las decide tu clínica."
+    },
+    {
+      "id": "cierre",
+      "titulo": "¿Un día así te desarma la agenda?",
+      "voz": "Si un día así te desarma la agenda, deja tus datos: diagnóstico sin costo. Más en bodgar punto dev."
+    }
+  ]
+}

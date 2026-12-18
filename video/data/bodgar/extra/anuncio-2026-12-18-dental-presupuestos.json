@@ -1,0 +1,76 @@
+{
+  "fecha": "2026-12-18",
+  "dia": "viernes",
+  "linea": "Anuncio · Dentistas · presupuestos sin respuesta",
+  "plantilla": "dental-presupuestos.html",
+  "nombre": "anuncio-dental-presupuestos",
+  "url": "bodgar.dev/plataformas/dentistas",
+  "idioma": "es-MX",
+  "portada": {
+    "etiqueta": "Consultorios dentales",
+    "titulo": "20 presupuestos. *12 nunca regresaron.*",
+    "dato": {
+      "num": "≈ $36,000",
+      "texto": "al mes en tratamientos que se quedaron en un papel (ejemplo)",
+      "tipo": "perd"
+    }
+  },
+  "story": {
+    "chip": "Diagnóstico sin costo",
+    "titulo": "¿Cuántos presupuestos *se quedaron en «lo pienso»?*",
+    "texto": "Un seguimiento a tiempo le da otra oportunidad. Así lo haría."
+  },
+  "post": "Este mes entregaste 20 presupuestos. 12 pacientes nunca regresaron.\n\nMónica salió con su plan de $12,000 y dijo «lo voy a pensar». Recepción tenía otros veinte pendientes y nadie le volvió a llamar. Si 3 de esos 12 hubieran aceptado, eran $36,000 que se quedaron en un papel.\n\nAsí lo haría: cada presupuesto queda registrado con sus fases, su precio y su vigencia. Si a los días que tú decidas no hay respuesta, al paciente le llega el recordatorio que tu consultorio aprobó, o recepción recibe un aviso para llamarle. El paciente puede aceptar por fases. El tratamiento lo decides tú; el sistema solo evita que un presupuesto se olvide.\n\nLas cifras del video son un ejemplo, no un resultado. Deja tus datos y te hago un diagnóstico sin costo de tu consultorio: bodgar.dev/plataformas/dentistas",
+  "escenas": [
+    {
+      "id": "hook",
+      "titulo": "20 presupuestos. 12 no volvieron.",
+      "voz": "Este mes entregaste veinte presupuestos. Doce pacientes nunca regresaron."
+    },
+    {
+      "id": "pienso",
+      "titulo": "«Lo voy a pensar»",
+      "voz": "Mónica salió con su plan de doce mil pesos y dijo: lo voy a pensar."
+    },
+    {
+      "id": "nadie",
+      "titulo": "Nadie le volvió a llamar",
+      "voz": "Recepción tenía otros veinte pendientes. Nadie le volvió a llamar."
+    },
+    {
+      "id": "cuenta",
+      "titulo": "$36,000 en un papel",
+      "voz": "Si tres de esos doce aceptaban, eran treinta y seis mil pesos. Se quedaron en un papel."
+    },
+    {
+      "id": "giro",
+      "titulo": "¿Y si ninguno se olvidara?",
+      "voz": "¿Y si ningún presupuesto se quedara olvidado?"
+    },
+    {
+      "id": "registro",
+      "titulo": "Cada presupuesto, registrado",
+      "voz": "Cada presupuesto queda registrado, con sus fases, su precio y su vigencia."
+    },
+    {
+      "id": "aviso",
+      "titulo": "3 días sin respuesta → recordatorio",
+      "voz": "A los tres días sin respuesta, le llega el recordatorio que tu consultorio aprobó."
+    },
+    {
+      "id": "fases",
+      "titulo": "Acepta por fases",
+      "voz": "Mónica agenda la fase uno, y ve cuánto paga en cada fase."
+    },
+    {
+      "id": "decides",
+      "titulo": "Tú decides el tratamiento",
+      "voz": "El tratamiento lo decides tú. El sistema solo evita que un presupuesto se olvide."
+    },
+    {
+      "id": "cierre",
+      "titulo": "¿Tus presupuestos se quedan en papel?",
+      "voz": "Deja tus datos y te hago un diagnóstico sin costo de tu consultorio. Más en bodgar punto dev."
+    }
+  ]
+}
