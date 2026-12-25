@@ -1,0 +1,77 @@
+{
+  "fecha": "2026-12-25",
+  "dia": "viernes",
+  "linea": "Anuncio · Fisioterapia · plan de tratamiento sin agendar",
+  "plantilla": "fisio-plan-sin-agendar.html",
+  "nombre": "anuncio-fisio-plan-sin-agendar",
+  "url": "bodgar.dev/plataformas/fisioterapia",
+  "idioma": "es-MX",
+  "origen": "anuncio-dental-presupuestos",
+  "portada": {
+    "etiqueta": "Clínicas de fisioterapia",
+    "titulo": "20 valoraciones. *12 nunca agendaron.*",
+    "dato": {
+      "num": "≈ $18,000",
+      "texto": "al mes en planes que se quedaron en «lo pienso» (ejemplo)",
+      "tipo": "perd"
+    }
+  },
+  "story": {
+    "chip": "Diagnóstico sin costo",
+    "titulo": "¿Cuántos planes *se quedaron en «lo pienso»?*",
+    "texto": "Un seguimiento a tiempo le da otra oportunidad. Así lo haría."
+  },
+  "post": "Este mes hiciste 20 valoraciones. 12 pacientes nunca agendaron su plan.\n\nDaniel salió con un plan de 10 sesiones, $6,000, y dijo «lo voy a pensar». Recepción tenía otros veinte pendientes y nadie le volvió a llamar. Si 3 de esos 12 hubieran agendado, eran $18,000 que se quedaron en «lo pienso».\n\nAsí lo haría: cada plan queda registrado después de la valoración, con sus sesiones, su precio y su vigencia. Si a los días que tú decidas no hay cita, al paciente le llega el recordatorio que tu clínica aprobó, o recepción recibe un aviso para llamarle. El paciente agenda su primera sesión desde el mensaje. El tratamiento lo decides tú; el sistema solo evita que un plan se olvide.\n\nLas cifras del video son un ejemplo, no un resultado. Deja tus datos y te hago un diagnóstico sin costo de tu clínica: bodgar.dev/plataformas/fisioterapia",
+  "escenas": [
+    {
+      "id": "hook",
+      "titulo": "20 valoraciones. 12 no agendaron.",
+      "voz": "Este mes hiciste veinte valoraciones. Doce pacientes nunca agendaron su plan."
+    },
+    {
+      "id": "pienso",
+      "titulo": "«Lo voy a pensar»",
+      "voz": "Daniel salió con un plan de diez sesiones, seis mil pesos, y dijo: lo voy a pensar."
+    },
+    {
+      "id": "nadie",
+      "titulo": "Nadie le volvió a llamar",
+      "voz": "Recepción tenía otros veinte pendientes. Nadie le volvió a llamar."
+    },
+    {
+      "id": "cuenta",
+      "titulo": "$18,000 en «lo pienso»",
+      "voz": "Si tres de esos doce agendaban, eran dieciocho mil pesos. Se quedaron en lo pienso."
+    },
+    {
+      "id": "giro",
+      "titulo": "¿Y si ninguno se olvidara?",
+      "voz": "¿Y si ningún plan se quedara olvidado?"
+    },
+    {
+      "id": "registro",
+      "titulo": "Cada plan, registrado",
+      "voz": "Después de la valoración, cada plan queda registrado, con sus sesiones, su precio y su vigencia."
+    },
+    {
+      "id": "aviso",
+      "titulo": "3 días sin cita → recordatorio",
+      "voz": "A los tres días sin cita, le llega el recordatorio que tu clínica aprobó."
+    },
+    {
+      "id": "primera",
+      "titulo": "Agenda su primera sesión",
+      "voz": "Daniel agenda su primera sesión, y ve su plan completo."
+    },
+    {
+      "id": "decides",
+      "titulo": "Tú decides el tratamiento",
+      "voz": "El tratamiento lo decides tú. El sistema solo evita que un plan se olvide."
+    },
+    {
+      "id": "cierre",
+      "titulo": "¿Tus valoraciones se quedan en «lo pienso»?",
+      "voz": "Deja tus datos y te hago un diagnóstico sin costo de tu clínica. Más en bodgar punto dev."
+    }
+  ]
+}

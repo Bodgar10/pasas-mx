@@ -1,0 +1,76 @@
+{
+  "fecha": "2026-12-25",
+  "dia": "viernes",
+  "linea": "Anuncio · Dentistas · el trabajo de laboratorio que no llegó",
+  "plantilla": "dental-laboratorio.html",
+  "nombre": "anuncio-dental-laboratorio",
+  "url": "bodgar.dev/plataformas/dentistas",
+  "idioma": "es-MX",
+  "portada": {
+    "etiqueta": "Consultorios dentales",
+    "titulo": "Llegó a su cita. *La corona no.*",
+    "dato": {
+      "num": "≈ $3,600",
+      "texto": "al mes en horas de sillón perdidas por trabajos que no llegaron (ejemplo)",
+      "tipo": "perd"
+    }
+  },
+  "story": {
+    "chip": "Diagnóstico sin costo",
+    "titulo": "¿Te enteras *con el paciente en el sillón?*",
+    "texto": "Un aviso un día antes te da tiempo de llamar o mover la cita. Así lo haría."
+  },
+  "post": "Andrea llegó a su cita para colocarse la corona. La corona no había llegado del laboratorio.\n\nRecepción le llamó al laboratorio: «sale mañana, sin falta». Una hora de sillón vacía, y Andrea pidió permiso en su trabajo para nada. Si pasa 4 veces al mes, a $900 la hora de sillón, son $3,600 al mes, y cuatro pacientes molestos.\n\nAsí lo haría: cada trabajo de laboratorio queda con su orden (paciente, laboratorio, fecha prometida y la cita en la que se coloca). Un día antes de esa cita, si el trabajo no está marcado como recibido, recepción recibe un aviso a tiempo para llamarle al laboratorio o mover la cita y ofrecer esa hora a otro paciente. Los tiempos y el tratamiento los decides tú; el sistema solo avisa a tiempo.\n\nLas cifras del video son un ejemplo, no un resultado. Deja tus datos y te hago un diagnóstico sin costo de tu consultorio: bodgar.dev/plataformas/dentistas",
+  "escenas": [
+    {
+      "id": "hook",
+      "titulo": "Llegó a su cita. La corona no.",
+      "voz": "Andrea llegó a su cita para colocarse la corona. La corona no había llegado."
+    },
+    {
+      "id": "llamada",
+      "titulo": "«Sale mañana, sin falta»",
+      "voz": "Recepción le llama al laboratorio: sale mañana, sin falta."
+    },
+    {
+      "id": "perdida",
+      "titulo": "Una hora de sillón, perdida",
+      "voz": "Una hora de sillón vacía. Y Andrea pidió permiso en su trabajo para nada."
+    },
+    {
+      "id": "cuenta",
+      "titulo": "$3,600 al mes",
+      "voz": "Cuatro veces al mes, a novecientos pesos la hora de sillón: tres mil seiscientos pesos."
+    },
+    {
+      "id": "giro",
+      "titulo": "¿Y si te enteraras un día antes?",
+      "voz": "¿Y si te enteraras un día antes?"
+    },
+    {
+      "id": "orden",
+      "titulo": "Cada trabajo, con su orden",
+      "voz": "Cada trabajo queda con su orden: laboratorio, fecha prometida y la cita donde se coloca."
+    },
+    {
+      "id": "aviso",
+      "titulo": "Un día antes → aviso",
+      "voz": "Un día antes, si no está marcado como recibido, recepción recibe un aviso."
+    },
+    {
+      "id": "mueve",
+      "titulo": "Llamas o mueves la cita",
+      "voz": "Hay tiempo de llamar al laboratorio, o de mover la cita y ofrecer esa hora."
+    },
+    {
+      "id": "decides",
+      "titulo": "Tú decides los tiempos",
+      "voz": "Los tiempos y el tratamiento los decides tú. El sistema solo avisa a tiempo."
+    },
+    {
+      "id": "cierre",
+      "titulo": "¿Te enteras con el paciente en el sillón?",
+      "voz": "Deja tus datos y te hago un diagnóstico sin costo de tu consultorio. Más en bodgar punto dev."
+    }
+  ]
+}
