@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Taller de IA · dolor: le explicas tu negocio a la IA cada día desde cero.
+   Solución que Bodgar usa de verdad: proyecto con instrucciones fijas + un asistente por tarea + documento de avance.
+   Cifras de ejemplo: 15 min × 5 días × 4 semanas = 300 min = 5 h al mes. Negocio genérico: Café Tierra. */
+.otop{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px}
+.otop b{font-size:30px}.otop span{font-family:M;font-size:22px;color:rgba(244,241,234,.7)}
+.chat{padding:24px 22px;display:flex;flex-direction:column;gap:16px}
+.bu{max-width:86%;padding:18px 22px;border-radius:26px;font-size:26px;font-weight:600;line-height:1.35;opacity:0}
+.bu.yo{align-self:flex-end;background:var(--tinta);color:var(--crema);border-bottom-right-radius:8px}
+.bu.ia{align-self:flex-start;background:var(--suave);border-bottom-left-radius:8px}
+.bu.gen{background:#FBEADF;color:var(--terra2)}
+.sello{align-self:center;margin-top:6px;padding:12px 20px;border-radius:14px;border:4px solid var(--terra);color:var(--terra2);font-family:M;font-weight:600;font-size:24px;transform:rotate(-4deg);opacity:0}
+.veces{position:absolute;left:90px;right:90px;top:1520px;text-align:center;font-family:M;font-weight:600;font-size:28px;color:rgba(244,241,234,.8);opacity:0}
+.veces b{color:var(--terra);font-size:34px}
+/* Cuenta */
+.term{display:flex;align-items:center;gap:22px;padding:24px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.term .op{width:60px;font-family:B;font-weight:800;font-size:56px;color:var(--terra);text-align:center}
+.term b{font-family:B;font-weight:800;font-size:62px;min-width:200px}
+.term span{font-size:30px;font-weight:600;color:var(--gris)}
+.res{display:flex;justify-content:space-between;align-items:baseline;padding:28px 36px 34px;background:#FBEADF}
+.res span{font-size:32px;font-weight:700}
+.res b{font-family:B;font-weight:800;font-size:96px;color:var(--terra2)}
+/* Proyecto */
+.carp{display:flex;align-items:center;gap:22px;padding:28px 36px 10px}
+.carp .ic{width:76px;height:62px;border-radius:12px;background:var(--terra);position:relative;flex:none}
+.carp .ic:before{content:'';position:absolute;left:0;top:-12px;width:34px;height:16px;border-radius:8px 8px 0 0;background:var(--terra)}
+.carp b{display:block;font-family:B;font-weight:800;font-size:44px}
+.carp span{display:block;font-size:24px;font-weight:600;color:var(--gris)}
+.doc{display:flex;align-items:center;gap:20px;padding:22px 36px;border-top:1px solid var(--linea);font-size:31px;font-weight:700;opacity:0}
+.doc span:last-child{margin-left:auto;font-family:M;font-size:22px;font-weight:600;color:var(--gris)}
+.doc.viva{background:var(--verde2);color:var(--verde)}
+.doc.viva span:last-child{color:var(--verde)}
+.doc .ok{width:46px;height:46px;font-size:24px}
+/* Asistentes */
+.as{display:flex;align-items:center;gap:22px;margin:22px 30px;padding:24px 26px;border-radius:24px;background:var(--suave);opacity:0}
+.as .ic{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;font-family:B;font-weight:800;font-size:38px;color:#fff;flex:none}
+.as b{display:block;font-size:34px}
+.as span{display:block;font-size:24px;font-weight:600;color:var(--gris);margin-top:4px}
+.as em{margin-left:auto;font-style:normal;font-family:M;font-size:20px;font-weight:600;padding:8px 12px;border-radius:10px;background:var(--verde2);color:var(--verde);white-space:nowrap}
+.pie{padding:4px 36px 30px;font-family:M;font-size:22px;color:var(--gris);opacity:0}
+/* Sigue */
+.ok2{align-self:flex-start;padding:10px 16px;border-radius:12px;background:var(--verde2);color:var(--verde);font-family:M;font-weight:600;font-size:22px;opacity:0}
+.rev{display:flex;gap:12px;padding:0 22px;opacity:0}
+.rev span{flex:1;text-align:center;padding:16px 0;border-radius:16px;font-size:24px;font-weight:700;background:var(--verde);color:#fff}
+.rev span.s{background:var(--suave);color:var(--tinta)}
+</style></head>
+<body><div class="frame" id="frame">
+  <div class="marca">bodgar<b>.</b>dev · talleres de IA</div>
+
+  <div class="tit" id="t-lunes"><h1>Lunes: le explicas <em>tu negocio</em></h1></div>
+  <div class="tit" id="t-martes"><h1>Martes: otra vez <em>desde cero</em></h1></div>
+  <div class="tit" id="t-miercoles"><h1>Miércoles: <em>«escribe como yo»</em></h1></div>
+  <div class="tit" id="t-cuenta"><h1>5 horas al mes <em>repitiendo</em></h1><p>Ejemplo: 15 min al día</p></div>
+  <div class="tit" id="t-giro"><h1>¿Y si ya <em>te conociera?</em></h1></div>
+  <div class="tit" id="t-proyecto"><h1>Un proyecto <em>con memoria</em></h1></div>
+  <div class="tit" id="t-asistentes"><h1>Un asistente <em>para cada cosa</em></h1></div>
+  <div class="tit" id="t-sigue"><h1>Empieza donde <em>te quedaste</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>Taller en vivo: <em>arma los tuyos</em></h1></div>
+
+  <!-- 1-3 · Tres chats nuevos -->
+  <div class="phone" id="phone1"><div class="scr">
+    <div class="pant" id="p1">
+      <div class="otop"><b>Chat nuevo</b><span>Lunes</span></div>
+      <div class="chat">
+        <div class="bu yo" id="a1">Tengo una cafetería, Café Tierra. Vendemos café de especialidad y pan…</div>
+        <div class="bu ia" id="a2">¡Qué interesante! Cuéntame más sobre tu negocio. ¿Quiénes son tus clientes?</div>
+      </div>
+    </div>
+    <div class="pant" id="p2">
+      <div class="otop"><b>Chat nuevo</b><span>Martes</span></div>
+      <div class="chat">
+        <div class="bu yo" id="b1">Te explico otra vez: tengo una cafetería, Café Tierra…</div>
+        <div class="bu yo" id="b2">Mis clientes son oficinistas de la zona, de 25 a 40 años…</div>
+        <div class="bu ia" id="b3">¡Perfecto! ¿A qué se dedica tu negocio?</div>
+      </div>
+    </div>
+    <div class="pant" id="p3">
+      <div class="otop"><b>Chat nuevo</b><span>Miércoles</span></div>
+      <div class="chat">
+        <div class="bu yo" id="c1">Escribe un post. Como yo: corto, cercano, sin tantos emojis.</div>
+        <div class="bu ia gen" id="c2">¡Descubre el sabor que transformará tu día! ☕✨ ¡Vive la experiencia única! 🚀🔥</div>
+        <div class="sello" id="c3">Suena genérico</div>
+      </div>
+    </div>
+  </div></div>
+  <div class="veces" id="veces">Veces que explicaste tu negocio: <b id="vn">1</b></div>
+
+  <!-- 4 · La cuenta -->
+  <div class="card" id="cuenta">
+    <div class="ccab"><span>La cuenta · ejemplo</span><span>Al mes</span></div>
+    <div class="term" id="e1"><span class="op"></span><b>15 min</b><span>explicando, cada día</span></div>
+    <div class="term" id="e2"><span class="op">×</span><b>5</b><span>días a la semana</span></div>
+    <div class="term" id="e3"><span class="op">×</span><b>4</b><span>semanas</span></div>
+    <div class="res"><span>= repitiendo lo mismo</span><b id="eres">0 h</b></div>
+  </div>
+
+  <div class="giro" id="giro"></div>
+
+  <!-- 6 · Proyecto con instrucciones fijas -->
+  <div class="card" id="proy">
+    <div class="ccab"><span>Proyecto</span><span class="ej">Ejemplo</span></div>
+    <div class="carp"><div class="ic"></div><div><b>Café Tierra</b><span>Instrucciones fijas · cada chat las lee</span></div></div>
+    <div style="height:18px"></div>
+    <div class="doc" id="d1"><span class="ok">✓</span>Mi negocio<span>qué vendo</span></div>
+    <div class="doc" id="d2"><span class="ok">✓</span>Mis clientes<span>a quién</span></div>
+    <div class="doc" id="d3"><span class="ok">✓</span>Cómo escribo<span>mi tono</span></div>
+    <div class="doc" id="d4"><span class="ok">✓</span>Reglas<span>lo que nunca</span></div>
+    <div class="doc viva" id="d5"><span class="ok">↻</span>En qué voy<span>se actualiza</span></div>
+  </div>
+
+  <!-- 7 · Asistentes -->
+  <div class="card" id="asis">
+    <div class="ccab"><span>Mis asistentes</span><span class="ej">Ejemplo</span></div>
+    <div class="as" id="s1"><div class="ic" style="background:var(--terra)">C</div><div><b>Contenido</b><span>tono, productos, temas</span></div><em>listo</em></div>
+    <div class="as" id="s2"><div class="ic" style="background:#5B8DB8">E</div><div><b>Estrategia</b><span>metas, precios, clientes</span></div><em>listo</em></div>
+    <div class="as" id="s3"><div class="ic" style="background:var(--verde)">R</div><div><b>Resultados</b><span>ventas, anuncios, números</span></div><em>listo</em></div>
+    <div class="pie" id="pie">Cada uno con sus instrucciones y sus documentos.</div>
+  </div>
+
+  <!-- 8 · Empieza donde te quedaste -->
+  <div class="phone" id="phone2"><div class="scr">
+    <div class="otop"><b>Contenido · Café Tierra</b><span>Jueves</span></div>
+    <div class="chat">
+      <div class="bu yo" id="f1">¿En qué voy esta semana?</div>
+      <div class="bu ia" id="f2">Ayer dejamos listo el post del martes. Falta el del viernes: la promoción de rosca de Reyes. Te dejo el borrador con tu tono.</div>
+      <div class="ok2" id="f3">✓ Ya conoce tu negocio</div>
+    </div>
+    <div class="rev" id="f4"><span>Revisar</span><span class="s">Cambiar</span></div>
+  </div></div>
+
+  <div id="fin">
+    <div class="pasos"><span>Memoria</span><i>→</i><span>Asistentes</span><i>→</i><span class="v">Trabajo real</span></div>
+    <p>Te enseño a construir los tuyos, como lo hago yo.</p>
+    <div class="url" id="url">bodgar.dev</div>
+    <div class="diag"><i>✓</i>Taller en vivo por Zoom</div>
+    <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
+  </div>
+  <div id="tap"></div><div id="ripple"></div>
+</div>
+<script src="base.js"></script>
+<script>
+function telefono(el, a, b, t) {
+  var pin = easeOut(clamp((t - S[a]) / 0.6)), pout = easeOut(clamp((t - (E[b] - 0.35)) / 0.45));
+  el.style.opacity = t >= S[a] && t < E[b] + 0.1 ? 1 : 0;
+  el.style.transform = 'translateY(' + ((1 - pin) * 900 + pout * 1200) + 'px)';
+}
+function pantalla(id, a, t) { $(id).style.opacity = (t >= S[a] && t < E[a]) ? 1 : 0; }
+window.escena = function (t) {
+  var tap = false;
+  // 1-3 · El mismo teléfono, un chat nuevo cada día
+  telefono($('phone1'), 'lunes', 'miercoles', t);
+  pantalla('p1', 'lunes', t); pantalla('p2', 'martes', t); pantalla('p3', 'miercoles', t);
+  pop($('a1'), t, S.lunes + 0.5); pop($('a2'), t, S.lunes + 2.0);
+  pop($('b1'), t, S.martes + 0.3); pop($('b2'), t, S.martes + 1.6); pop($('b3'), t, S.martes + 3.2);
+  pop($('c1'), t, S.miercoles + 0.3); pop($('c2'), t, S.miercoles + 1.6); pop($('c3'), t, S.miercoles + 3.0);
+  var v = $('veces'); v.style.opacity = (t >= S.lunes + 0.8 && t < E.miercoles - 0.2) ? 1 : 0;
+  $('vn').textContent = t >= S.miercoles ? 3 : t >= S.martes + 0.3 ? 2 : 1;
+
+  // 4 · Cuenta
+  bloque($('cuenta'), 'cuenta', 'cuenta', t);
+  aparece('e1', t, S.cuenta + 0.4, 50); aparece('e2', t, S.cuenta + 1.0, 50); aparece('e3', t, S.cuenta + 1.6, 50);
+  $('eres').textContent = Math.round(cuenta(t, S.cuenta + 2.4, 1.0, 5)) + ' h';
+
+  // 5 · Giro
+  giro($('giro'), t, 'giro');
+
+  // 6 · Proyecto
+  bloque($('proy'), 'proyecto', 'proyecto', t);
+  ['d1', 'd2', 'd3', 'd4', 'd5'].forEach(function (id, i) { aparece(id, t, S.proyecto + 0.6 + i * 0.55, 50); });
+
+  // 7 · Asistentes
+  bloque($('asis'), 'asistentes', 'asistentes', t);
+  aparece('s1', t, S.asistentes + 0.7, 60); aparece('s2', t, S.asistentes + 2.0, 60); aparece('s3', t, S.asistentes + 3.4, 60);
+  aparece('pie', t, S.asistentes + 4.4);
+
+  // 8 · Empieza donde te quedaste
+  telefono($('phone2'), 'sigue', 'sigue', t);
+  pop($('f1'), t, S.sigue + 0.6); pop($('f2'), t, S.sigue + 1.4); pop($('f3'), t, S.sigue + 2.4);
+  aparece('f4', t, S.sigue + 2.9);
+  var tt = S.sigue + 3.6;
+  if (t >= S.sigue && t < E.sigue) tap = toque(t, tt, $('f4').firstChild) || tap;
+  return tap;
+};
+</script>
+</body></html>

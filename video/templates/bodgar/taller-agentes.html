@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Taller de IA · dolor: tareas repetidas cada semana (reporte, seguimiento, contenido) hechas a mano.
+   Solución: un agente por tarea, programado; la IA prepara, la persona revisa y manda (regla real de Bodgar).
+   Cifras de ejemplo: 4 h a la semana × 4 semanas = 16 h al mes; 6 días sin respuesta. Personas genéricas. */
+.otop{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px}
+.otop b{font-size:30px}.otop span{font-family:M;font-size:22px;color:rgba(244,241,234,.7)}
+/* 1 · Domingo en la noche */
+.reloj{display:flex;align-items:baseline;justify-content:space-between;padding:34px 36px 10px}
+.reloj b{font-family:B;font-weight:800;font-size:150px;line-height:1}
+.reloj span{font-size:32px;font-weight:700;color:var(--gris)}
+.barra{margin:20px 36px 10px;height:36px;border-radius:18px;background:var(--suave);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--terra);border-radius:18px}
+.bl{display:flex;justify-content:space-between;padding:8px 36px 34px;font-size:28px;font-weight:700}
+.bl span:last-child{font-family:M;color:var(--terra2)}
+.hoja{margin:0 36px 34px;border-radius:18px;background:var(--suave);padding:18px 22px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px 14px}
+.hoja i{height:16px;border-radius:8px;background:#cdd6d2;opacity:0}
+/* 2 · Lista */
+.tk{display:flex;align-items:center;gap:20px;padding:24px 36px;border-bottom:1px solid var(--linea);font-size:31px;font-weight:700;opacity:0}
+.tk .bx{width:46px;height:46px;border-radius:12px;border:4px solid #cdd6d2;flex:none}
+.tk span{margin-left:auto;font-family:M;font-size:22px;font-weight:600;padding:8px 12px;border-radius:10px;background:#FBEADF;color:var(--terra2);white-space:nowrap}
+.rep{display:flex;align-items:center;justify-content:center;gap:14px;padding:26px 36px 30px;font-family:M;font-weight:600;font-size:26px;color:var(--terra2);opacity:0}
+/* 3 · Sin respuesta */
+.pac{display:flex;align-items:center;gap:20px;padding:30px 36px 16px}
+.pac b{display:block;font-size:34px}.pac span{display:block;font-size:24px;font-weight:600;color:var(--gris)}
+.msg{margin:6px 36px 10px;padding:20px 24px;border-radius:22px;border-bottom-left-radius:8px;background:var(--suave);font-size:29px;font-weight:600;line-height:1.35;max-width:80%}
+.dias{padding:22px 36px 10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.cal i{height:70px;border-radius:14px;background:var(--suave);opacity:.4;display:grid;place-items:center;font-style:normal;font-family:M;font-size:22px;font-weight:600;color:var(--gris)}
+.cal i.on{background:#e9b9a1;opacity:1;color:#fff}
+.dcnt{display:flex;justify-content:space-between;align-items:baseline;padding:20px 36px 30px}
+.dcnt span{font-size:32px;font-weight:700;color:var(--gris)}
+.dcnt b{font-family:B;font-weight:800;font-size:110px;color:var(--terra2)}
+/* 4 · Cuenta */
+.term{display:flex;align-items:center;gap:22px;padding:24px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.term .op{width:60px;font-family:B;font-weight:800;font-size:56px;color:var(--terra);text-align:center}
+.term b{font-family:B;font-weight:800;font-size:62px;min-width:200px}
+.term span{font-size:30px;font-weight:600;color:var(--gris)}
+.res{display:flex;justify-content:space-between;align-items:baseline;padding:28px 36px 34px;background:#FBEADF}
+.res span{font-size:32px;font-weight:700}
+.res b{font-family:B;font-weight:800;font-size:96px;color:var(--terra2)}
+/* 6 · Agentes */
+.ag{display:flex;align-items:center;gap:22px;padding:26px 30px;border-bottom:1px solid var(--linea);opacity:0}
+.ag .ic{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;font-family:B;font-weight:800;font-size:38px;color:#fff;flex:none}
+.ag b{display:block;font-size:33px}
+.ag span{display:block;font-family:M;font-size:23px;font-weight:600;color:var(--gris);margin-top:4px}
+.ag em{margin-left:auto;font-style:normal;font-family:M;font-size:20px;font-weight:600;padding:8px 12px;border-radius:10px;background:var(--verde2);color:var(--verde);white-space:nowrap}
+.pie{padding:22px 30px 28px;font-family:M;font-size:22px;color:var(--gris);opacity:0}
+/* 7 · Notificación */
+.not{margin:30px 24px 0;padding:26px;border-radius:26px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);opacity:0}
+.not .q{font-family:M;font-weight:600;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--verde)}
+.not p{margin:14px 0 16px;font-size:28px;font-weight:700;line-height:1.35}
+.li{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--linea);font-size:25px;font-weight:600;opacity:0}
+.li span{font-family:M;font-size:21px;color:var(--terra2)}
+.bt{display:block;text-align:center;padding:20px;border-radius:18px;font-size:28px;font-weight:700;background:var(--verde);color:#fff;margin-top:18px}
+/* 8 · Flujo */
+.flujo{padding:34px 36px}
+.fp{display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:20px;background:var(--suave);font-size:32px;font-weight:700;opacity:0}
+.fp .n{width:52px;height:52px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-family:M;font-size:24px;flex:none}
+.fp.v{background:var(--verde2);color:var(--verde)}.fp.v .n{background:var(--verde)}
+.fl{height:34px;margin-left:49px;border-left:4px dotted var(--gris);opacity:0}
+.fn{margin-top:24px;font-size:27px;font-weight:600;color:var(--gris);opacity:0}
+</style></head>
+<body><div class="frame" id="frame">
+  <div class="marca">bodgar<b>.</b>dev · talleres de IA</div>
+
+  <div class="tit" id="t-domingo"><h1>Domingo, <em>9:40 pm</em></h1><p>Y sigues en el reporte</p></div>
+  <div class="tit" id="t-lista"><h1>Lo mismo, <em>cada semana</em></h1></div>
+  <div class="tit" id="t-olvido"><h1>6 días <em>sin respuesta</em></h1><p>Ejemplo</p></div>
+  <div class="tit" id="t-cuenta"><h1>16 horas <em>al mes</em></h1><p>Ejemplo: 4 h a la semana</p></div>
+  <div class="tit" id="t-giro"><h1>¿Y si ya <em>estuviera listo?</em></h1></div>
+  <div class="tit" id="t-agentes"><h1>Un agente, <em>una tarea</em></h1></div>
+  <div class="tit" id="t-listo"><h1>Lunes 7:00: <em>ya está listo</em></h1></div>
+  <div class="tit" id="t-revisas"><h1>La IA prepara. <em>Tú mandas.</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>Taller en vivo: <em>tu primer agente</em></h1></div>
+
+  <!-- 1 · Domingo -->
+  <div class="card" id="dom">
+    <div class="ccab"><span>Reporte de la semana</span><span>Domingo</span></div>
+    <div class="reloj"><b id="hora">21:40</b><span>y faltan 3 cosas</span></div>
+    <div class="barra"><i id="bar"></i></div>
+    <div class="bl"><span>Avance</span><span id="pct">0%</span></div>
+    <div class="hoja" id="hj"></div>
+  </div>
+
+  <!-- 2 · Lista -->
+  <div class="card" id="lista">
+    <div class="ccab"><span>Cada semana</span><span class="ej">Ejemplo</span></div>
+    <div class="tk" id="k1"><div class="bx"></div>Copiar las ventas<span>a mano</span></div>
+    <div class="tk" id="k2"><div class="bx"></div>Ver a quién darle seguimiento<span>a mano</span></div>
+    <div class="tk" id="k3"><div class="bx"></div>Escribir el post<span>a mano</span></div>
+    <div class="tk" id="k4"><div class="bx"></div>Mandar el reporte<span>a mano</span></div>
+    <div class="rep" id="rep">↻ Y el próximo domingo, otra vez</div>
+  </div>
+
+  <!-- 3 · Sin respuesta -->
+  <div class="card" id="olv">
+    <div class="ccab"><span>Mensajes</span><span class="ej">Ejemplo</span></div>
+    <div class="pac"><div class="av" style="background:#B5739A">L</div><div><b>Laura G.</b><span>Cliente interesada</span></div></div>
+    <div class="msg">Hola, ¿me pasas precios? Me interesa para este mes.</div>
+    <div class="dias"><div class="cal" id="cal"></div></div>
+    <div class="dcnt"><span>Días sin respuesta</span><b id="dn">0</b></div>
+  </div>
+
+  <!-- 4 · Cuenta -->
+  <div class="card" id="cuenta">
+    <div class="ccab"><span>La cuenta · ejemplo</span><span>Al mes</span></div>
+    <div class="term" id="e1"><span class="op"></span><b>4 h</b><span>a la semana, a mano</span></div>
+    <div class="term" id="e2"><span class="op">×</span><b>4</b><span>semanas</span></div>
+    <div class="res"><span>= en tareas repetidas</span><b id="eres">0 h</b></div>
+  </div>
+
+  <div class="giro" id="giro"></div>
+
+  <!-- 6 · Agentes -->
+  <div class="card" id="agen">
+    <div class="ccab"><span>Tus agentes</span><span class="ej">Ejemplo</span></div>
+    <div class="ag" id="g1"><div class="ic" style="background:#5B8DB8">R</div><div><b>Reporte semanal</b><span>lunes · 7:00</span></div><em>programado</em></div>
+    <div class="ag" id="g2"><div class="ic" style="background:var(--terra)">S</div><div><b>Seguimiento</b><span>diario · 9:00</span></div><em>programado</em></div>
+    <div class="ag" id="g3"><div class="ic" style="background:var(--verde)">C</div><div><b>Borrador de contenido</b><span>viernes · 17:00</span></div><em>programado</em></div>
+    <div class="pie" id="pie">Cada uno con su tarea, sus instrucciones y su hora.</div>
+  </div>
+
+  <!-- 7 · Ya está listo -->
+  <div class="phone" id="phone1"><div class="scr">
+    <div class="otop"><b>Notificaciones</b><span>Lunes · 7:00</span></div>
+    <div class="not" id="not">
+      <div class="q">Agente · reporte semanal</div>
+      <p>Tu reporte de la semana está listo. 3 clientes sin respuesta:</p>
+      <div class="li" id="l1">Laura G.<span>6 días</span></div>
+      <div class="li" id="l2">Martín R.<span>3 días</span></div>
+      <div class="li" id="l3">Ana P.<span>2 días</span></div>
+      <div class="bt" id="ver">Ver borradores</div>
+    </div>
+  </div></div>
+
+  <!-- 8 · Tú revisas -->
+  <div class="card" id="rev">
+    <div class="ccab"><span>Así trabajo</span><span>Con IA</span></div>
+    <div class="flujo">
+      <div class="fp" id="p1"><span class="n">1</span>La IA prepara</div>
+      <div class="fl" id="x1"></div>
+      <div class="fp" id="p2"><span class="n">2</span>Yo reviso</div>
+      <div class="fl" id="x2"></div>
+      <div class="fp v" id="p3"><span class="n">3</span>Yo mando</div>
+      <div class="fn" id="fn">Nada sale sin que lo vea.</div>
+    </div>
+  </div>
+
+  <div id="fin">
+    <div class="pasos"><span>Tarea a mano</span><i>→</i><span>Agente</span><i>→</i><span class="v">Lista el lunes</span></div>
+    <p>Arma tu primer agente con una tarea real de tu negocio.</p>
+    <div class="url" id="url">bodgar.dev</div>
+    <div class="diag"><i>✓</i>Taller en vivo por Zoom</div>
+    <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
+  </div>
+  <div id="tap"></div><div id="ripple"></div>
+</div>
+<script src="base.js"></script>
+<script>
+var DIAS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+window.prepara = function () {
+  var h = ''; for (var i = 0; i < 18; i++) h += '<i id="h' + i + '"></i>';
+  $('hj').innerHTML = h;
+  var c = ''; DIAS.forEach(function (d, i) { c += '<i id="d' + i + '">' + d + '</i>'; });
+  $('cal').innerHTML = c;
+};
+function telefono(el, a, b, t) {
+  var pin = easeOut(clamp((t - S[a]) / 0.6)), pout = easeOut(clamp((t - (E[b] - 0.35)) / 0.45));
+  el.style.opacity = t >= S[a] && t < E[b] + 0.1 ? 1 : 0;
+  el.style.transform = 'translateY(' + ((1 - pin) * 900 + pout * 1200) + 'px)';
+}
+window.escena = function (t) {
+  var tap = false;
+  // 1 · Domingo: el reloj corre y el avance casi no sube
+  bloque($('dom'), 'domingo', 'domingo', t, 60);
+  var m = 40 + Math.floor(cuenta(t, S.domingo + 0.4, E.domingo - S.domingo, 12));
+  $('hora').textContent = '21:' + m;
+  var p = Math.round(cuenta(t, S.domingo + 0.4, 3, 40));
+  $('bar').style.width = p + '%'; $('pct').textContent = p + '%';
+  for (var i = 0; i < 18; i++) aparece('h' + i, t, S.domingo + 0.5 + i * 0.12);
+
+  // 2 · Lista
+  bloque($('lista'), 'lista', 'lista', t);
+  aparece('k1', t, S.lista + 0.4, 50); aparece('k2', t, S.lista + 1.2, 50); aparece('k3', t, S.lista + 2.4, 50); aparece('k4', t, S.lista + 3.2, 50);
+  aparece('rep', t, S.lista + 4.2);
+
+  // 3 · Sin respuesta
+  bloque($('olv'), 'olvido', 'olvido', t);
+  var n = Math.round(cuenta(t, S.olvido + 0.6, 2.4, 6));
+  for (var j = 0; j < 7; j++) $('d' + j).className = j < n ? 'on' : '';
+  $('dn').textContent = n;
+
+  // 4 · Cuenta
+  bloque($('cuenta'), 'cuenta', 'cuenta', t);
+  aparece('e1', t, S.cuenta + 0.4, 50); aparece('e2', t, S.cuenta + 1.2, 50);
+  $('eres').textContent = Math.round(cuenta(t, S.cuenta + 2.0, 1.0, 16)) + ' h';
+
+  // 5 · Giro
+  giro($('giro'), t, 'giro');
+
+  // 6 · Agentes
+  bloque($('agen'), 'agentes', 'agentes', t);
+  aparece('g1', t, S.agentes + 0.8, 60); aparece('g2', t, S.agentes + 1.6, 60); aparece('g3', t, S.agentes + 2.4, 60);
+  aparece('pie', t, S.agentes + 3.4);
+
+  // 7 · Ya está listo
+  telefono($('phone1'), 'listo', 'listo', t);
+  pop($('not'), t, S.listo + 0.6);
+  aparece('l1', t, S.listo + 1.6); aparece('l2', t, S.listo + 2.0); aparece('l3', t, S.listo + 2.4);
+  var tt = S.listo + 3.6;
+  if (t >= S.listo && t < E.listo) tap = toque(t, tt, $('ver')) || tap;
+
+  // 8 · Tú revisas
+  bloque($('rev'), 'revisas', 'revisas', t);
+  aparece('p1', t, S.revisas + 0.4); aparece('x1', t, S.revisas + 0.9); aparece('p2', t, S.revisas + 1.3);
+  aparece('x2', t, S.revisas + 1.8); aparece('p3', t, S.revisas + 2.2); aparece('fn', t, S.revisas + 3.0);
+  return tap;
+};
+</script>
+</body></html>
