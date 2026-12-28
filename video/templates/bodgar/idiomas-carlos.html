@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Idiomas · anuncio · pérdida: el alumno que deja de venir y no renueva sin que nadie le pregunte.
+   Guion de Bodgar (28 dic 2026). El sistema avisa a la academia (faltas, poca participación, mensualidad por vencer);
+   la academia decide qué hacer. Cifras de ejemplo: 5 alumnos × $1,200 = $6,000 al mes. */
+.otop{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px}
+.otop b{font-size:30px}.otop span{font-family:M;font-size:22px;color:rgba(244,241,234,.7)}
+/* 1 · Asistencia de Carlos */
+.pac{display:flex;align-items:center;gap:20px;padding:30px 36px 10px}
+.pac b{display:block;font-size:36px}.pac span{display:block;font-size:24px;font-weight:600;color:var(--gris)}
+.asis{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;padding:20px 36px 10px}
+.asis i{height:58px;border-radius:12px;background:var(--verde2);border:3px solid #a9d3bd;opacity:0}
+.asis i.f{background:#FBEADF;border-color:#e9b9a1}
+.meses{display:flex;justify-content:space-between;padding:4px 36px 10px;font-family:M;font-size:20px;color:var(--gris)}
+.falta{margin:14px 36px 32px;padding:20px 24px;border-radius:18px;background:#FBEADF;color:var(--terra2);font-size:29px;font-weight:700;opacity:0}
+/* 2 · Ocupado */
+.oc{display:flex;align-items:center;gap:22px;padding:28px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.oc b{font-family:B;font-weight:800;font-size:72px;min-width:150px}
+.oc span{font-size:32px;font-weight:700}
+.oc:last-child{border-bottom:0}
+/* 3 · No renovó */
+.pago{padding:30px 36px 10px}
+.pf{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--linea);font-size:30px;font-weight:600;opacity:0}
+.pf em{white-space:nowrap;font-style:normal;font-family:M;font-size:22px;font-weight:600;padding:8px 14px;border-radius:12px;background:var(--verde2);color:var(--verde)}
+.pf em.no{background:#FBEADF;color:var(--terra2)}
+.baja{margin:20px 36px 32px;padding:22px 24px;border-radius:18px;background:var(--tinta);color:var(--crema);font-size:30px;font-weight:700;opacity:0}
+/* 4 · Nadie preguntó */
+.vacio{height:420px;display:grid;place-items:center;text-align:center;color:var(--gris);font-size:30px;font-weight:600}
+.vacio b{display:block;font-family:B;font-size:110px;color:#dfe5e2;line-height:1}
+/* 6 · Avisos */
+.al{display:flex;align-items:center;gap:20px;padding:24px 30px;border-bottom:1px solid var(--linea);opacity:0}
+.al div b{display:block;font-size:31px}.al div span{display:block;font-size:24px;font-weight:600;color:var(--gris);margin-top:2px}
+.al em{margin-left:auto;font-style:normal;font-family:M;font-weight:600;font-size:21px;padding:8px 12px;border-radius:12px;white-space:nowrap;background:#FBEADF;color:var(--terra2);text-align:right}
+.al em.a{background:#FBF1DC;color:#9a6b12}
+/* 7 · Opciones */
+.not{margin:30px 24px 0;padding:26px;border-radius:26px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);opacity:0}
+.not .q{font-family:M;font-weight:600;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra2)}
+.not p{margin:14px 0 18px;font-size:28px;font-weight:700;line-height:1.35}
+.bt{display:block;text-align:center;padding:20px;border-radius:18px;font-size:28px;font-weight:700;background:var(--suave);color:var(--tinta);margin-top:12px;opacity:0}
+.bt.v{background:var(--verde);color:#fff}
+.conf{margin:22px 24px 0;padding:22px 24px;border-radius:20px;background:var(--verde2);color:var(--verde);font-size:27px;font-weight:700;opacity:0}
+/* 8 · Cuenta */
+.term{display:flex;align-items:center;gap:22px;padding:24px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.term .op{width:60px;font-family:B;font-weight:800;font-size:56px;color:var(--verde);text-align:center}
+.term b{font-family:B;font-weight:800;font-size:62px;min-width:220px}
+.term span{font-size:30px;font-weight:600;color:var(--gris)}
+.res{display:flex;justify-content:space-between;align-items:baseline;padding:28px 36px 34px;background:var(--verde2)}
+.res span{font-size:32px;font-weight:700}
+.res b{font-family:B;font-weight:800;font-size:96px;color:var(--verde)}
+/* 9 · Sin buscar nuevos */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:30px}
+.vs div{padding:28px 24px;border-radius:24px;opacity:0}
+.vs div i{display:block;font-style:normal;font-family:M;font-size:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.vs div b{display:block;font-family:B;font-weight:800;font-size:44px;line-height:1.05}
+.vs div span{display:block;margin-top:12px;font-size:25px;font-weight:600;line-height:1.3}
+.vs .a{background:var(--suave);color:var(--gris)}.vs .a b{color:var(--tinta)}
+.vs .b{background:var(--verde2);color:var(--verde)}.vs .b b{color:var(--verde)}
+/* 10 · Cuidar */
+.cd{display:flex;align-items:center;gap:20px;padding:24px 30px;border-bottom:1px solid var(--linea);opacity:0}
+.cd div b{display:block;font-size:31px}.cd div span{display:block;font-size:24px;font-weight:600;color:var(--gris);margin-top:2px}
+.cd em{margin-left:auto;font-style:normal;font-family:M;font-weight:600;font-size:21px;padding:8px 12px;border-radius:12px;background:var(--verde2);color:var(--verde);white-space:nowrap}
+.cdn{padding:22px 30px 28px;font-size:27px;font-weight:600;color:var(--gris);opacity:0}
+</style></head>
+<body><div class="frame" id="frame">
+  <div class="marca">bodgar<b>.</b>dev · academias de idiomas</div>
+
+  <div class="tit" id="t-carlos"><h1>Carlos dejó <em>de venir</em></h1></div>
+  <div class="tit" id="t-ocupado"><h1>Y tú, con <em>40 alumnos más</em></h1></div>
+  <div class="tit" id="t-renovo"><h1>Ya no <em>renovó</em></h1></div>
+  <div class="tit" id="t-nadie"><h1>Nadie le preguntó <em>qué pasaba</em></h1></div>
+  <div class="tit" id="t-giro"><h1>Se puede <em>detectar antes</em></h1></div>
+  <div class="tit" id="t-avisos"><h1>El sistema <em>te avisa</em></h1></div>
+  <div class="tit" id="t-opciones"><h1>Tú decides <em>qué hacer</em></h1></div>
+  <div class="tit" id="t-cuenta"><h1>$6,000 <em>al mes</em></h1><p>Ejemplo: 5 alumnos × $1,200</p></div>
+  <div class="tit" id="t-nuevos"><h1>Sin buscar <em>5 alumnos nuevos</em></h1></div>
+  <div class="tit" id="t-cuidar"><h1>Cuida a los que <em>ya tienes</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>¿Sabes quién <em>está por irse?</em></h1></div>
+
+  <!-- 1 · Asistencia -->
+  <div class="card" id="c1">
+    <div class="ccab"><span>Asistencia</span><span class="ej">Ejemplo</span></div>
+    <div class="pac"><div class="av" style="background:#5B8DB8">C</div><div><b>Carlos M.</b><span>Inglés intermedio · 6 meses</span></div></div>
+    <div class="asis" id="asis"></div>
+    <div class="meses"><span>jul</span><span>ago</span><span>sep</span><span>oct</span><span>nov</span><span>dic</span></div>
+    <div class="falta" id="falta">Faltó 2 semanas seguidas</div>
+  </div>
+
+  <!-- 2 · Ocupado -->
+  <div class="card" id="c2">
+    <div class="ccab"><span>Tu semana</span><span class="ej">Ejemplo</span></div>
+    <div class="oc" id="o1"><b>40</b><span>alumnos más</span></div>
+    <div class="oc" id="o2"><b>12</b><span>clases que preparar</span></div>
+    <div class="oc" id="o3"><b>27</b><span>mensajes sin contestar</span></div>
+  </div>
+
+  <!-- 3 · No renovó -->
+  <div class="card" id="c3">
+    <div class="ccab"><span>Carlos M. · mensualidades</span><span class="ej">Ejemplo</span></div>
+    <div class="pago">
+      <div class="pf" id="p1">Noviembre · $1,200<em>pagado</em></div>
+      <div class="pf" id="p2">Diciembre · $1,200<em>pagado</em></div>
+      <div class="pf" id="p3">Enero · $1,200<em class="no">no renovó</em></div>
+    </div>
+    <div class="baja" id="baja">Te enteraste cuando ya se había ido.</div>
+  </div>
+
+  <!-- 4 · Nadie preguntó -->
+  <div class="phone" id="ph1"><div class="scr">
+    <div class="otop"><b>Carlos M.</b><span>Mensajes</span></div>
+    <div class="vacio" id="vacio"><div><b>…</b>Ningún mensaje<br>en 3 semanas</div></div>
+  </div></div>
+
+  <div class="giro" id="giro"></div>
+
+  <!-- 6 · Avisos -->
+  <div class="card" id="c6">
+    <div class="ccab"><span>Avisos de esta semana</span><span class="ej">Ejemplo</span></div>
+    <div class="al" id="a1"><div class="av" style="background:#5B8DB8">C</div><div><b>Carlos M.</b><span>Acumula faltas</span></div><em>2 faltas<br>seguidas</em></div>
+    <div class="al" id="a2"><div class="av" style="background:#B5739A">A</div><div><b>Ana R.</b><span>Dejó de participar</span></div><em class="a">3 clases<br>sin participar</em></div>
+    <div class="al" id="a3" style="border-bottom:0"><div class="av" style="background:#6C8A7F">L</div><div><b>Luis P.</b><span>Mensualidad por terminar</span></div><em class="a">vence en<br>5 días</em></div>
+  </div>
+
+  <!-- 7 · Opciones -->
+  <div class="phone" id="ph2"><div class="scr">
+    <div class="otop"><b>Carlos M.</b><span>Aviso</span></div>
+    <div class="not" id="not">
+      <div class="q">2 faltas seguidas</div>
+      <p>¿Qué quieres hacer con Carlos?</p>
+      <div class="bt" id="b1">Contactarlo</div>
+      <div class="bt v" id="b2">Recuperar sus clases</div>
+      <div class="bt" id="b3">Buscar otro horario</div>
+    </div>
+    <div class="conf" id="conf">✓ Clase de recuperación · jueves 7 pm</div>
+  </div></div>
+
+  <!-- 8 · Cuenta -->
+  <div class="card" id="c8">
+    <div class="ccab"><span>La cuenta · ejemplo</span><span>Al mes</span></div>
+    <div class="term" id="e1"><span class="op"></span><b>5</b><span>alumnos que se quedan</span></div>
+    <div class="term" id="e2"><span class="op">×</span><b>$1,200</b><span>de mensualidad</span></div>
+    <div class="res"><span>= que evitas perder</span><b id="eres">$0</b></div>
+  </div>
+
+  <!-- 9 · Sin buscar nuevos -->
+  <div class="card" id="c9">
+    <div class="ccab"><span>Dos caminos</span><span class="ej">Ejemplo</span></div>
+    <div class="vs">
+      <div class="a" id="v1"><i>Conseguir</i><b>5 alumnos nuevos</b><span>anuncios, visitas, examen de nivel, inscripción</span></div>
+      <div class="b" id="v2"><i>Conservar</i><b>5 que ya tienes</b><span>un aviso a tiempo y una conversación</span></div>
+    </div>
+  </div>
+
+  <!-- 10 · Cuidar -->
+  <div class="card" id="c10">
+    <div class="ccab"><span>Tus alumnos</span><span class="ej">Ejemplo</span></div>
+    <div class="cd" id="d1"><div class="av" style="background:#5B8DB8">C</div><div><b>Carlos M.</b><span>Recuperó sus clases</span></div><em>renovó</em></div>
+    <div class="cd" id="d2"><div class="av" style="background:#B5739A">A</div><div><b>Ana R.</b><span>Cambió a sábado</span></div><em>renovó</em></div>
+    <div class="cd" id="d3" style="border-bottom:0"><div class="av" style="background:#6C8A7F">L</div><div><b>Luis P.</b><span>Le escribiste a tiempo</span></div><em>renovó</em></div>
+    <div class="cdn" id="dn">Si se queda o no, lo decide cada alumno.</div>
+  </div>
+
+  <div id="fin">
+    <div class="pasos"><span>Faltas</span><i>→</i><span>Aviso</span><i>→</i><span class="v">Se queda</span></div>
+    <p>Deja tus datos y te cuento cómo lo haría para tu academia.</p>
+    <div class="url" id="url">bodgar.dev/plataformas/idiomas</div>
+    <div class="diag"><i>✓</i>Diagnóstico sin costo</div>
+    <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
+  </div>
+  <div id="tap"></div><div id="ripple"></div>
+</div>
+<script src="base.js"></script>
+<script>
+// 24 semanas: todas asistió salvo las dos últimas
+window.prepara = function () {
+  var h = ''; for (var i = 0; i < 24; i++) h += '<i id="w' + i + '"' + (i >= 22 ? ' class="f"' : '') + '></i>';
+  $('asis').innerHTML = h;
+};
+function telefono(el, a, b, t) {
+  var pin = easeOut(clamp((t - S[a]) / 0.6)), pout = easeOut(clamp((t - (E[b] - 0.35)) / 0.45));
+  el.style.opacity = t >= S[a] && t < E[b] + 0.1 ? 1 : 0;
+  el.style.transform = 'translateY(' + ((1 - pin) * 900 + pout * 1200) + 'px)';
+}
+window.escena = function (t) {
+  var tap = false;
+  // 1 · Asistencia: se llena rápido, las dos últimas en rojo
+  bloque($('c1'), 'carlos', 'carlos', t, 60);
+  for (var i = 0; i < 22; i++) aparece('w' + i, t, S.carlos + 0.2 + i * 0.05);
+  pop($('w22'), t, S.carlos + 3.3); pop($('w23'), t, S.carlos + 4.6);
+  pop($('falta'), t, S.carlos + 5.0);
+
+  // 2 · Ocupado
+  bloque($('c2'), 'ocupado', 'ocupado', t);
+  aparece('o1', t, S.ocupado + 0.4, 50); aparece('o2', t, S.ocupado + 1.8, 50); aparece('o3', t, S.ocupado + 3.0, 50);
+
+  // 3 · No renovó
+  bloque($('c3'), 'renovo', 'renovo', t);
+  aparece('p1', t, S.renovo + 0.4); aparece('p2', t, S.renovo + 0.8); aparece('p3', t, S.renovo + 1.8);
+  pop($('baja'), t, S.renovo + 3.0);
+
+  // 4 · Nadie preguntó
+  telefono($('ph1'), 'nadie', 'nadie', t);
+  aparece('vacio', t, S.nadie + 0.7);
+
+  // 5 · Giro
+  giro($('giro'), t, 'giro');
+
+  // 6 · Avisos
+  bloque($('c6'), 'avisos', 'avisos', t);
+  aparece('a1', t, S.avisos + 1.4, 60); aparece('a2', t, S.avisos + 2.8, 60); aparece('a3', t, S.avisos + 4.4, 60);
+
+  // 7 · Opciones
+  telefono($('ph2'), 'opciones', 'opciones', t);
+  pop($('not'), t, S.opciones + 0.5);
+  aparece('b1', t, S.opciones + 1.0); aparece('b2', t, S.opciones + 2.2); aparece('b3', t, S.opciones + 3.6);
+  var tt = S.opciones + 4.6;
+  if (t >= S.opciones && t < E.opciones) tap = toque(t, tt, $('b2')) || tap;
+  pop($('conf'), t, tt + 0.35);
+
+  // 8 · Cuenta
+  bloque($('c8'), 'cuenta', 'cuenta', t);
+  aparece('e1', t, S.cuenta + 0.6, 50); aparece('e2', t, S.cuenta + 2.4, 50);
+  $('eres').textContent = pesos(Math.round(cuenta(t, S.cuenta + 4.6, 1.0, 6000) / 100) * 100);
+
+  // 9 · Sin buscar nuevos
+  bloque($('c9'), 'nuevos', 'nuevos', t);
+  aparece('v1', t, S.nuevos + 0.4); aparece('v2', t, S.nuevos + 1.2);
+
+  // 10 · Cuidar
+  bloque($('c10'), 'cuidar', 'cuidar', t);
+  aparece('d1', t, S.cuidar + 0.6, 50); aparece('d2', t, S.cuidar + 1.4, 50); aparece('d3', t, S.cuidar + 2.2, 50);
+  aparece('dn', t, S.cuidar + 4.0);
+  return tap;
+};
+</script>
+</body></html>
