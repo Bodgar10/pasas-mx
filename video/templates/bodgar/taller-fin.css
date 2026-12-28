@@ -1,0 +1,23 @@
+/* Pantalla final de los videos del taller de IA: la "ficha" del taller.
+   Va dentro de #fin (left/right 90px, top 620px). Termina antes de y=1560. */
+#fin.tf{top:560px}
+.tfc{background:var(--papel);color:var(--tinta);border-radius:40px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 6px rgba(201,111,74,.35);overflow:hidden}
+.tfh{display:flex;justify-content:space-between;align-items:center;padding:30px 40px 0}
+.tfh span{font-family:M;font-weight:600;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra2)}
+.tfh em{font-style:normal;font-family:M;font-weight:600;font-size:21px;padding:9px 16px;border-radius:12px;background:#FBEADF;color:var(--terra2)}
+.tft{margin:18px 40px 0;font-family:B;font-weight:800;font-stretch:90%;font-size:66px;line-height:1.02;letter-spacing:-.015em}
+.tft b{color:var(--terra);font-weight:800}
+.tfl{height:2px;background:var(--linea);margin:28px 40px 6px}
+.tfr{display:flex;align-items:center;gap:22px;padding:15px 40px;font-size:31px;font-weight:600;opacity:0}
+.tfr i{width:58px;height:58px;border-radius:16px;background:var(--suave);display:grid;place-items:center;flex:none}
+.tfr i svg{width:32px;height:32px}
+.tfr strong{font-weight:800}
+.tfr.pdf i{background:var(--verde2)}
+.tfr.pdf{color:var(--verde)}
+.tfp{display:flex;align-items:baseline;justify-content:space-between;padding:22px 40px 8px}
+.tfp b{font-family:B;font-weight:800;font-size:92px;line-height:1}
+.tfp b small{font-size:40px;margin-left:8px;color:var(--gris)}
+.tfp span{font-size:26px;font-weight:600;color:var(--gris);text-align:right;line-height:1.3}
+.tfb{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 30px 30px;padding:30px;border-radius:24px;background:var(--verde);color:#fff;font-size:34px;font-weight:700}
+.tfb svg{width:38px;height:38px}
+#fin.tf .cifras{margin-top:26px;text-align:center}
