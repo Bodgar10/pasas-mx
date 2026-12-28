@@ -41,6 +41,17 @@
 .as span{display:block;font-size:24px;font-weight:600;color:var(--gris);margin-top:4px}
 .as em{margin-left:auto;font-style:normal;font-family:M;font-size:20px;font-weight:600;padding:8px 12px;border-radius:10px;background:var(--verde2);color:var(--verde);white-space:nowrap}
 .pie{padding:4px 36px 30px;font-family:M;font-size:22px;color:var(--gris);opacity:0}
+
+/* Rejilla de posibilidades */
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:30px}
+.tl div{padding:26px 24px;border-radius:22px;background:var(--suave);font-size:30px;font-weight:700;line-height:1.2;opacity:0}
+.tl div i{display:block;font-style:normal;font-family:M;font-size:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terra2);margin-bottom:10px}
+.tl div.v{background:var(--verde2)}.tl div.v i{color:var(--verde)}
+.fi{display:flex;align-items:center;gap:22px;padding:24px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.fi .ext{width:84px;height:96px;border-radius:14px;background:var(--terra);color:#fff;display:grid;place-items:center;font-family:M;font-weight:600;font-size:22px;flex:none}
+.fi .ext.x{background:var(--verde)}.fi .ext.d{background:#5B8DB8}
+.fi b{display:block;font-size:32px}.fi div span{display:block;font-size:24px;font-weight:600;color:var(--gris);margin-top:4px}
+.usa{margin:24px 36px 30px;padding:20px 24px;border-radius:18px;background:var(--verde2);color:var(--verde);font-size:29px;font-weight:700;opacity:0}
 /* Sigue */
 .ok2{align-self:flex-start;padding:10px 16px;border-radius:12px;background:var(--verde2);color:var(--verde);font-family:M;font-weight:600;font-size:22px;opacity:0}
 .rev{display:flex;gap:12px;padding:0 22px;opacity:0}
@@ -56,9 +67,11 @@
   <div class="tit" id="t-cuenta"><h1>5 horas al mes <em>repitiendo</em></h1><p>Ejemplo: 15 min al día</p></div>
   <div class="tit" id="t-giro"><h1>¿Y si ya <em>te conociera?</em></h1></div>
   <div class="tit" id="t-proyecto"><h1>Un proyecto <em>con memoria</em></h1></div>
+  <div class="tit" id="t-documentos"><h1>Le das <em>tus documentos</em></h1></div>
   <div class="tit" id="t-asistentes"><h1>Un asistente <em>para cada cosa</em></h1></div>
   <div class="tit" id="t-sigue"><h1>Empieza donde <em>te quedaste</em></h1></div>
-  <div class="tit" id="t-cierre"><h1>Taller en vivo: <em>arma los tuyos</em></h1></div>
+  <div class="tit" id="t-potencial"><h1>No es solo <em>para contenido</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>Hay mucho que hacer <em>con IA</em></h1></div>
 
   <!-- 1-3 · Tres chats nuevos -->
   <div class="phone" id="phone1"><div class="scr">
@@ -111,6 +124,15 @@
     <div class="doc viva" id="d5"><span class="ok">↻</span>En qué voy<span>se actualiza</span></div>
   </div>
 
+  <!-- Documentos -->
+  <div class="card" id="docs">
+    <div class="ccab"><span>Documentos del proyecto</span><span class="ej">Ejemplo</span></div>
+    <div class="fi" id="m1"><span class="ext">PDF</span><div><b>Precios 2027</b><span>lista de precios</span></div></div>
+    <div class="fi" id="m2"><span class="ext x">XLS</span><div><b>Productos</b><span>qué vendo y cuánto cuesta</span></div></div>
+    <div class="fi" id="m3"><span class="ext d">DOC</span><div><b>Lo que me ha funcionado</b><span>posts y mensajes de ejemplo</span></div></div>
+    <div class="usa" id="m4">✓ Los usa en cada respuesta</div>
+  </div>
+
   <!-- 7 · Asistentes -->
   <div class="card" id="asis">
     <div class="ccab"><span>Mis asistentes</span><span class="ej">Ejemplo</span></div>
@@ -130,6 +152,17 @@
     </div>
     <div class="rev" id="f4"><span>Revisar</span><span class="s">Cambiar</span></div>
   </div></div>
+
+  <!-- Potencial -->
+  <div class="card" id="pot">
+    <div class="ccab"><span>También te ayuda a</span><span>Con IA</span></div>
+    <div class="tl">
+      <div id="u1"><i>Contenido</i>Posts con tu tono</div>
+      <div id="u2"><i>Ventas</i>Preparar propuestas</div>
+      <div id="u3"><i>Análisis</i>Revisar tus números</div>
+      <div id="u4" class="v"><i>Plan</i>Planear tu semana</div>
+    </div>
+  </div>
 
   <div id="fin">
     <div class="pasos"><span>Memoria</span><i>→</i><span>Asistentes</span><i>→</i><span class="v">Trabajo real</span></div>
@@ -176,12 +209,19 @@ window.escena = function (t) {
   aparece('s1', t, S.asistentes + 0.7, 60); aparece('s2', t, S.asistentes + 2.0, 60); aparece('s3', t, S.asistentes + 3.4, 60);
   aparece('pie', t, S.asistentes + 4.4);
 
+  // Documentos
+  bloque($('docs'), 'documentos', 'documentos', t);
+  aparece('m1', t, S.documentos + 1.2, 50); aparece('m2', t, S.documentos + 2.2, 50); aparece('m3', t, S.documentos + 3.2, 50); pop($('m4'), t, S.documentos + 5.4);
+
   // 8 · Empieza donde te quedaste
   telefono($('phone2'), 'sigue', 'sigue', t);
   pop($('f1'), t, S.sigue + 0.6); pop($('f2'), t, S.sigue + 1.4); pop($('f3'), t, S.sigue + 2.4);
   aparece('f4', t, S.sigue + 2.9);
   var tt = S.sigue + 3.6;
   if (t >= S.sigue && t < E.sigue) tap = toque(t, tt, $('f4').firstChild) || tap;
+  // Potencial
+  bloque($('pot'), 'potencial', 'potencial', t);
+  aparece('u1', t, S.potencial + 0.8); aparece('u2', t, S.potencial + 3.0); aparece('u3', t, S.potencial + 4.4); aparece('u4', t, S.potencial + 5.6);
   return tap;
 };
 </script>

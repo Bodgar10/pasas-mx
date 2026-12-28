@@ -1,31 +1,86 @@
 {
   "fecha": "2026-12-28",
   "dia": "lunes",
-  "linea": "Taller de IA · tareas repetidas y agentes",
+  "linea": "Taller de IA · trabajo repetido y agentes",
   "plantilla": "taller-agentes.html",
   "nombre": "taller-ia-agentes",
   "url": "bodgar.dev",
   "idioma": "es-MX",
   "portada": {
     "etiqueta": "Taller de IA en vivo",
-    "titulo": "Domingo en la noche. *Sigues en el reporte.*",
-    "dato": { "num": "≈ 16 h", "texto": "al mes en tareas repetidas (ejemplo)", "tipo": "perd" }
+    "titulo": "Domingo en la noche. *Sigues con el resumen.*",
+    "dato": {
+      "num": "≈ 16 h",
+      "texto": "al mes en trabajo repetido (ejemplo)",
+      "tipo": "perd"
+    }
   },
   "story": {
     "chip": "Taller en vivo",
     "titulo": "¿Haces *lo mismo a mano* cada semana?",
     "texto": "Un agente de IA puede dejarlo listo. Te enseño a armar el tuyo."
   },
-  "post": "Domingo, 9:40 de la noche. Sigues armando el reporte de la semana. Copiar números, ver a quién no le diste seguimiento, escribir el post. Lo mismo cada semana, y mientras, un cliente interesado se queda seis días sin respuesta.\n\nUn agente de IA puede hacer una tarea a su hora: el reporte, el seguimiento, el borrador del contenido. El lunes temprano ya está listo y te dice a quién le falta respuesta. Así trabajo yo: la IA prepara, yo reviso y yo mando.\n\nEn un taller en vivo te enseño a armar tu primer agente con una tarea real de tu negocio. Las cifras del video son un ejemplo. Más en bodgar.dev\n\n#inteligenciaartificial #IA #agentesdeIA #emprendedores #negocios #mexico",
+  "post": "Domingo, 9:40 de la noche. Sigues armando el resumen de la semana. Juntar números, ver a qué clientes darles seguimiento, escribir los posts. Lo mismo cada semana, y aun así el lunes nadie sabe en qué se quedó cada quien.\n\nUn agente es una IA con una tarea fija: le explicas una vez qué hacer, con qué datos y cómo entregártelo. Puedes crear un agente que prepare tus reportes, otro que detecte clientes pendientes de seguimiento y otro que prepare el contenido de tus redes sociales. Y programarlos para que trabajen incluso mientras duermes. Así trabajo yo: la IA prepara, yo reviso y yo decido.\n\nY eso es solo el principio: también puede analizar tus resultados, decirte dónde te atoras y ordenar los pendientes de tu equipo. En un taller en vivo te enseño a armar tu primer agente con una tarea real de tu negocio. Las cifras del video son un ejemplo. Más en bodgar.dev\n\n#inteligenciaartificial #IA #agentesdeIA #emprendedores #negocios #mexico",
   "escenas": [
-    { "id": "domingo", "titulo": "Domingo, 9:40 pm", "voz": "Domingo, nueve cuarenta de la noche. Sigues armando el reporte de la semana." },
-    { "id": "lista", "titulo": "Lo mismo, cada semana", "voz": "Copiar números, ver a quién no le diste seguimiento, escribir el post. Lo mismo cada semana." },
-    { "id": "olvido", "titulo": "6 días sin respuesta", "voz": "Y mientras, un cliente interesado se queda seis días sin respuesta." },
-    { "id": "cuenta", "titulo": "16 horas al mes", "voz": "Cuatro horas a la semana son dieciséis horas al mes, en algo que una IA podría dejar preparado." },
-    { "id": "giro", "titulo": "¿Y si ya estuviera listo?", "voz": "¿Y si eso ya estuviera listo cuando llegas?" },
-    { "id": "agentes", "titulo": "Un agente, una tarea", "voz": "Un agente para cada tarea: el reporte, el seguimiento, el contenido. Cada uno a su hora." },
-    { "id": "listo", "titulo": "Lunes 7:00: ya está listo", "voz": "El lunes temprano, el reporte ya está listo y te dice a quién le falta respuesta." },
-    { "id": "revisas", "titulo": "La IA prepara. Tú mandas.", "voz": "Así trabajo yo: la IA prepara, yo reviso y yo mando. Nada sale sin que lo vea." },
-    { "id": "cierre", "titulo": "Taller en vivo: tu primer agente", "voz": "En un taller en vivo te enseño a armar tu primer agente, con una tarea real de tu negocio. Entra a bodgar punto dev." }
+    {
+      "id": "domingo",
+      "titulo": "Domingo, 9:40 pm",
+      "voz": "Domingo, nueve cuarenta de la noche. Sigues armando el resumen de la semana."
+    },
+    {
+      "id": "lista",
+      "titulo": "Lo mismo, cada semana",
+      "voz": "Juntar los números, ver a qué clientes darles seguimiento, escribir los posts de la semana. Lo mismo, cada semana."
+    },
+    {
+      "id": "olvido",
+      "titulo": "El lunes, nadie sabe qué toca",
+      "voz": "Y el lunes, nadie sabe en qué se quedó cada quien ni qué toca primero."
+    },
+    {
+      "id": "cuenta",
+      "titulo": "16 horas al mes",
+      "voz": "Cuatro horas a la semana son dieciséis horas al mes, en algo que una IA podría dejar preparado."
+    },
+    {
+      "id": "giro",
+      "titulo": "¿Y si ya estuviera listo?",
+      "voz": "¿Y si eso ya estuviera listo cuando llegas?"
+    },
+    {
+      "id": "instrucciones",
+      "titulo": "Se lo explicas una vez",
+      "voz": "Un agente es una IA con una tarea fija. Le explicas una sola vez qué hacer, con qué datos y cómo entregártelo."
+    },
+    {
+      "id": "agentes",
+      "titulo": "Un agente para cada tarea",
+      "voz": "Puedes crear un agente que prepare tus reportes, otro que detecte clientes pendientes de seguimiento y otro que prepare el contenido de tus redes sociales."
+    },
+    {
+      "id": "duermes",
+      "titulo": "Trabajan mientras duermes",
+      "voz": "Y programarlos para que trabajen incluso mientras duermes."
+    },
+    {
+      "id": "listo",
+      "titulo": "Lunes 7:00: ya está listo",
+      "voz": "El lunes temprano ya tienes tu reporte, la lista de clientes por seguir y los posts en borrador."
+    },
+    {
+      "id": "revisas",
+      "titulo": "La IA prepara. Tú decides.",
+      "voz": "Así trabajo yo: la IA prepara, yo reviso y yo decido. Nada sale sin que lo vea."
+    },
+    {
+      "id": "principio",
+      "titulo": "Y eso es solo el principio",
+      "voz": "Y eso es solo el principio. También puede analizar tus resultados, decirte dónde te atoras y ordenar los pendientes de tu equipo."
+    },
+    {
+      "id": "cierre",
+      "titulo": "Hay mucho que hacer con IA",
+      "voz": "Hay mucho que puedes hacer con la IA. En un taller en vivo te enseño a armar tu primer agente. Entra a bodgar punto dev."
+    }
   ]
 }

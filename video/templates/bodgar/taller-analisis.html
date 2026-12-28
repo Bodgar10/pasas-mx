@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Taller de IA · dolor: tienes datos pero no sabes dónde está tu cuello de botella; decides por intuición.
+   Caso real de Bodgar (instrucciones del proyecto «Apuestas de Negocios»): tres sistemas terminados con uso
+   cerca de cero; la conclusión fue dejar de construir y empezar a usar. Mide llamadas agendadas y procesos
+   abiertos, no esfuerzo. El resto de cifras y gráficas son ejemplo. */
+/* 1 · Datos sueltos */
+.mesa{position:absolute;left:90px;right:90px;top:640px;height:820px;opacity:0}
+.fu{position:absolute;width:400px;padding:26px 28px;border-radius:28px;background:var(--papel);color:var(--tinta);box-shadow:0 20px 50px rgba(0,0,0,.35);opacity:0}
+.fu .q{font-family:M;font-weight:600;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra2)}
+.fu b{display:block;margin-top:10px;font-family:B;font-weight:800;font-size:46px}
+.fu span{display:block;margin-top:6px;font-size:24px;font-weight:600;color:var(--gris)}
+.fu i{display:block;height:12px;border-radius:6px;background:#dfe5e2;margin-top:12px}
+/* 2 · Intuición */
+.dec{padding:30px 36px}
+.dq{font-size:34px;font-weight:700;line-height:1.3}
+.op2{display:flex;gap:16px;margin-top:26px}
+.op2 span{flex:1;text-align:center;padding:22px 0;border-radius:18px;background:var(--suave);font-size:30px;font-weight:700}
+.late{margin:6px 36px 34px;padding:22px 26px;border-radius:20px;background:#FBEADF;color:var(--terra2);font-size:32px;font-weight:700;font-style:italic;opacity:0}
+/* 3 · Preguntas */
+.pr{display:flex;align-items:center;gap:20px;padding:28px 36px;border-bottom:1px solid var(--linea);font-size:33px;font-weight:700;opacity:0}
+.pr em{margin-left:auto;font-style:normal;font-family:B;font-weight:800;font-size:44px;color:var(--terra2);background:#FBEADF;border-radius:14px;padding:2px 20px}
+/* 4 · Más horas, mismos resultados */
+.graf{padding:30px 36px 10px}
+.graf svg{width:100%;height:380px}
+.ley{display:flex;gap:30px;padding:6px 36px 30px;font-size:27px;font-weight:700}
+.ley span{display:flex;align-items:center;gap:12px}
+.ley b{width:34px;height:10px;border-radius:5px;display:inline-block}
+/* 6 · Cruza */
+.ia{display:flex;align-items:center;gap:22px;padding:30px 36px 18px}
+.ia .ic{width:86px;height:86px;border-radius:26px;background:var(--tinta);display:grid;place-items:center;flex:none}
+.ia .ic i{width:34px;height:34px;border-radius:50%;border:6px solid var(--terra);border-top-color:transparent;display:block}
+.ia b{display:block;font-size:36px}.ia span{display:block;font-size:24px;font-weight:600;color:var(--gris)}
+.fx{display:flex;align-items:center;gap:18px;margin:0 36px 16px;padding:20px 24px;border-radius:18px;background:var(--suave);font-size:30px;font-weight:700;opacity:0}
+.fx em{margin-left:auto;font-style:normal;font-family:M;font-size:22px;font-weight:600;color:var(--verde)}
+.sp{height:16px}
+.en{display:flex;align-items:center;gap:22px;padding:26px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.en .ic2{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;font-family:B;font-weight:800;font-size:38px;color:#fff;flex:none}
+.en b{display:block;font-size:32px}.en div span{display:block;font-size:24px;font-weight:600;color:var(--gris);margin-top:4px}
+.ins2{display:flex;gap:14px;padding:30px 36px 10px}
+.ins2 span{flex:1;text-align:center;padding:22px 0;border-radius:18px;background:var(--suave);font-size:29px;font-weight:700;opacity:0}
+.prm{margin:20px 36px 10px;padding:26px 28px;border-radius:22px;background:var(--tinta);color:var(--crema);font-size:32px;font-weight:700;line-height:1.35;opacity:0}
+.usa{margin:20px 36px 30px;padding:20px 24px;border-radius:18px;background:var(--verde2);color:var(--verde);font-size:29px;font-weight:700;opacity:0}
+/* 7 · Hallazgo */
+.hz{padding:30px 36px 10px}
+.hl{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--linea);font-size:32px;font-weight:700;opacity:0}
+.hl b{font-family:B;font-weight:800;font-size:64px}
+.hl b.r{color:var(--terra2)}
+.cb{margin:20px 36px 34px;padding:26px 28px;border-radius:22px;background:var(--tinta);color:var(--crema);opacity:0}
+.cb .q{font-family:M;font-weight:600;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.cb p{margin:10px 0 0;font-family:B;font-weight:800;font-size:46px;line-height:1.1}
+/* 8 · Siguiente acción */
+.ac{margin:30px 36px 16px;padding:28px;border-radius:24px;background:var(--verde2);color:var(--verde);opacity:0}
+.ac .q{font-family:M;font-weight:600;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+.ac p{margin:12px 0 0;font-size:38px;font-weight:800;line-height:1.25;color:var(--tinta)}
+.ve{display:flex;align-items:center;gap:18px;margin:0 36px 16px;padding:20px 24px;border-radius:18px;background:var(--suave);font-size:29px;font-weight:700;opacity:0}
+.mi{margin:6px 36px 30px;font-family:M;font-size:22px;color:var(--gris);opacity:0}
+</style></head>
+<body><div class="frame" id="frame">
+  <div class="marca">bodgar<b>.</b>dev · talleres de IA</div>
+
+  <div class="tit" id="t-datos"><h1>Datos por <em>todos lados</em></h1></div>
+  <div class="tit" id="t-intuicion"><h1>Y decides <em>por intuición</em></h1></div>
+  <div class="tit" id="t-pregunta"><h1>¿Dónde <em>te atoras?</em></h1></div>
+  <div class="tit" id="t-mas"><h1>Trabajas más, <em>no mejor</em></h1><p>Ejemplo</p></div>
+  <div class="tit" id="t-giro"><h1>¿Y si lo analizara <em>contigo?</em></h1></div>
+  <div class="tit" id="t-cruza"><h1>Cruza todos <em>tus números</em></h1></div>
+  <div class="tit" id="t-encuentra"><h1>Lo que puede <em>encontrarte</em></h1></div>
+  <div class="tit" id="t-hallazgo"><h1>Mi cuello <em>de botella</em></h1><p>Mi caso real</p></div>
+  <div class="tit" id="t-accion"><h1>Una siguiente <em>acción</em></h1></div>
+  <div class="tit" id="t-preguntas"><h1>Las preguntas <em>correctas</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>Hay mucho que hacer <em>con IA</em></h1></div>
+
+  <!-- 1 · Datos sueltos -->
+  <div class="mesa" id="mesa">
+    <div class="fu" id="f1" style="left:0;top:0;transform:rotate(-4deg)"><div class="q">Ventas</div><b>$48,200</b><span>este mes · ejemplo</span></div>
+    <div class="fu" id="f2" style="right:0;top:110px"><div class="q">Anuncios</div><b>212 clics</b><span>3 campañas</span></div>
+    <div class="fu" id="f3" style="left:30px;top:330px"><div class="q">Excel</div><i></i><i style="width:80%"></i><i style="width:60%"></i></div>
+    <div class="fu" id="f4" style="right:20px;top:470px;transform:rotate(3deg)"><div class="q">Agenda</div><b>34 citas</b><span>8 canceladas</span></div>
+  </div>
+
+  <!-- 2 · Intuición -->
+  <div class="card" id="intu">
+    <div class="ccab"><span>Decisión de la semana</span><span class="ej">Ejemplo</span></div>
+    <div class="dec">
+      <div class="dq">¿Subo los anuncios o contrato a alguien?</div>
+      <div class="op2"><span>Anuncios</span><span>Contratar</span></div>
+    </div>
+    <div class="late" id="late">«Me late que anuncios.»</div>
+  </div>
+
+  <!-- 3 · Preguntas -->
+  <div class="card" id="preg">
+    <div class="ccab"><span>Lo que no sabes</span><span>Tu negocio</span></div>
+    <div class="pr" id="r1">¿Qué funciona?<em>¿?</em></div>
+    <div class="pr" id="r2">¿Qué nadie usa?<em>¿?</em></div>
+    <div class="pr" id="r3">¿Dónde se atora?<em>¿?</em></div>
+    <div class="pr" id="r4" style="border-bottom:0">¿Qué hago primero?<em>¿?</em></div>
+  </div>
+
+  <!-- 4 · Gráfica -->
+  <div class="card" id="graf">
+    <div class="ccab"><span>Últimos 6 meses</span><span class="ej">Ejemplo</span></div>
+    <div class="graf"><svg viewBox="0 0 800 380" preserveAspectRatio="none">
+      <line x1="0" y1="370" x2="800" y2="370" stroke="#E3DED3" stroke-width="3"/>
+      <polyline id="lh" fill="none" stroke="#B35D3A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" points="20,300 170,250 320,200 470,150 620,95 780,40"/>
+      <polyline id="lr" fill="none" stroke="#3E8E6A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" points="20,260 170,255 320,265 470,250 620,262 780,255"/>
+    </svg></div>
+    <div class="ley"><span><b style="background:var(--terra2)"></b>Horas trabajadas</span><span><b style="background:var(--verde)"></b>Resultados</span></div>
+  </div>
+
+  <div class="giro" id="giro"></div>
+
+  <!-- 6 · Cruza -->
+  <div class="card" id="cruz">
+    <div class="ccab"><span>Análisis con IA</span><span class="ej">Ejemplo</span></div>
+    <div class="ia"><div class="ic"><i id="spin"></i></div><div><b>Cruzando tus números</b><span>Tú decides qué le das</span></div></div>
+    <div class="fx" id="x1">Ventas<em>✓ leído</em></div>
+    <div class="fx" id="x2">Uso de tus herramientas<em>✓ leído</em></div>
+    <div class="fx" id="x3">Tiempos y pendientes<em>✓ leído</em></div>
+    <div class="sp"></div>
+  </div>
+
+  <!-- Lo que puede encontrar -->
+  <div class="card" id="enc">
+    <div class="ccab"><span>Puede decirte</span><span class="ej">Ejemplo</span></div>
+    <div class="en" id="k1"><span class="ic2" style="background:var(--terra)">1</span><div><b>Qué anuncio sí trae clientes</b><span>y cuál solo trae clics</span></div></div>
+    <div class="en" id="k2"><span class="ic2" style="background:#5B8DB8">2</span><div><b>Qué herramienta nadie usa</b><span>en tu equipo</span></div></div>
+    <div class="en" id="k3" style="border-bottom:0"><span class="ic2" style="background:var(--verde)">3</span><div><b>En qué paso se te van</b><span>los clientes</span></div></div>
+  </div>
+
+  <!-- 7 · Hallazgo -->
+  <div class="card" id="hall">
+    <div class="ccab"><span>Lo que encontró</span><span>Mi caso</span></div>
+    <div class="hz">
+      <div class="hl" id="h1">Sistemas terminados<b>3</b></div>
+      <div class="hl" id="h2">Uso real<b class="r">casi cero</b></div>
+    </div>
+    <div class="cb" id="h3"><div class="q">Cuello de botella</div><p>No era construir. Era usar.</p></div>
+  </div>
+
+  <!-- 8 · Siguiente acción -->
+  <div class="card" id="acc">
+    <div class="ccab"><span>Así trabajo</span><span>Con IA</span></div>
+    <div class="ac" id="a1"><div class="q">Siguiente acción</div><p>Dejar de construir y usar lo que ya tengo.</p></div>
+    <div class="ve" id="a2"><span class="ok">✓</span>Mido resultados, no esfuerzo</div>
+    <div class="ve" id="a3"><span class="ok">✓</span>Reviso que los números sean ciertos</div>
+    <div class="mi" id="a4">La IA analiza; yo decido.</div>
+  </div>
+
+  <!-- Preguntas correctas -->
+  <div class="card" id="pqs">
+    <div class="ccab"><span>Sin programar</span><span>Así se hace</span></div>
+    <div class="ins2"><span id="w1">Excel</span><span id="w2">Capturas</span><span id="w3">Tu sistema</span></div>
+    <div class="prm" id="w4">«¿En qué paso se me van más clientes y qué cambiarías primero?»</div>
+    <div class="usa" id="w5">✓ Eso es lo que te enseño</div>
+  </div>
+
+  <div id="fin">
+    <div class="pasos"><span>Tus datos</span><i>→</i><span>Análisis</span><i>→</i><span class="v">Mejor decisión</span></div>
+    <p>Ventas, uso, tiempos, dónde mejorar. Te enseño cómo, en vivo.</p>
+    <div class="url" id="url">bodgar.dev</div>
+    <div class="diag"><i>✓</i>Taller en vivo por Zoom</div>
+    <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
+  </div>
+  <div id="tap"></div><div id="ripple"></div>
+</div>
+<script src="base.js"></script>
+<script>
+var LH = 0, LR = 0;
+window.prepara = function () {
+  LH = $('lh').getTotalLength(); LR = $('lr').getTotalLength();
+  $('lh').style.strokeDasharray = LH; $('lr').style.strokeDasharray = LR;
+};
+window.escena = function (t) {
+  // 1 · Datos sueltos: aparecen por todos lados
+  var m = $('mesa'); m.style.opacity = (t >= S.datos && t < E.datos + 0.1) ? 1 - clamp((t - (E.datos - 0.3)) / 0.4) : 0;
+  ['f1', 'f2', 'f3', 'f4'].forEach(function (id, i) {
+    var q = clamp((t - S.datos - 0.3 - i * 0.45) / 0.35), el = $(id);
+    el.style.opacity = q;
+    el.style.marginTop = ((1 - easeOut(q)) * 80) + 'px';
+  });
+
+  // 2 · Intuición
+  bloque($('intu'), 'intuicion', 'intuicion', t);
+  pop($('late'), t, S.intuicion + 1.6);
+
+  // 3 · Preguntas
+  bloque($('preg'), 'pregunta', 'pregunta', t);
+  aparece('r1', t, S.pregunta + 0.4, 50); aparece('r2', t, S.pregunta + 1.2, 50); aparece('r3', t, S.pregunta + 2.0, 50); aparece('r4', t, S.pregunta + 2.9, 50);
+
+  // 4 · Gráfica: las horas suben, los resultados no
+  bloque($('graf'), 'mas', 'mas', t);
+  var g = easeOut(clamp((t - S.mas - 0.5) / 2.2));
+  $('lh').style.strokeDashoffset = LH * (1 - g); $('lr').style.strokeDashoffset = LR * (1 - g);
+
+  // 5 · Giro
+  giro($('giro'), t, 'giro');
+
+  // 6 · Cruza
+  bloque($('cruz'), 'cruza', 'cruza', t);
+  $('spin').style.transform = 'rotate(' + (t * 360) + 'deg)';
+  aparece('x1', t, S.cruza + 1.4, 50); aparece('x2', t, S.cruza + 2.2, 50); aparece('x3', t, S.cruza + 3.0, 50);
+
+  // 7 · Hallazgo
+  bloque($('hall'), 'hallazgo', 'hallazgo', t);
+  aparece('h1', t, S.hallazgo + 2.4, 50); aparece('h2', t, S.hallazgo + 3.4, 50); pop($('h3'), t, S.hallazgo + 5.2);
+
+  // 8 · Acción
+  bloque($('acc'), 'accion', 'accion', t);
+  pop($('a1'), t, S.accion + 0.5); aparece('a2', t, S.accion + 1.8); aparece('a3', t, S.accion + 2.6); aparece('a4', t, S.accion + 3.3);
+  // Lo que puede encontrar
+  bloque($('enc'), 'encuentra', 'encuentra', t);
+  aparece('k1', t, S.encuentra + 0.8, 50); aparece('k2', t, S.encuentra + 3.2, 50); aparece('k3', t, S.encuentra + 5.4, 50);
+  // Preguntas correctas
+  bloque($('pqs'), 'preguntas', 'preguntas', t);
+  aparece('w1', t, S.preguntas + 2.2); aparece('w2', t, S.preguntas + 2.8); aparece('w3', t, S.preguntas + 3.4);
+  pop($('w4'), t, S.preguntas + 5.2); pop($('w5'), t, S.preguntas + 7.6);
+  return false;
+};
+</script>
+</body></html>

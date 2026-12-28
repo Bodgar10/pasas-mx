@@ -33,6 +33,24 @@
 .dcnt{display:flex;justify-content:space-between;align-items:baseline;padding:20px 36px 30px}
 .dcnt span{font-size:32px;font-weight:700;color:var(--gris)}
 .dcnt b{font-family:B;font-weight:800;font-size:110px;color:var(--terra2)}
+.pe{display:flex;align-items:center;gap:20px;padding:24px 30px;border-bottom:1px solid var(--linea);opacity:0}
+.pe div b{display:block;font-size:31px}.pe div span{display:block;font-size:24px;font-weight:600;color:var(--gris);margin-top:2px}
+.pe em{margin-left:auto;font-style:normal;font-family:B;font-weight:800;font-size:40px;color:var(--terra2);background:#FBEADF;border-radius:14px;padding:4px 18px}
+
+/* Rejilla de posibilidades */
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:30px}
+.tl div{padding:26px 24px;border-radius:22px;background:var(--suave);font-size:30px;font-weight:700;line-height:1.2;opacity:0}
+.tl div i{display:block;font-style:normal;font-family:M;font-size:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terra2);margin-bottom:10px}
+.tl div.v{background:var(--verde2)}.tl div.v i{color:var(--verde)}
+.ib{margin:22px 30px 0;padding:22px 24px;border-radius:20px;background:var(--suave);font-size:28px;font-weight:600;line-height:1.35;opacity:0}
+.ib i{display:block;font-style:normal;font-family:M;font-size:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terra2);margin-bottom:6px}
+#npie{padding-top:22px}
+.tlin{padding:26px 30px 30px;position:relative}
+.hr{display:flex;align-items:center;gap:22px;padding:20px 22px;border-radius:18px;margin-bottom:12px;font-size:29px;font-weight:700;opacity:0;background:#2c4540;color:var(--crema)}
+.hr b{font-family:M;font-size:26px;font-weight:600;width:96px}
+.hr em{margin-left:auto;font-style:normal;color:#8fd1ad}
+.hr.ag2{background:var(--suave);color:var(--tinta)}.hr.ag2 em{color:var(--verde)}
+.hr.sol{background:var(--verde2);color:var(--verde)}
 /* 4 · Cuenta */
 .term{display:flex;align-items:center;gap:22px;padding:24px 36px;border-bottom:1px solid var(--linea);opacity:0}
 .term .op{width:60px;font-family:B;font-weight:800;font-size:56px;color:var(--terra);text-align:center}
@@ -66,19 +84,22 @@
 <body><div class="frame" id="frame">
   <div class="marca">bodgar<b>.</b>dev · talleres de IA</div>
 
-  <div class="tit" id="t-domingo"><h1>Domingo, <em>9:40 pm</em></h1><p>Y sigues en el reporte</p></div>
+  <div class="tit" id="t-domingo"><h1>Domingo, <em>9:40 pm</em></h1><p>Y sigues con el resumen</p></div>
   <div class="tit" id="t-lista"><h1>Lo mismo, <em>cada semana</em></h1></div>
-  <div class="tit" id="t-olvido"><h1>6 días <em>sin respuesta</em></h1><p>Ejemplo</p></div>
+  <div class="tit" id="t-olvido"><h1>El lunes, nadie sabe <em>qué toca</em></h1></div>
   <div class="tit" id="t-cuenta"><h1>16 horas <em>al mes</em></h1><p>Ejemplo: 4 h a la semana</p></div>
   <div class="tit" id="t-giro"><h1>¿Y si ya <em>estuviera listo?</em></h1></div>
-  <div class="tit" id="t-agentes"><h1>Un agente, <em>una tarea</em></h1></div>
+  <div class="tit" id="t-instrucciones"><h1>Se lo explicas <em>una vez</em></h1></div>
+  <div class="tit" id="t-agentes"><h1>Un agente <em>para cada tarea</em></h1></div>
+  <div class="tit" id="t-duermes"><h1>Trabajan mientras <em>duermes</em></h1></div>
   <div class="tit" id="t-listo"><h1>Lunes 7:00: <em>ya está listo</em></h1></div>
-  <div class="tit" id="t-revisas"><h1>La IA prepara. <em>Tú mandas.</em></h1></div>
-  <div class="tit" id="t-cierre"><h1>Taller en vivo: <em>tu primer agente</em></h1></div>
+  <div class="tit" id="t-revisas"><h1>La IA prepara. <em>Tú decides.</em></h1></div>
+  <div class="tit" id="t-principio"><h1>Y eso es solo <em>el principio</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>Hay mucho que hacer <em>con IA</em></h1></div>
 
   <!-- 1 · Domingo -->
   <div class="card" id="dom">
-    <div class="ccab"><span>Reporte de la semana</span><span>Domingo</span></div>
+    <div class="ccab"><span>Resumen de la semana</span><span>Domingo</span></div>
     <div class="reloj"><b id="hora">21:40</b><span>y faltan 3 cosas</span></div>
     <div class="barra"><i id="bar"></i></div>
     <div class="bl"><span>Avance</span><span id="pct">0%</span></div>
@@ -88,20 +109,20 @@
   <!-- 2 · Lista -->
   <div class="card" id="lista">
     <div class="ccab"><span>Cada semana</span><span class="ej">Ejemplo</span></div>
-    <div class="tk" id="k1"><div class="bx"></div>Copiar las ventas<span>a mano</span></div>
-    <div class="tk" id="k2"><div class="bx"></div>Ver a quién darle seguimiento<span>a mano</span></div>
-    <div class="tk" id="k3"><div class="bx"></div>Escribir el post<span>a mano</span></div>
-    <div class="tk" id="k4"><div class="bx"></div>Mandar el reporte<span>a mano</span></div>
+    <div class="tk" id="k1"><div class="bx"></div>Juntar los números<span>a mano</span></div>
+    <div class="tk" id="k2"><div class="bx"></div>Ver qué clientes faltan por seguir<span>a mano</span></div>
+    <div class="tk" id="k3"><div class="bx"></div>Escribir los posts de la semana<span>a mano</span></div>
+    <div class="tk" id="k4"><div class="bx"></div>Ver en qué va cada pendiente<span>a mano</span></div>
     <div class="rep" id="rep">↻ Y el próximo domingo, otra vez</div>
   </div>
 
-  <!-- 3 · Sin respuesta -->
+  <!-- 3 · Pendientes sin actualizar -->
   <div class="card" id="olv">
-    <div class="ccab"><span>Mensajes</span><span class="ej">Ejemplo</span></div>
-    <div class="pac"><div class="av" style="background:#B5739A">L</div><div><b>Laura G.</b><span>Cliente interesada</span></div></div>
-    <div class="msg">Hola, ¿me pasas precios? Me interesa para este mes.</div>
-    <div class="dias"><div class="cal" id="cal"></div></div>
-    <div class="dcnt"><span>Días sin respuesta</span><b id="dn">0</b></div>
+    <div class="ccab"><span>Pendientes · lunes</span><span class="ej">Ejemplo</span></div>
+    <div class="pe" id="q1"><div class="av" style="background:#B5739A">M</div><div><b>Diseño de la página</b><span>Mariana</span></div><em>¿?</em></div>
+    <div class="pe" id="q2"><div class="av" style="background:#5B8DB8">J</div><div><b>Cotización del proveedor</b><span>Jorge</span></div><em>¿?</em></div>
+    <div class="pe" id="q3"><div class="av" style="background:#6C8A7F">T</div><div><b>Campaña de enero</b><span>Tú</span></div><em>¿?</em></div>
+    <div class="dcnt"><span>Días sin actualizar</span><b id="dn">0</b></div>
   </div>
 
   <!-- 4 · Cuenta -->
@@ -117,22 +138,43 @@
   <!-- 6 · Agentes -->
   <div class="card" id="agen">
     <div class="ccab"><span>Tus agentes</span><span class="ej">Ejemplo</span></div>
-    <div class="ag" id="g1"><div class="ic" style="background:#5B8DB8">R</div><div><b>Reporte semanal</b><span>lunes · 7:00</span></div><em>programado</em></div>
-    <div class="ag" id="g2"><div class="ic" style="background:var(--terra)">S</div><div><b>Seguimiento</b><span>diario · 9:00</span></div><em>programado</em></div>
-    <div class="ag" id="g3"><div class="ic" style="background:var(--verde)">C</div><div><b>Borrador de contenido</b><span>viernes · 17:00</span></div><em>programado</em></div>
-    <div class="pie" id="pie">Cada uno con su tarea, sus instrucciones y su hora.</div>
+    <div class="ag" id="g1"><div class="ic" style="background:#5B8DB8">R</div><div><b>Tus reportes</b><span>prepara los números</span></div></div>
+    <div class="ag" id="g2"><div class="ic" style="background:var(--terra)">S</div><div><b>Seguimiento</b><span>detecta clientes pendientes</span></div></div>
+    <div class="ag" id="g3"><div class="ic" style="background:var(--verde)">C</div><div><b>Contenido</b><span>prepara tus redes sociales</span></div></div>
+    <div class="pie" id="pie">Cada uno con su tarea y sus instrucciones.</div>
+  </div>
+
+  <!-- Instrucciones -->
+  <div class="card" id="ins">
+    <div class="ccab"><span>Agente · reportes</span><span class="ej">Ejemplo</span></div>
+    <div class="ib" id="n1"><i>Qué hacer</i>Junta las ventas y los gastos de la semana y compáralos con la anterior.</div>
+    <div class="ib" id="n2"><i>Con qué datos</i>Mi hoja de ventas y mi hoja de gastos.</div>
+    <div class="ib" id="n3"><i>Cómo entregarlo</i>Un resumen corto: qué subió, qué bajó y qué revisar.</div>
+    <div class="pie" id="npie">Se escribe una vez. Después, solo trabaja.</div>
+  </div>
+
+  <!-- Mientras duermes -->
+  <div class="card" id="noche">
+    <div class="ccab"><span>Domingo → lunes</span><span class="ej">Ejemplo</span></div>
+    <div class="tlin">
+      <div class="hr" id="o1"><b>23:00</b><span>Tú te vas a dormir</span></div>
+      <div class="hr ag2" id="o2"><b>02:00</b><span>Agente de reportes</span><em>✓</em></div>
+      <div class="hr ag2" id="o3"><b>04:00</b><span>Agente de seguimiento</span><em>✓</em></div>
+      <div class="hr ag2" id="o4"><b>06:00</b><span>Agente de contenido</span><em>✓</em></div>
+      <div class="hr sol" id="o5"><b>07:00</b><span>Tú despiertas: todo listo</span></div>
+    </div>
   </div>
 
   <!-- 7 · Ya está listo -->
   <div class="phone" id="phone1"><div class="scr">
     <div class="otop"><b>Notificaciones</b><span>Lunes · 7:00</span></div>
     <div class="not" id="not">
-      <div class="q">Agente · reporte semanal</div>
-      <p>Tu reporte de la semana está listo. 3 clientes sin respuesta:</p>
-      <div class="li" id="l1">Laura G.<span>6 días</span></div>
-      <div class="li" id="l2">Martín R.<span>3 días</span></div>
-      <div class="li" id="l3">Ana P.<span>2 días</span></div>
-      <div class="bt" id="ver">Ver borradores</div>
+      <div class="q">Tus agentes · esta noche</div>
+      <p>Buenos días. Esto quedó listo:</p>
+      <div class="li" id="l1">Reporte de la semana<span style="color:var(--verde)">listo</span></div>
+      <div class="li" id="l2">Clientes por seguir<span>3</span></div>
+      <div class="li" id="l3">Posts en borrador<span style="color:var(--verde)">2</span></div>
+      <div class="bt" id="ver">Revisar</div>
     </div>
   </div></div>
 
@@ -144,14 +186,25 @@
       <div class="fl" id="x1"></div>
       <div class="fp" id="p2"><span class="n">2</span>Yo reviso</div>
       <div class="fl" id="x2"></div>
-      <div class="fp v" id="p3"><span class="n">3</span>Yo mando</div>
+      <div class="fp v" id="p3"><span class="n">3</span>Yo decido</div>
       <div class="fn" id="fn">Nada sale sin que lo vea.</div>
+    </div>
+  </div>
+
+  <!-- Solo el principio -->
+  <div class="card" id="prin">
+    <div class="ccab"><span>También puede</span><span>Con IA</span></div>
+    <div class="tl">
+      <div id="u1"><i>Análisis</i>Revisar tus resultados</div>
+      <div id="u2"><i>Mejora</i>Decirte dónde te atoras</div>
+      <div id="u3"><i>Equipo</i>Ordenar los pendientes</div>
+      <div id="u4" class="v"><i>Y más</i>Lo que hoy haces a mano</div>
     </div>
   </div>
 
   <div id="fin">
     <div class="pasos"><span>Tarea a mano</span><i>→</i><span>Agente</span><i>→</i><span class="v">Lista el lunes</span></div>
-    <p>Arma tu primer agente con una tarea real de tu negocio.</p>
+    <p>Te enseño a armar tu primer agente, con una tarea real de tu negocio.</p>
     <div class="url" id="url">bodgar.dev</div>
     <div class="diag"><i>✓</i>Taller en vivo por Zoom</div>
     <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
@@ -164,8 +217,6 @@ var DIAS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 window.prepara = function () {
   var h = ''; for (var i = 0; i < 18; i++) h += '<i id="h' + i + '"></i>';
   $('hj').innerHTML = h;
-  var c = ''; DIAS.forEach(function (d, i) { c += '<i id="d' + i + '">' + d + '</i>'; });
-  $('cal').innerHTML = c;
 };
 function telefono(el, a, b, t) {
   var pin = easeOut(clamp((t - S[a]) / 0.6)), pout = easeOut(clamp((t - (E[b] - 0.35)) / 0.45));
@@ -189,9 +240,8 @@ window.escena = function (t) {
 
   // 3 · Sin respuesta
   bloque($('olv'), 'olvido', 'olvido', t);
-  var n = Math.round(cuenta(t, S.olvido + 0.6, 2.4, 6));
-  for (var j = 0; j < 7; j++) $('d' + j).className = j < n ? 'on' : '';
-  $('dn').textContent = n;
+  aparece('q1', t, S.olvido + 0.4, 50); aparece('q2', t, S.olvido + 0.8, 50); aparece('q3', t, S.olvido + 1.2, 50);
+  $('dn').textContent = Math.round(cuenta(t, S.olvido + 1.6, 1.6, 6));
 
   // 4 · Cuenta
   bloque($('cuenta'), 'cuenta', 'cuenta', t);
@@ -203,20 +253,30 @@ window.escena = function (t) {
 
   // 6 · Agentes
   bloque($('agen'), 'agentes', 'agentes', t);
-  aparece('g1', t, S.agentes + 0.8, 60); aparece('g2', t, S.agentes + 1.6, 60); aparece('g3', t, S.agentes + 2.4, 60);
-  aparece('pie', t, S.agentes + 3.4);
+  aparece('g1', t, S.agentes + 1.2, 60); aparece('g2', t, S.agentes + 3.6, 60); aparece('g3', t, S.agentes + 6.6, 60);
+  aparece('pie', t, S.agentes + 8.6);
+
+  // Instrucciones
+  bloque($('ins'), 'instrucciones', 'instrucciones', t);
+  aparece('n1', t, S.instrucciones + 1.6, 50); aparece('n2', t, S.instrucciones + 3.6, 50); aparece('n3', t, S.instrucciones + 5.2, 50); aparece('npie', t, S.instrucciones + 6.0);
+  // Mientras duermes
+  bloque($('noche'), 'duermes', 'duermes', t);
+  ['o1', 'o2', 'o3', 'o4', 'o5'].forEach(function (id, i) { aparece(id, t, S.duermes + 0.4 + i * 0.55, 50); });
 
   // 7 · Ya está listo
   telefono($('phone1'), 'listo', 'listo', t);
   pop($('not'), t, S.listo + 0.6);
-  aparece('l1', t, S.listo + 1.6); aparece('l2', t, S.listo + 2.0); aparece('l3', t, S.listo + 2.4);
-  var tt = S.listo + 3.6;
+  aparece('l1', t, S.listo + 2.0); aparece('l2', t, S.listo + 3.2); aparece('l3', t, S.listo + 4.6);
+  var tt = S.listo + 5.6;
   if (t >= S.listo && t < E.listo) tap = toque(t, tt, $('ver')) || tap;
 
   // 8 · Tú revisas
   bloque($('rev'), 'revisas', 'revisas', t);
   aparece('p1', t, S.revisas + 0.4); aparece('x1', t, S.revisas + 0.9); aparece('p2', t, S.revisas + 1.3);
   aparece('x2', t, S.revisas + 1.8); aparece('p3', t, S.revisas + 2.2); aparece('fn', t, S.revisas + 3.0);
+  // Solo el principio
+  bloque($('prin'), 'principio', 'principio', t);
+  aparece('u1', t, S.principio + 2.4); aparece('u2', t, S.principio + 4.2); aparece('u3', t, S.principio + 5.8); aparece('u4', t, S.principio + 7.0);
   return tap;
 };
 </script>
