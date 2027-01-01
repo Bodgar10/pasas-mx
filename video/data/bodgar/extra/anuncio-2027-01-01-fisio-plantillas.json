@@ -1,0 +1,37 @@
+{
+  "fecha": "2027-01-01",
+  "dia": "viernes",
+  "linea": "Anuncio · Fisioterapia · las plantillas que no llegaron",
+  "plantilla": "fisio-plantillas.html",
+  "nombre": "anuncio-fisio-plantillas",
+  "origen": "anuncio-dental-laboratorio",
+  "url": "bodgar.dev/plataformas/fisioterapia",
+  "idioma": "es-MX",
+  "portada": {
+    "etiqueta": "Clínicas de fisioterapia",
+    "titulo": "Vino por sus plantillas. *No llegaron.*",
+    "dato": {
+      "num": "≈ $2,800",
+      "texto": "al mes en horas de terapia perdidas por pedidos que no llegaron (ejemplo)",
+      "tipo": "perd"
+    }
+  },
+  "story": {
+    "chip": "Diagnóstico sin costo",
+    "titulo": "¿Te enteras *con el paciente en la camilla?*",
+    "texto": "Un aviso un día antes te da tiempo de llamar o mover la cita. Así lo haría."
+  },
+  "post": "Mariana llegó a su cita para recibir sus plantillas a la medida. Las plantillas no habían llegado del proveedor.\n\nRecepción le llamó al proveedor: «salen mañana, sin falta». Una hora de terapia vacía, y Mariana pidió permiso en su trabajo para nada. Si pasa 4 veces al mes, a $700 la sesión, son $2,800 al mes, y cuatro pacientes molestos.\n\nAsí lo haría: cada pedido a un proveedor (plantillas, férulas, rodilleras a la medida) queda con su orden: paciente, proveedor, fecha prometida y la cita en la que se entrega. Un día antes de esa cita, si el pedido no está marcado como recibido, recepción recibe un aviso a tiempo para llamarle al proveedor o mover la cita y ofrecer esa hora a otro paciente. El tratamiento lo decides tú; el sistema solo avisa a tiempo.\n\nLas cifras del video son un ejemplo, no un resultado. Deja tus datos y te hago un diagnóstico sin costo de tu clínica: bodgar.dev/plataformas/fisioterapia",
+  "escenas": [
+    { "id": "hook", "titulo": "Vino por sus plantillas. No llegaron.", "voz": "Mariana llegó a su cita para recibir sus plantillas. Las plantillas no habían llegado." },
+    { "id": "llamada", "titulo": "«Salen mañana, sin falta»", "voz": "Recepción le llama al proveedor: salen mañana, sin falta." },
+    { "id": "perdida", "titulo": "Una hora de tu agenda, perdida", "voz": "Una hora de terapia vacía. Y Mariana pidió permiso en su trabajo para nada." },
+    { "id": "cuenta", "titulo": "$2,800 al mes", "voz": "Cuatro veces al mes, a setecientos pesos la sesión: dos mil ochocientos pesos." },
+    { "id": "giro", "titulo": "¿Y si te enteraras un día antes?", "voz": "¿Y si te enteraras un día antes?" },
+    { "id": "orden", "titulo": "Cada pedido, con su fecha", "voz": "Cada pedido queda con su orden: proveedor, fecha prometida y la cita donde se entrega." },
+    { "id": "aviso", "titulo": "Un día antes → aviso", "voz": "Un día antes, si no está marcado como recibido, recepción recibe un aviso." },
+    { "id": "mueve", "titulo": "Llamas o mueves la cita", "voz": "Hay tiempo de llamar al proveedor, o de mover la cita y ofrecer esa hora." },
+    { "id": "decides", "titulo": "Tú decides el tratamiento", "voz": "El tratamiento lo decides tú. El sistema solo avisa a tiempo." },
+    { "id": "cierre", "titulo": "¿Te enteras con el paciente en la camilla?", "voz": "Deja tus datos y te hago un diagnóstico sin costo de tu clínica. Más en bodgar punto dev." }
+  ]
+}

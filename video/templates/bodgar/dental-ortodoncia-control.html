@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Dentistas · anuncio · pérdida: el paciente de ortodoncia que no vino a su control (tarjeta «Ningún paciente
+   de ortodoncia se pierde entre un mes y otro» de la landing). Cada paciente tiene su plan (mes, controles,
+   pagos, saldo); a mitad de mes, los que no han agendado su control salen en una lista para llamarles, y el
+   recordatorio de pago sale solo como mensaje. Cuándo es cada control y cuánto dura lo decide el dentista.
+   Cifras de ejemplo (las de la landing): mensualidad $900; 6 controles sin dar × $900 = $5,400 este mes.
+   Valeria S.: 24 meses × $900 = $21,600; pagados 13 × $900 = $11,700; saldo $9,900. */
+.otop{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px}
+.otop b{font-size:30px}.otop span{font-family:M;font-size:22px;color:rgba(244,241,234,.7)}
+/* 1 · Agenda con la paciente en el sillón */
+.cita{display:flex;align-items:center;gap:22px;padding:30px 36px;border-bottom:1px solid var(--linea)}
+.hora{font-family:M;font-weight:600;font-size:34px;width:110px;flex:none}
+.cita b{display:block;font-size:36px}.cita span{display:block;font-size:26px;font-weight:600;color:var(--gris);margin-top:4px}
+.chip{margin-left:auto;font-family:M;font-weight:600;font-size:22px;padding:10px 14px;border-radius:12px;white-space:nowrap}
+.chip.v{background:var(--verde2);color:var(--verde)}
+.chip.p{background:#FBEADF;color:var(--terra2)}
+.lab{display:flex;align-items:center;gap:22px;padding:30px 36px;position:relative}
+.lab .ico{width:66px;height:66px;border-radius:18px;background:var(--suave);display:grid;place-items:center;flex:none}
+.lab .ico svg{width:38px;height:38px}
+.lab b{display:block;font-size:32px}.lab span{display:block;font-size:25px;font-weight:600;color:var(--gris);margin-top:4px}
+.sello{position:absolute;right:36px;top:50%;margin-top:-42px;padding:16px 22px;border:5px solid var(--terra);border-radius:16px;color:var(--terra);font-family:B;font-weight:800;font-size:38px;text-transform:uppercase;letter-spacing:.02em;opacity:0;background:var(--papel)}
+/* 2 · Llamada */
+.llam{padding:70px 30px 0;text-align:center}
+.llam .av{width:150px;height:150px;font-size:60px;margin:0 auto 26px}
+.llam b{display:block;font-size:40px}
+.llam span{display:block;font-family:M;font-size:24px;color:var(--gris);margin-top:10px}
+.dice{margin:50px 24px 0;padding:30px 28px;border-radius:26px;background:var(--arena);font-size:36px;font-weight:700;font-style:italic;text-align:center;opacity:0}
+.colg{margin:60px auto 0;width:110px;height:110px;border-radius:50%;background:#C94A4A;display:grid;place-items:center}
+.colg svg{width:56px;height:56px}
+/* 3 · Hora vacía */
+.tl{padding:24px 36px 10px}
+.slot{display:flex;align-items:center;gap:22px;padding:18px 0;border-bottom:1px solid var(--linea);font-size:30px;font-weight:600}
+.slot:last-child{border-bottom:0}
+.slot .hora{font-size:28px;width:100px;color:var(--gris)}
+.slot .bx{flex:1;padding:22px 24px;border-radius:16px;background:var(--suave)}
+.slot .bx.vac{background:repeating-linear-gradient(-45deg,#FBEADF 0 18px,#f6dccd 18px 36px);color:var(--terra2);font-weight:800;opacity:0}
+.alfin{margin:6px 36px 30px;padding:20px 24px;border-radius:18px;background:#FBEADF;color:var(--terra2);font-size:27px;font-weight:700;opacity:0}
+/* 4 · Ecuación */
+.term{display:flex;align-items:center;gap:22px;padding:24px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.term .op{width:60px;font-family:B;font-weight:800;font-size:56px;color:var(--terra);text-align:center}
+.term b{font-family:B;font-weight:800;font-size:62px;min-width:180px}
+.term span{font-size:30px;font-weight:600;color:var(--gris)}
+.res{display:flex;justify-content:space-between;align-items:baseline;padding:28px 36px 20px;background:#FBEADF}
+.res span{font-size:32px;font-weight:700}
+.res b{font-family:B;font-weight:800;font-size:96px;color:var(--terra2)}
+.mas{padding:0 36px 28px;background:#FBEADF;font-size:28px;font-weight:700;color:var(--terra2);opacity:0}
+/* 6 · Órdenes de laboratorio */
+.it{display:flex;align-items:center;gap:20px;padding:24px 30px;border-bottom:1px solid var(--linea);opacity:0}
+.it div b{display:block;font-size:30px}.it div span{display:block;font-size:23px;font-weight:600;color:var(--gris);margin-top:2px}
+.it .st{margin-left:auto;font-family:M;font-weight:600;font-size:21px;padding:8px 12px;border-radius:12px;white-space:nowrap;background:var(--suave);text-align:right}
+.it .st.p{background:#FBEADF;color:var(--terra2)}
+.it .st.v{background:var(--verde2);color:var(--verde)}
+.campos{display:flex;gap:10px;padding:22px 30px 28px;opacity:0}
+.campos span{flex:1;text-align:center;padding:14px 0;border-radius:12px;background:var(--tinta);color:var(--crema);font-family:M;font-weight:600;font-size:22px}
+/* 7 · Aviso a recepción */
+.not{margin:30px 24px 0;padding:26px;border-radius:26px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);opacity:0}
+.not .q{font-family:M;font-weight:600;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra2)}
+.not p{margin:14px 0 22px;font-size:28px;font-weight:600;line-height:1.35}
+.bt{display:block;text-align:center;padding:20px;border-radius:18px;font-size:29px;font-weight:700;background:var(--verde);color:#fff;margin-top:12px}
+.bt.s{background:var(--suave);color:var(--tinta)}
+.quien{margin:22px 24px 0;font-family:M;font-size:21px;color:var(--gris);opacity:0}
+/* 8 · Agenda reacomodada */
+.mv{display:flex;align-items:center;gap:20px;padding:26px 36px;border-bottom:1px solid var(--linea);opacity:0}
+.mv .d{width:150px;flex:none;font-family:M;font-weight:600;font-size:26px;color:var(--gris)}
+.mv b{display:block;font-size:31px}.mv span{display:block;font-size:24px;font-weight:600;color:var(--gris);margin-top:2px}
+.mv.ok2{background:var(--verde2)}.mv.ok2 b{color:var(--verde)}
+.enter{margin:24px 36px 30px;padding:20px 24px;border-radius:18px;background:var(--suave);font-size:27px;font-weight:700;opacity:0}
+/* 9 · Flujo */
+.flujo{padding:34px 36px}
+.fp{display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:20px;background:var(--suave);font-size:32px;font-weight:700;opacity:0}
+.fp .n{width:52px;height:52px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-family:M;font-size:24px;flex:none}
+.fp.v{background:var(--verde2);color:var(--verde)}.fp.v .n{background:var(--verde)}
+.fl{height:34px;margin-left:49px;border-left:4px dotted var(--gris);opacity:0}
+.fn{margin-top:24px;font-size:27px;font-weight:600;color:var(--gris);opacity:0}
+
+#agenda{top:660px}
+.mesbar{padding:30px 36px 10px}
+.mesbar .lb{display:flex;justify-content:space-between;font-size:28px;font-weight:700;margin-bottom:16px}
+.mesbar .lb span{font-family:M;font-size:24px;color:var(--gris)}
+.bar{position:relative;height:46px;border-radius:23px;background:var(--suave);overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--verde);border-radius:23px}
+.bar u{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(-45deg,#FBEADF 0 14px,#f0cdb8 14px 28px);text-decoration:none}
+.marks{display:flex;justify-content:space-between;font-family:M;font-size:22px;color:var(--gris);padding:12px 2px 0}
+.dato2{display:flex;gap:14px;padding:10px 36px 30px}
+.dato2 div{flex:1;padding:20px;border-radius:18px;background:var(--suave);text-align:center}
+.dato2 b{display:block;font-family:B;font-weight:800;font-size:54px}
+.dato2 span{display:block;font-size:23px;font-weight:600;color:var(--gris);margin-top:4px}
+.dato2 .t b{color:var(--terra2)}
+.lr{display:flex;align-items:center;gap:16px;padding:18px 26px;border-bottom:1px solid var(--linea);opacity:0}
+.lr .av{width:56px;height:56px;font-size:24px}
+.lr b{display:block;font-size:27px}.lr span{display:block;font-size:21px;font-weight:600;color:var(--gris)}
+.lr .call{margin-left:auto;font-family:M;font-weight:600;font-size:20px;padding:10px 14px;border-radius:12px;background:var(--verde);color:#fff}
+.msg{margin:26px 24px 0;padding:26px;border-radius:26px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);opacity:0}
+.msg .q{display:flex;justify-content:space-between;font-family:M;font-weight:600;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra2)}
+.msg p{margin:14px 0 0;font-size:28px;font-weight:600;line-height:1.35}
+</style></head>
+<body><div class="frame" id="frame">
+  <div class="marca">bodgar<b>.</b>dev · consultorios dentales</div>
+
+  <div class="tit" id="t-hook"><h1>No vino a su control. <em>Nadie lo notó.</em></h1><p>Ejemplo · ortodoncia, mes 14 de 24</p></div>
+  <div class="tit" id="t-otromes"><h1>Se acaba el mes. <em>Nadie le llama.</em></h1></div>
+  <div class="tit" id="t-alarga"><h1>Su tratamiento <em>se alarga</em></h1></div>
+  <div class="tit" id="t-cuenta"><h1>$5,400 <em>este mes</em></h1><p>Ejemplo: 6 controles × $900</p></div>
+  <div class="tit" id="t-giro"><h1>¿Y si lo vieras <em>a mitad de mes?</em></h1></div>
+  <div class="tit" id="t-plan"><h1>Cada paciente, <em>con su plan</em></h1></div>
+  <div class="tit" id="t-lista"><h1>Día 15: <em>la lista para llamar</em></h1></div>
+  <div class="tit" id="t-pago"><h1>El recordatorio de pago, <em>solo</em></h1></div>
+  <div class="tit" id="t-decides"><h1>Tú decides <em>el tratamiento</em></h1></div>
+  <div class="tit" id="t-cierre"><h1>¿Cuántos no vinieron <em>este mes?</em></h1></div>
+
+  <!-- 1 · Controles de este mes: Valeria no agendó -->
+  <div class="card" id="agenda">
+    <div class="ccab"><span>Ortodoncia · controles del mes</span><span class="ej">Ejemplo</span></div>
+    <div class="cita"><span class="hora">Mes 14</span><div><b>Diego R.</b><span>Control dado · pagado</span></div><span class="chip v">Al corriente</span></div>
+    <div class="lab">
+      <div class="av" style="background:#B5739A">V</div>
+      <div><b>Valeria S.</b><span>Mes 14 de 24 · sin cita</span></div>
+      <div class="sello" id="sello">Sin control</div>
+    </div>
+  </div>
+
+  <!-- 2 · Se acaba el mes -->
+  <div class="card" id="finmes">
+    <div class="ccab"><span>Día 30 · cierre del mes</span><span class="ej">Ejemplo</span></div>
+    <div class="tl">
+      <div class="slot"><span class="hora">Control</span><div class="bx vac" id="v1">No vino</div></div>
+      <div class="slot"><span class="hora">Pago</span><div class="bx vac" id="v2">$900 sin cobrar</div></div>
+      <div class="slot"><span class="hora">Llamada</span><div class="bx vac" id="v3">Nadie le llamó</div></div>
+    </div>
+    <div class="alfin" id="alfin">La lista de quién vino y quién no está en una libreta.</div>
+  </div>
+
+  <!-- 3 · Se alarga -->
+  <div class="card" id="alarga">
+    <div class="ccab"><span>Valeria S. · tratamiento</span><span class="ej">Ejemplo</span></div>
+    <div class="mesbar">
+      <div class="lb">Plan de 24 meses <span id="meses">24 meses</span></div>
+      <div class="bar"><i style="width:54%"></i><u id="extra" style="left:96%;width:0"></u></div>
+      <div class="marks"><span>Mes 1</span><span>Mes 14</span><span id="ult">Mes 24</span></div>
+    </div>
+    <div class="alfin" id="mismo">Un mes más de sillón. Por el mismo precio.</div>
+  </div>
+
+  <!-- 4 · La cuenta -->
+  <div class="card" id="cuenta">
+    <div class="ccab"><span>La cuenta · ejemplo</span><span>Este mes</span></div>
+    <div class="term" id="e1"><span class="op"></span><b>6</b><span>controles que no se dieron</span></div>
+    <div class="term" id="e2"><span class="op">×</span><b>$900</b><span>de mensualidad</span></div>
+    <div class="res"><span>= sin cobrar</span><b id="eres">$0</b></div>
+    <div class="mas" id="mas">+ 6 tratamientos que se alargan</div>
+  </div>
+
+  <div class="giro" id="giro"></div>
+
+  <!-- 6 · El plan de cada paciente -->
+  <div class="card" id="plan">
+    <div class="ccab"><span>Valeria S. · ortodoncia 24 meses</span><span class="ej">Ejemplo</span></div>
+    <div class="mesbar">
+      <div class="lb">Va en el mes 14 <span>de 24</span></div>
+      <div class="bar"><i id="pb" style="width:0"></i></div>
+    </div>
+    <div class="dato2" id="datos">
+      <div><b>13</b><span>mensualidades pagadas</span></div>
+      <div class="t"><b>$9,900</b><span>saldo</span></div>
+    </div>
+    <div class="alfin" id="sinc" style="margin-top:0">Sin control este mes · llamarle para agendar</div>
+  </div>
+
+  <!-- 7 · La lista de mitad de mes -->
+  <div class="phone" id="phone1"><div class="scr">
+    <div class="otop"><b>Recepción</b><span>Día 15 · sin control</span></div>
+    <div class="lr" id="r1"><div class="av" style="background:#B5739A">V</div><div><b>Valeria S.</b><span>Mes 14 de 24</span></div><span class="call" id="llamar">Llamar</span></div>
+    <div class="lr" id="r2"><div class="av" style="background:#5B8DB8">A</div><div><b>Ana P.</b><span>Mes 6 de 18</span></div><span class="call">Llamar</span></div>
+    <div class="lr" id="r3"><div class="av" style="background:#6C8A7F">L</div><div><b>Luis M.</b><span>Mes 20 de 24</span></div><span class="call">Llamar</span></div>
+    <div class="lr" id="r4"><div class="av" style="background:#C9A24A">K</div><div><b>Karla T.</b><span>Mes 3 de 24</span></div><span class="call">Llamar</span></div>
+    <div class="lr" id="r5"><div class="av" style="background:#8A6FB5">P</div><div><b>Pablo G.</b><span>Mes 11 de 18</span></div><span class="call">Llamar</span></div>
+    <div class="lr" id="r6"><div class="av" style="background:#B86A5B">S</div><div><b>Sergio N.</b><span>Mes 9 de 24</span></div><span class="call">Llamar</span></div>
+    <div class="quien" id="quien">6 pacientes · ejemplo</div>
+  </div></div>
+
+  <!-- 8 · Recordatorio de pago al paciente -->
+  <div class="phone" id="phone2"><div class="scr">
+    <div class="otop"><b>Valeria</b><span>Mensaje · ejemplo</span></div>
+    <div class="msg" id="msg">
+      <div class="q"><span>Tu consultorio</span><span>Día 15</span></div>
+      <p>Hola, Valeria. Tu mensualidad de ortodoncia de este mes ($900) está pendiente. ¿Agendamos tu control?</p>
+      <div class="bt" id="agendar">Agendar mi control</div>
+    </div>
+    <div class="quien" id="quien2">El consultorio define el texto y cuándo se manda</div>
+  </div></div>
+
+  <!-- 9 · Tú decides -->
+  <div class="card" id="decides">
+    <div class="ccab"><span>Así lo haría</span><span>Tu consultorio</span></div>
+    <div class="flujo">
+      <div class="fp" id="p1"><span class="n">1</span>Un plan por paciente</div>
+      <div class="fl" id="l1"></div>
+      <div class="fp v" id="p2"><span class="n">2</span>Lista a mitad de mes</div>
+      <div class="fl" id="l2"></div>
+      <div class="fp" id="p3"><span class="n">3</span>Tú decides cada control</div>
+      <div class="fn" id="fn">El sistema no decide el tratamiento: solo no deja que nadie se pierda.</div>
+    </div>
+  </div>
+
+  <div id="fin">
+    <div class="pasos"><span>Plan</span><i>→</i><span>Lista</span><i>→</i><span class="v">Al corriente</span></div>
+    <p>Deja tus datos y reviso tu consultorio contigo.</p>
+    <div class="url" id="url">bodgar.dev/plataformas/dentistas</div>
+    <div class="diag"><i>✓</i>Diagnóstico sin costo</div>
+    <div class="cifras">Las cifras del video son un ejemplo, no un resultado.</div>
+  </div>
+  <div id="tap"></div><div id="ripple"></div>
+</div>
+<script src="base.js"></script>
+<script>
+function telefono(el, a, b, t) {
+  var pin = easeOut(clamp((t - S[a]) / 0.6)), pout = easeOut(clamp((t - (E[b] - 0.35)) / 0.45));
+  el.style.opacity = t >= S[a] && t < E[b] + 0.1 ? 1 : 0;
+  el.style.transform = 'translateY(' + ((1 - pin) * 900 + pout * 1200) + 'px)';
+}
+window.escena = function (t) {
+  var tap = false;
+  // 1 · Gancho: el sello cae antes del segundo 1.5
+  bloque($('agenda'), 'hook', 'hook', t, 60);
+  var s = clamp((t - S.hook - 1.0) / 0.3);
+  $('sello').style.opacity = s;
+  $('sello').style.transform = 'rotate(-8deg) scale(' + (1.6 - 0.6 * easeOut(s)) + ')';
+
+  // 2 · Fin de mes
+  bloque($('finmes'), 'otromes', 'otromes', t);
+  pop($('v1'), t, S.otromes + 0.5); pop($('v2'), t, S.otromes + 1.0); pop($('v3'), t, S.otromes + 1.5);
+  aparece('alfin', t, S.otromes + 2.3);
+
+  // 3 · Se alarga
+  bloque($('alarga'), 'alarga', 'alarga', t);
+  var x = easeOut(clamp((t - S.alarga - 0.8) / 0.8));
+  $('extra').style.width = (4 * x) + '%';
+  $('meses').textContent = x > 0.5 ? '25 meses' : '24 meses';
+  $('ult').textContent = x > 0.5 ? 'Mes 25' : 'Mes 24';
+  aparece('mismo', t, S.alarga + 1.8);
+
+  // 4 · Cuenta
+  bloque($('cuenta'), 'cuenta', 'cuenta', t);
+  aparece('e1', t, S.cuenta + 0.5, 50); aparece('e2', t, S.cuenta + 1.5, 50);
+  $('eres').textContent = pesos(Math.round(cuenta(t, S.cuenta + 2.6, 1.0, 5400) / 100) * 100);
+  aparece('mas', t, S.cuenta + 3.8);
+
+  // 5 · Giro
+  giro($('giro'), t, 'giro');
+
+  // 6 · Plan
+  bloque($('plan'), 'plan', 'plan', t);
+  $('pb').style.width = (58.3 * easeOut(clamp((t - S.plan - 0.4) / 0.9))) + '%';
+  aparece('datos', t, S.plan + 1.2); aparece('sinc', t, S.plan + 2.4);
+
+  // 7 · Lista
+  telefono($('phone1'), 'lista', 'lista', t);
+  ['r1', 'r2', 'r3', 'r4', 'r5', 'r6'].forEach(function (id, i) { aparece(id, t, S.lista + 0.6 + i * 0.25, 40); });
+  aparece('quien', t, S.lista + 2.2);
+  if (t >= S.lista && t < E.lista) tap = toque(t, S.lista + 3.2, $('llamar')) || tap;
+
+  // 8 · Recordatorio
+  telefono($('phone2'), 'pago', 'pago', t);
+  pop($('msg'), t, S.pago + 0.7); aparece('quien2', t, S.pago + 1.8);
+
+  // 9 · Tú decides
+  bloque($('decides'), 'decides', 'decides', t);
+  aparece('p1', t, S.decides + 0.4); aparece('l1', t, S.decides + 0.8); aparece('p2', t, S.decides + 1.1);
+  aparece('l2', t, S.decides + 1.6); aparece('p3', t, S.decides + 1.9); aparece('fn', t, S.decides + 2.8);
+  return tap;
+};
+</script>
+</body></html>

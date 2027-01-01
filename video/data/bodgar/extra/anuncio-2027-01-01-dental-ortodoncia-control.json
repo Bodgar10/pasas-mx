@@ -1,0 +1,76 @@
+{
+  "fecha": "2027-01-01",
+  "dia": "viernes",
+  "linea": "Anuncio · Dentistas · el paciente de ortodoncia que no vino a su control",
+  "plantilla": "dental-ortodoncia-control.html",
+  "nombre": "anuncio-dental-ortodoncia-control",
+  "url": "bodgar.dev/plataformas/dentistas",
+  "idioma": "es-MX",
+  "portada": {
+    "etiqueta": "Consultorios dentales",
+    "titulo": "No vino a su control. *Nadie lo notó.*",
+    "dato": {
+      "num": "≈ $5,400",
+      "texto": "este mes en mensualidades de ortodoncia sin cobrar (ejemplo)",
+      "tipo": "perd"
+    }
+  },
+  "story": {
+    "chip": "Diagnóstico sin costo",
+    "titulo": "¿Cuántos *no vinieron a su control* este mes?",
+    "texto": "A mitad de mes, una lista de a quién llamar. Así lo haría."
+  },
+  "post": "Valeria va en el mes 14 de 24 de su ortodoncia. Este mes no vino a su control, y nadie lo notó.\n\nSe acaba el mes: no vino, no pagó su mensualidad y nadie le llamó. Cada mes sin control es un mes más de tratamiento, y de sillón, por el mismo precio. Si este mes son 6 pacientes como ella, a $900 la mensualidad, son $5,400 sin cobrar.\n\nAsí lo haría: cada paciente de ortodoncia tiene su plan (en qué mes va, cuántos controles lleva, cuánto ha pagado y cuánto le falta). A mitad de mes, los que no han agendado su control aparecen en una lista para que recepción les llame, y el recordatorio de pago le llega al paciente como mensaje. Cuándo es cada control y cuánto dura el tratamiento lo decides tú; el sistema solo no deja que nadie se pierda.\n\nLas cifras del video son un ejemplo, no un resultado. Deja tus datos y te hago un diagnóstico sin costo de tu consultorio: bodgar.dev/plataformas/dentistas",
+  "escenas": [
+    {
+      "id": "hook",
+      "titulo": "No vino a su control. Nadie lo notó.",
+      "voz": "Valeria va en el mes catorce de su ortodoncia. No vino a su control. Y nadie lo notó."
+    },
+    {
+      "id": "otromes",
+      "titulo": "Se acaba el mes. Nadie le llama.",
+      "voz": "Se acaba el mes. No vino, no pagó su mensualidad, y nadie le llamó."
+    },
+    {
+      "id": "alarga",
+      "titulo": "Su tratamiento se alarga",
+      "voz": "Cada mes sin control es un mes más de tratamiento. Por el mismo precio."
+    },
+    {
+      "id": "cuenta",
+      "titulo": "$5,400 este mes",
+      "voz": "Seis pacientes así, a novecientos pesos la mensualidad: cinco mil cuatrocientos pesos."
+    },
+    {
+      "id": "giro",
+      "titulo": "¿Y si lo vieras a mitad de mes?",
+      "voz": "¿Y si lo vieras a mitad de mes?"
+    },
+    {
+      "id": "plan",
+      "titulo": "Cada paciente, con su plan",
+      "voz": "Cada paciente tiene su plan: en qué mes va, cuánto ha pagado y cuánto le falta."
+    },
+    {
+      "id": "lista",
+      "titulo": "Día 15: la lista para llamar",
+      "voz": "El día quince, los que no agendaron su control salen en una lista para llamarles."
+    },
+    {
+      "id": "pago",
+      "titulo": "El recordatorio de pago, solo",
+      "voz": "Y el recordatorio de pago le llega solo, como mensaje."
+    },
+    {
+      "id": "decides",
+      "titulo": "Tú decides el tratamiento",
+      "voz": "Cuándo es cada control lo decides tú. El sistema solo no deja que nadie se pierda."
+    },
+    {
+      "id": "cierre",
+      "titulo": "¿Cuántos no vinieron este mes?",
+      "voz": "Deja tus datos y te hago un diagnóstico sin costo de tu consultorio. Más en bodgar punto dev."
+    }
+  ]
+}
